@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Kshitij Duraphe">
+<meta name="dcterms.date" content="2026-12-13">
+<meta name="description" content="How coded apertures turn overlapping shadows into images, from pinhole geometry to the tungsten mask on INTEGRAL.">
+
+<title>How to photograph the gamma-ray sky with shadows – Kshitij Duraphe</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-9e266874d136ddf26a18a0508b93e0f7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-74bf15e2f008539084545622f1c08a82.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-9e266874d136ddf26a18a0508b93e0f7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html">
+<span class="menu-text">Home</span></a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../blog/index.html">
+<span class="menu-text">Blog</span></a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../research.html">
+<span class="menu-text">Research</span></a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../textbooks.html">
+<span class="menu-text">Textbooks</span></a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../talks.html">
+<span class="menu-text">Talks</span></a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../cv.html">
+<span class="menu-text">Resume/CV</span></a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../template.html">
+<span class="menu-text">Build Your Own</span></a>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="2">
+    <h2 id="toc-title">On this page</h2>
+
+  <ul class="collapse">
+  <li><a href="#why-work-with-shadows" id="toc-why-work-with-shadows" class="nav-link active" data-scroll-target="#why-work-with-shadows">Why work with shadows?</a></li>
+  <li><a href="#from-a-pinhole-to-a-shadowgram" id="toc-from-a-pinhole-to-a-shadowgram" class="nav-link" data-scroll-target="#from-a-pinhole-to-a-shadowgram">From a pinhole to a shadowgram</a></li>
+  <li><a href="#a-thousand-times-more-photons-from-the-crab" id="toc-a-thousand-times-more-photons-from-the-crab" class="nav-link" data-scroll-target="#a-thousand-times-more-photons-from-the-crab">A thousand times more photons from the Crab</a></li>
+  <li><a href="#how-to-read-overlapping-shadows" id="toc-how-to-read-overlapping-shadows" class="nav-link" data-scroll-target="#how-to-read-overlapping-shadows">How to read overlapping shadows</a></li>
+  <li><a href="#a-mask-with-no-sidelobes" id="toc-a-mask-with-no-sidelobes" class="nav-link" data-scroll-target="#a-mask-with-no-sidelobes">A mask with no sidelobes</a></li>
+  <li><a href="#more-photons-can-also-mean-more-noise" id="toc-more-photons-can-also-mean-more-noise" class="nav-link" data-scroll-target="#more-photons-can-also-mean-more-noise">More photons can also mean more noise</a></li>
+  <li><a href="#beyond-gamma-ray-telescopes" id="toc-beyond-gamma-ray-telescopes" class="nav-link" data-scroll-target="#beyond-gamma-ray-telescopes">Beyond gamma-ray telescopes</a></li>
+  </ul>
+</nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">How to photograph the gamma-ray sky with shadows</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">physics</div>
+    <div class="quarto-category">astronomy</div>
+    <div class="quarto-category">computational-imaging</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    How coded apertures turn overlapping shadows into images, from pinhole geometry to the tungsten mask on INTEGRAL.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Kshitij Duraphe </p>
+          </div>
+  </div>
+
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 13, 2026</p>
+    </div>
+  </div>
+
+
+  </div>
+
+
+
+</header>
+
+
+<p>Imagine trying to photograph the Crab Nebula in gamma rays with a pinhole camera. Make the hole small enough to resolve two nearby sources and hardly any photons get through. Make it wider and the two sources blur together. Now try a third option. Drill hundreds of small holes in the plate and record all of their overlapping shadows. The result on the detector looks scrambled, but every source has left its own shifted copy of a pattern you already know.</p>
+<p>This is <strong>coded aperture imaging</strong>. The mask lets the telescope collect more photons, and the reconstruction turns the recorded shadows into a picture of the sky. The interesting part is choosing a pattern whose shadows can be disentangled even when one source is much brighter than another.</p>
+<section id="why-work-with-shadows" class="level2">
+<h2 class="anchored" data-anchor-id="why-work-with-shadows">Why work with shadows?</h2>
+<p>A familiar example is the dental X-ray machine. It records the shadow cast by your teeth directly on a sensor. At a photon energy of about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>41</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">V</mi></mrow></mrow><annotation encoding="application/x-tex">41\,\mathrm{keV}</annotation></semantics></math>, the wavelength is roughly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">30\,\mathrm{pm}</annotation></semantics></math> and the refractive index of fused silica differs from 1 by only about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3\times10^{-7}</annotation></semantics></math>. The bending power of an ordinary glass lens is tiny at that energy. Specialized compound lenses can focus hard X-rays, but sharp geometric shadows are much easier to arrange with millimeter-scale masks. <a href="https://www.nature.com/articles/384049a0">Snigirev et al., 1996</a></p>
+<p>The scale that tells us how much diffraction to expect is the Fresnel number <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>F</mi></msub><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>λ</mi><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">N_F=a^2/(\lambda z)</annotation></semantics></math> for a feature of width <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> and a detector a distance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math> away. Take those same X-rays and put a detector <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">10\,\mathrm{cm}</annotation></semantics></math> behind a mask. Features near <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mi>λ</mi><mi>z</mi></mrow></msqrt><mo>≈</mo><mn>1.7</mn><mspace width="0.167em"></mspace><mi>μ</mi><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">\sqrt{\lambda z}\approx1.7\,\mu\mathrm{m}</annotation></semantics></math> give <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>F</mi></msub><mo>∼</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N_F\sim1</annotation></semantics></math>. Millimeter-scale features give <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mi>F</mi></msub><mo>≫</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N_F\gg1</annotation></semantics></math>, so the shadow is well described by straight rays at the scale of a mask element.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Where the refractive-index estimate comes from">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Where the refractive-index estimate comes from
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Model a bound electron as a damped oscillator with resonance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ω</mi><mn>0</mn></msub><annotation encoding="application/x-tex">\omega_0</annotation></semantics></math> and damping <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math>. For an electric field oscillating at angular frequency <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ω</mi><annotation encoding="application/x-tex">\omega</annotation></semantics></math>, the electron response gives <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><msubsup><mi>ω</mi><mi>p</mi><mn>2</mn></msubsup><mrow><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup><mo>−</mo><msup><mi>ω</mi><mn>2</mn></msup><mo>−</mo><mi>i</mi><mi>γ</mi><mi>ω</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+n^2(\omega)=1+\frac{\omega_p^2}{\omega_0^2-\omega^2-i\gamma\omega}.
+</annotation></semantics></math> Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>ω</mi><mi>p</mi><mn>2</mn></msubsup><mo>=</mo><mi>N</mi><msup><mi>e</mi><mn>2</mn></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>ε</mi><mn>0</mn></msub><mi>m</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\omega_p^2=Ne^2/(\varepsilon_0m)</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> is electron density, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>e</mi><annotation encoding="application/x-tex">e</annotation></semantics></math> is the magnitude of the electron charge and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> is its mass. Far above the binding resonances, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≈</mo><mn>1</mn><mo>−</mo><msubsup><mi>ω</mi><mi>p</mi><mn>2</mn></msubsup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><msup><mi>ω</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">n\approx1-\omega_p^2/(2\omega^2)</annotation></semantics></math>. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≈</mo><mn>6.6</mn><mo>×</mo><msup><mn>10</mn><mn>29</mn></msup><mspace width="0.167em"></mspace><msup><mi mathvariant="normal">m</mi><mrow><mi>−</mi><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">N\approx6.6\times10^{29}\,\mathrm{m}^{-3}</annotation></semantics></math> for fused silica and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>≈</mo><mn>6.3</mn><mo>×</mo><msup><mn>10</mn><mn>19</mn></msup><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mrow><annotation encoding="application/x-tex">\omega\approx6.3\times10^{19}\,\mathrm{rad/s}</annotation></semantics></math> for a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>41</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">V</mi></mrow></mrow><annotation encoding="application/x-tex">41\,\mathrm{keV}</annotation></semantics></math> photon, this gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>n</mi><mo>≈</mo><mn>2.7</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>7</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1-n\approx2.7\times10^{-7}</annotation></semantics></math>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="from-a-pinhole-to-a-shadowgram" class="level2">
+<h2 class="anchored" data-anchor-id="from-a-pinhole-to-a-shadowgram">From a pinhole to a shadowgram</h2>
+<p>Put an object plane a distance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mn>1</mn></msub><annotation encoding="application/x-tex">z_1</annotation></semantics></math> in front of a mask and a detector a distance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>z</mi><mn>2</mn></msub><annotation encoding="application/x-tex">z_2</annotation></semantics></math> behind it. A straight ray from an object point <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝒓</mi><mi>o</mi></msub><annotation encoding="application/x-tex">\mathbf r_o</annotation></semantics></math> through an opening at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="bold-italic">𝒓</mi><mi>a</mi></msub><annotation encoding="application/x-tex">\mathbf r_a</annotation></semantics></math> will arrive at <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="bold-italic">𝒓</mi><mi>d</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><msub><mi mathvariant="bold-italic">𝒓</mi><mi>a</mi></msub><mo>−</mo><mi>M</mi><msub><mi mathvariant="bold-italic">𝒓</mi><mi>o</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><mi>M</mi><mo>=</mo><mfrac><msub><mi>z</mi><mn>2</mn></msub><msub><mi>z</mi><mn>1</mn></msub></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\mathbf r_d=(1+M)\mathbf r_a-M\mathbf r_o,\qquad M=\frac{z_2}{z_1}.
+</annotation></semantics></math></p>
+<p>The two terms do different jobs. Moving the source shifts the image in the opposite direction by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> times the displacement. Moving the opening shifts the image in the same direction by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">1+M</annotation></semantics></math> times the displacement. The small-angle geometry follows directly from similar triangles.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/01_one_point_one_pinhole.png" class="img-fluid figure-img" alt="Ray diagrams show a centered source and an offset source passing through the same pinhole."></p>
+<figcaption>A point source moving across the object plane shifts its detector spot in the opposite direction.</figcaption>
+</figure>
+</div>
+<p>A centered pinhole gives an inverted, scaled image of the object. Every point source contributes one spot. With incoherent sources, their intensities simply add.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/02_many_points_one_pinhole.png" class="img-fluid figure-img" alt="Rays from multiple source points cross at the pinhole and form spots in reverse order."></p>
+<figcaption>Several point sources imaged through one pinhole form an inverted picture on the detector.</figcaption>
+</figure>
+</div>
+<p>Add several pinholes and each source now makes a copy of the entire pinhole pattern. Equivalently, each pinhole makes a separate, shifted image of the object, and the detector adds them all.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/03_many_points_many_pinholes.png" class="img-fluid figure-img" alt="Every source illuminates multiple holes, producing a cluster of spots on the detector."></p>
+<figcaption>Several point sources imaged through several pinholes make overlapping copies of the aperture pattern.</figcaption>
+</figure>
+</div>
+<p>Replace the pinholes with a continuous opening and each point source casts a shifted shadow of the full opening. A wide opening lets more photons through, but each of those shadows is wide too.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/04_many_points_continuous_aperture.png" class="img-fluid figure-img" alt="The diagram follows rays from three points through a finite opening to show the displaced detector footprints."></p>
+<figcaption>Three point sources cast overlapping shadows through one continuous aperture.</figcaption>
+</figure>
+</div>
+<p>Finally, a continuous object is a continuum of shifted aperture shadows. Adding them is a two-dimensional convolution. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>o</mi><mi>p</mi></msub><annotation encoding="application/x-tex">o_p</annotation></semantics></math> for the inverted and scaled scene an ideal pinhole would project and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>p</mi></msub><annotation encoding="application/x-tex">A_p</annotation></semantics></math> for the projected mask transmission. After absorbing a common geometric factor into the units, the detector image is <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><msub><mi>o</mi><mi>p</mi></msub><mo>*</mo><msub><mi>A</mi><mi>p</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+I=o_p*A_p.
+</annotation></semantics></math></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/05_continuous_object_continuous_aperture.png" class="img-fluid figure-img" alt="A spatially extended source and aperture produce an overlapping irradiance pattern on the detector."></p>
+<figcaption>A continuous scene becomes a detector image by convolution with the projected aperture.</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Deriving the convolution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Deriving the convolution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="bold-italic">𝒓</mi><mi>a</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A(\mathbf r_a)</annotation></semantics></math> be the mask transmission and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>o</mi><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="bold-italic">𝒓</mi><mi>o</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">o(\mathbf r_o)</annotation></semantics></math> be the source intensity per unit area in the object plane. In the paraxial model, the inverse-square factor is approximately constant across the detector. Set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>p</mi></msub><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝒓</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝒓</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">A_p(\mathbf r)=A(\mathbf r/(1+M))</annotation></semantics></math> and integrate over source positions: <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="center" style="text-align: center"><mi>I</mi><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="bold-italic">𝒓</mi><mi>d</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mn>1</mn></msub><mo>+</mo><msub><mi>z</mi><mn>2</mn></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow></mfrac></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mrow></mrow><mo>×</mo><mo>∬</mo><mi>o</mi><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="bold-italic">𝒓</mi><mi>o</mi></msub><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msub><mi>A</mi><mi>p</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="bold-italic">𝒓</mi><mi>d</mi></msub><mo>+</mo><mi>M</mi><msub><mi mathvariant="bold-italic">𝒓</mi><mi>o</mi></msub><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msup><mi>d</mi><mn>2</mn></msup><msub><mi mathvariant="bold-italic">𝒓</mi><mi>o</mi></msub><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{gathered}
+I(\mathbf r_d)=\frac{1}{(z_1+z_2)^2}\\
+{}\times\iint o(\mathbf r_o)\,A_p(\mathbf r_d+M\mathbf r_o)\,d^2\mathbf r_o.
+\end{gathered}
+</annotation></semantics></math> With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi mathvariant="bold-italic">𝒓</mi><mo>′</mo></msup><mo>=</mo><mi>−</mi><mi>M</mi><msub><mi mathvariant="bold-italic">𝒓</mi><mi>o</mi></msub></mrow><annotation encoding="application/x-tex">\mathbf r'=-M\mathbf r_o</annotation></semantics></math>, the Jacobian is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msup><mi>M</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1/M^2</annotation></semantics></math> and the projected object is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>o</mi><mi>p</mi></msub><mo stretchy="false" form="prefix">(</mo><msup><mi mathvariant="bold-italic">𝒓</mi><mo>′</mo></msup><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>M</mi><mrow><mi>−</mi><mn>2</mn></mrow></msup><mi>o</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><msup><mi mathvariant="bold-italic">𝒓</mi><mo>′</mo></msup><mi>/</mi><mi>M</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">o_p(\mathbf r')=M^{-2}o(-\mathbf r'/M)</annotation></semantics></math>. The integral is then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>o</mi><mi>p</mi></msub><mo>*</mo><msub><mi>A</mi><mi>p</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="bold-italic">𝒓</mi><mi>d</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>z</mi><mn>1</mn></msub><mo>+</mo><msub><mi>z</mi><mn>2</mn></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(o_p*A_p)(\mathbf r_d)/(z_1+z_2)^2</annotation></semantics></math>. We can incorporate the prefactor into <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>o</mi><mi>p</mi></msub><annotation encoding="application/x-tex">o_p</annotation></semantics></math> for the rest of the discussion.</p>
+</div>
+</div>
+</div>
+<p>For astronomical sources, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> is effectively zero, so the shadow is the same size as the mask. A point source at a small angle <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝜽</mi><annotation encoding="application/x-tex">\boldsymbol\theta</annotation></semantics></math> to the telescope axis shifts the pattern by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msub><mi>z</mi><mn>2</mn></msub><mi mathvariant="bold-italic">𝜽</mi></mrow><annotation encoding="application/x-tex">-z_2\boldsymbol\theta</annotation></semantics></math>. The shift tells you where to look in the sky, and how strongly the pattern appears tells you how bright the source is.</p>
+</section>
+<section id="a-thousand-times-more-photons-from-the-crab" class="level2">
+<h2 class="anchored" data-anchor-id="a-thousand-times-more-photons-from-the-crab">A thousand times more photons from the Crab</h2>
+<p>The IBIS imager on ESA’s INTEGRAL observatory put a tungsten mask <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.2</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi></mrow><annotation encoding="application/x-tex">3.2\,\mathrm m</annotation></semantics></math> above its ISGRI detector. Its <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>11.2</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">11.2\,\mathrm{mm}</annotation></semantics></math> mask elements set an angular scale of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>11.2</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi></mrow><mi>/</mi><mn>3.2</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi><mo>≈</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">11.2\,\mathrm{mm}/3.2\,\mathrm m\approx12</annotation></semantics></math> arcminutes. A source one degree off-axis shifts the shadow by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.6</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">5.6\,\mathrm{cm}</annotation></semantics></math>, or about five mask elements. <a href="https://doi.org/10.1051/0004-6361:20031224">Ubertini et al., 2003</a> · <a href="https://arxiv.org/abs/astro-ph/0310362">Lebrun et al., 2003</a></p>
+<p>How much does opening half the mask buy you? In a simplified <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">s</mi></mrow><annotation encoding="application/x-tex">100\,\mathrm s</annotation></semantics></math> observation of the Crab in the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math>–<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">V</mi></mrow></mrow><annotation encoding="application/x-tex">200\,\mathrm{keV}</annotation></semantics></math> band, a single hole of that size would admit about <strong>four photons</strong>. A half-open mask illuminating the full ISGRI sensitive area would admit about <strong>four thousand</strong>. Both use the same mask-element size, which sets the angular scale. The counts are idealized estimates before detector efficiency, background and other instrument losses. <a href="https://arxiv.org/abs/0909.3437">Jourdain and Roques, 2009</a></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Estimating the photon counts and the mask shift">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Estimating the photon counts and the mask shift
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Use the approximate Crab spectrum <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>6.5</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>4</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mi>/</mi><mn>100</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">V</mi></mrow><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>−</mi><mn>2.24</mn></mrow></msup></mrow><annotation encoding="application/x-tex">F(E)=6.5\times10^{-4}(E/100\,\mathrm{keV})^{-2.24}</annotation></semantics></math> in photons per <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow><mn>2</mn></msup><annotation encoding="application/x-tex">\mathrm{cm}^2</annotation></semantics></math>, second and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">V</mi></mrow><annotation encoding="application/x-tex">\mathrm{keV}</annotation></semantics></math>. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>E</mi><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>100</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">V</mi></mrow><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">u=E/(100\,\mathrm{keV})</annotation></semantics></math>, the band-integrated flux is <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi mathvariant="normal">Φ</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>0.065</mn><msubsup><mo>∫</mo><mn>1</mn><mn>2</mn></msubsup><msup><mi>u</mi><mrow><mi>−</mi><mn>2.24</mn></mrow></msup><mspace width="0.167em"></mspace><mi>d</mi><mi>u</mi></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mfrac><mn>0.065</mn><mn>1.24</mn></mfrac><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mn>2</mn><mrow><mi>−</mi><mn>1.24</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\Phi&amp;=0.065\int_1^2 u^{-2.24}\,du\\
+&amp;=\frac{0.065}{1.24}(1-2^{-1.24}).
+\end{aligned}
+</annotation></semantics></math> This gives about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0302</mn><annotation encoding="application/x-tex">0.0302</annotation></semantics></math> photons per square centimeter per second.</p>
+<p>The single hole exposes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1.12</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo><mn>1.254</mn><mspace width="0.167em"></mspace><msup><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(1.12\,\mathrm{cm})^2=1.254\,\mathrm{cm}^2</annotation></semantics></math>. Half the detector’s <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2621</mn><mspace width="0.167em"></mspace><msup><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">2621\,\mathrm{cm}^2</annotation></semantics></math> sensitive area is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1310.5</mn><mspace width="0.167em"></mspace><msup><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">m</mi></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1310.5\,\mathrm{cm}^2</annotation></semantics></math>. Multiplying each area by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Φ</mi><annotation encoding="application/x-tex">\Phi</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">s</mi></mrow><annotation encoding="application/x-tex">100\,\mathrm s</annotation></semantics></math> gives about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3.8</mn><annotation encoding="application/x-tex">3.8</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3960</mn><annotation encoding="application/x-tex">3960</annotation></semantics></math> photons respectively.</p>
+<p>A <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">V</mi></mrow></mrow><annotation encoding="application/x-tex">100\,\mathrm{keV}</annotation></semantics></math> photon has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>≈</mo><mn>12.4</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">\lambda\approx12.4\,\mathrm{pm}</annotation></semantics></math>. The Fresnel number for one mask cell is about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.2</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">3.2\times10^6</annotation></semantics></math>, so geometric shadow casting is a good approximation at the cell scale. At the Crab’s distance of about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">c</mi></mrow></mrow><annotation encoding="application/x-tex">2\,\mathrm{kpc}</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>≈</mo><mn>5.2</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>20</mn></mrow></msup></mrow><annotation encoding="application/x-tex">M\approx5.2\times10^{-20}</annotation></semantics></math>. The ideal detector pattern from a point source is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="bold-italic">𝒓</mi><mi>d</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi mathvariant="normal">Φ</mi><mi>A</mi><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="bold-italic">𝒓</mi><mi>d</mi></msub><mo>+</mo><msub><mi>z</mi><mn>2</mn></msub><mi mathvariant="bold-italic">𝜽</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">I(\mathbf r_d)=\Phi A(\mathbf r_d+z_2\boldsymbol\theta)</annotation></semantics></math>. Its Fourier transform contains a phase ramp <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>e</mi><mrow><mn>2</mn><mi>π</mi><mi>i</mi><mi mathvariant="bold-italic">𝒇</mi><mo>⋅</mo><msub><mi>z</mi><mn>2</mn></msub><mi mathvariant="bold-italic">𝜽</mi></mrow></msup><annotation encoding="application/x-tex">e^{2\pi i\mathbf f\cdot z_2\boldsymbol\theta}</annotation></semantics></math>, which carries the shift.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="how-to-read-overlapping-shadows" class="level2">
+<h2 class="anchored" data-anchor-id="how-to-read-overlapping-shadows">How to read overlapping shadows</h2>
+<p>Convolution becomes multiplication in Fourier space. In an ideal measurement you could divide the spectrum of the detector image by the spectrum of the mask to recover the projected scene. With measurement error <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>η</mi><annotation encoding="application/x-tex">\eta</annotation></semantics></math>, <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mover><mi>I</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝒇</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><msub><mover><mi>A</mi><mo accent="true">̃</mo></mover><mi>p</mi></msub><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝒇</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>=</mo><msub><mover><mi>o</mi><mo accent="true">̃</mo></mover><mi>p</mi></msub><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝒇</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mfrac><mrow><mover><mi>η</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝒇</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><msub><mover><mi>A</mi><mo accent="true">̃</mo></mover><mi>p</mi></msub><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝒇</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac{\widetilde I(\mathbf f)}{\widetilde A_p(\mathbf f)}
+=\widetilde o_p(\mathbf f)+\frac{\widetilde\eta(\mathbf f)}{\widetilde A_p(\mathbf f)}.
+</annotation></semantics></math> A frequency where the mask spectrum is small amplifies the error, and a zero means direct division is undefined. A wide rectangular opening is a good demonstration because its Fourier transform has regularly spaced zeros.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="A numerical example near a Fourier zero">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>A numerical example near a Fourier zero
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>For a rectangular opening of width <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math>, the normalized transfer function <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>A</mi><mo accent="true">̃</mo></mover><mi>p</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>W</mi><mo>=</mo><mrow><mi mathvariant="normal">sin</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>π</mi><mi>W</mi><mi>f</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>π</mi><mi>W</mi><mi>f</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\widetilde A_p(f)/W=\sin(\pi W f)/(\pi W f)</annotation></semantics></math> vanishes at nonzero integer multiples of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">1/W</annotation></semantics></math>. At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mn>0.99</mn><mi>/</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">f=0.99/W</annotation></semantics></math> its value is about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0101</mn><annotation encoding="application/x-tex">0.0101</annotation></semantics></math>. In these normalized units a true object component of amplitude <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math> contributes only <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.0505</mn><annotation encoding="application/x-tex">0.0505</annotation></semantics></math> to the measurement. A measurement error of amplitude <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.20</mn><annotation encoding="application/x-tex">0.20</annotation></semantics></math> becomes an error of about <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>19.8</mn><annotation encoding="application/x-tex">19.8</annotation></semantics></math> after division, four times larger than the original feature.</p>
+</div>
+</div>
+</div>
+<p>An alternative is to slide a <strong>decoding template</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math> across the detector and calculate a dot product at each candidate shift. In the fully coded region, the shifted template has constant energy, so the strongest cross-correlation is also the best least-squares match to a fixed-amplitude template.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/06_template_matching.png" class="img-fluid figure-img" alt="A sliding template produces the largest correlation where its openings align with the observed shadow."></p>
+<figcaption>Sliding a decoding template across a detector image reveals the shift where the pattern aligns.</figcaption>
+</figure>
+</div>
+<p>Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>⋆</mi><annotation encoding="application/x-tex">\star</annotation></semantics></math> for cross-correlation. Correlating the detector image with the template gives <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>⋆</mo><mi>G</mi><mo>=</mo><msub><mi>o</mi><mi>p</mi></msub><mo>*</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>A</mi><mi>p</mi></msub><mo>⋆</mo><mi>G</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>η</mi><mo>⋆</mo><mi>G</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+I\star G=o_p*(A_p\star G)+\eta\star G.
+</annotation></semantics></math> The quantity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><msub><mi>A</mi><mi>p</mi></msub><mo>⋆</mo><mi>G</mi></mrow><annotation encoding="application/x-tex">h_{\mathrm{net}}=A_p\star G</annotation></semantics></math> is the <strong>decoded point spread function</strong>. It tells you what a single point source looks like after both the mask and the decoder. If it is a single spike, each source appears at its own location. If it has sidelobes, every bright source scatters copies of those sidelobes across the reconstruction.</p>
+<p>Try <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><msub><mi>A</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">G=A_p</annotation></semantics></math>. A single wide square opening gives a broad autocorrelation. Scatter the same openings across a larger grid and you get a sharp central peak. At zero shift all the holes match themselves, while at other shifts only some of them line up.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/07_autocorrelation_psf.png" class="img-fluid figure-img" alt="Plots compare the broad autocorrelation of a square opening with the narrow spike of a many-hole mask."></p>
+<figcaption>The autocorrelation of a wide square opening is broad. A mask made of many small openings has a narrow peak above a pedestal.</figcaption>
+</figure>
+</div>
+<section id="what-goes-wrong-with-random-holes" class="level3">
+<h3 class="anchored" data-anchor-id="what-goes-wrong-with-random-holes">What goes wrong with random holes</h3>
+<p>Early proposals used the shadow of a Fresnel zone plate or a plate of randomly scattered holes. For a roughly half-open random mask, assign the decoder weight <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math> at open cells and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math> at closed cells, so that <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mn>2</mn><mi>A</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">G=2A-1</annotation></semantics></math>. On a periodic grid, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>⋆</mo><mi>G</mi><mo>=</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mi>A</mi><mo>⋆</mo><mi>A</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">A\star G=2(A\star A)-K</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> is the number of open cells. This removes the average pedestal. The remaining overlaps still vary from one shift to the next. The typical sidelobe amplitude relative to the peak scales as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msqrt><mi>N</mi></msqrt></mrow><annotation encoding="application/x-tex">1/\sqrt{N}</annotation></semantics></math> for a grid of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> independently selected cells. <a href="https://people.csail.mit.edu/bkph/courses/papers/Coded_Aperture/Fresnel_Transform_Mertz_Young.pdf">Mertz and Young, 1961</a> · <a href="https://doi.org/10.1086/180230">Dicke, 1968</a></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/07b_random_array_imaging.png" class="img-fluid figure-img" alt="Rendered surfaces compare a two-source scene, its random-mask shadowgram, and a reconstruction with positive and negative artifacts."></p>
+<figcaption>A random coded aperture leaves false peaks and troughs around two sources even with a noiseless detector.</figcaption>
+</figure>
+</div>
+<p>This is <strong>coding noise</strong>, the deterministic pattern of false peaks and troughs produced by a particular mask. Given a bright source and a dim companion, a sidelobe from the bright source can look larger than the companion.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Watching false stars appear on an eight-cell grid">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watching false stars appear on an eight-cell grid
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Take the cyclic mask <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">A=[1,1,0,1,0,0,1,0]</annotation></semantics></math>. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mn>2</mn><mi>A</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">G=2A-1</annotation></semantics></math>, its decoded point spread function is <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mn>4</mn><mo>,</mo><mi>−</mi><mn>2</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>,</mo><mi>−</mi><mn>4</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>0</mn><mo>,</mo><mi>−</mi><mn>2</mn><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+h_{\mathrm{net}}=[4,-2,0,2,-4,2,0,-2].
+</annotation></semantics></math> Put sources of brightness <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math> at positions <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>. Their shadowgram is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mn>12</mn><mo>,</mo><mn>10</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>12</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>10</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">I=[12,10,2,12,0,2,10,0]</annotation></semantics></math>. Decoding with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><mo>⋆</mo><mi>G</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">(I\star G)/4</annotation></semantics></math> gives <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>o</mi><mo accent="true">̂</mo></mover><mi>p</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">[</mo><mn>10</mn><mo>,</mo><mi>−</mi><mn>6</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo>,</mo><mi>−</mi><mn>10</mn><mo>,</mo><mn>6</mn><mo>,</mo><mi>−</mi><mn>2</mn><mo>,</mo><mi>−</mi><mn>4</mn><mo stretchy="false" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\widehat o_p=[10,-6,2,4,-10,6,-2,-4].
+</annotation></semantics></math> The two true peaks survive at positions <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>, but false peaks of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math> outrank the dim source. These artifacts arise in an exact calculation with zero measurement noise.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="a-mask-with-no-sidelobes" class="level2">
+<h2 class="anchored" data-anchor-id="a-mask-with-no-sidelobes">A mask with no sidelobes</h2>
+<section id="uniformly-redundant-arrays" class="level3">
+<h3 class="anchored" data-anchor-id="uniformly-redundant-arrays">Uniformly redundant arrays</h3>
+<p>What if every nonzero shift produced exactly the same overlap? Fenimore and Cannon’s <strong>uniformly redundant arrays</strong> (URAs) do exactly that. Their twin-prime construction uses quadratic residues to lay out the openings. A quadratic residue is a number you can get by squaring a nonzero integer modulo a prime. The pattern looks irregular, but its cyclic autocorrelation has only two values. If there are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> open cells, the overlap is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> at zero shift and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">K/2</annotation></semantics></math> everywhere else. <a href="https://doi.org/10.1364/AO.17.000337">Fenimore and Cannon, 1978</a></p>
+<p>The same bipolar decoder <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mn>2</mn><mi>A</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">G=2A-1</annotation></semantics></math> now subtracts the whole pedestal, leaving <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msub><mo>⋆</mo><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">y</mi><mi mathvariant="normal">c</mi></mrow></msub><mi>G</mi><mo>=</mo><mi>K</mi><mspace width="0.167em"></mspace><mi>δ</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A\star_{\mathrm{cyc}}G=K\,\delta.
+</annotation></semantics></math> Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math> is 1 at zero shift and 0 everywhere else. In the ideal model the reconstruction <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>I</mi><msub><mo>⋆</mo><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">y</mi><mi mathvariant="normal">c</mi></mrow></msub><mi>G</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>K</mi></mrow><annotation encoding="application/x-tex">(I\star_{\mathrm{cyc}}G)/K</annotation></semantics></math> returns the original scene exactly. The subscript indicates <strong>cyclic</strong> correlation. A real camera can tile the mask so that, within the fully coded field of view, each source projects one complete period onto the detector. Moving off-axis then gives a cyclic shift. Outside that field, the pattern is truncated and the exact cancellation no longer applies.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/08_ura_imaging_decoding.png" class="img-fluid figure-img" alt="The two peaks in the original scene reappear at the same positions after decoding the URA shadowgram."></p>
+<figcaption>A tiled 5-by-3 URA encodes two sources. Correlation reconstructs both as isolated peaks.</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Building a 5 × 3 URA and decoding two sources">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Building a 5 × 3 URA and decoding two sources
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Take the twin primes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">r=5</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">s=3</annotation></semantics></math>. Close row <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> and open column <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> below that row. In the interior, open a cell <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(i,j)</annotation></semantics></math> when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> have the same residue status modulo <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>, respectively. The nonzero squares modulo <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math> are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>, and the only nonzero square modulo <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math> is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>. This gives <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A=\begin{pmatrix}
+0&amp;0&amp;0\\
+1&amp;1&amp;0\\
+1&amp;0&amp;1\\
+1&amp;0&amp;1\\
+1&amp;1&amp;0
+\end{pmatrix}.
+</annotation></semantics></math> In general this rule gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mi>s</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">K=(rs+1)/2</annotation></semantics></math> open cells. Here there are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math>, and every nonzero cyclic shift aligns exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math> of them with open cells in the original mask. For instance, shifting one column to the right matches one opening in each nonempty row.</p>
+<p>Now put sources of brightness <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>10</mn><annotation encoding="application/x-tex">10</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math> at grid positions <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,2)</annotation></semantics></math>, counting from zero. The detector image is the sum of two shifted masks: <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>,</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>10</mn><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>j</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mspace width="1.0em"></mspace><mo>+</mo><mn>2</mn><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>i</mi><mo>−</mo><mn>3</mn><mo>,</mo><mi>j</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+I(i,j)&amp;=10A(i-1,j-1)\\
+&amp;\quad+2A(i-3,j-2),
+\end{aligned}
+</annotation></semantics></math> with indices taken modulo the grid dimensions. Its correlation with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi><annotation encoding="application/x-tex">G</annotation></semantics></math> gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>80</mn><annotation encoding="application/x-tex">80</annotation></semantics></math> at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1)</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>16</mn><annotation encoding="application/x-tex">16</annotation></semantics></math> at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,2)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> everywhere else. Dividing by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math> recovers the original brightnesses.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="modified-uniformly-redundant-arrays" class="level3">
+<h3 class="anchored" data-anchor-id="modified-uniformly-redundant-arrays">Modified uniformly redundant arrays</h3>
+<p>Twin-prime URAs are rectangular. Gottesman and Fenimore’s <strong>modified uniformly redundant arrays</strong> (MURAs) give a square option. Use the same residue rule for rows and columns, this time with the same odd prime <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>. The mask has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msup><mi>p</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">K=(p^2-1)/2</annotation></semantics></math> open cells. Its autocorrelation at nonzero lags is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">K/2</annotation></semantics></math> where the mask is closed and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>/</mi><mn>2</mn><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">K/2-1</annotation></semantics></math> where it is open. Using <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>A</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2A-1</annotation></semantics></math> alone therefore leaves a sidelobe of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math> at every lag corresponding to an open cell. <a href="https://doi.org/10.1364/AO.28.004344">Gottesman and Fenimore, 1989</a></p>
+<p>The fix is one cell in the decoder. Set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">G(0,0)=+1</annotation></semantics></math> even though <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A(0,0)=0</annotation></semantics></math>. This adds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>A</mi></mrow><annotation encoding="application/x-tex">2A</annotation></semantics></math> to the correlation, cancelling those <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math> values and leaving the central peak at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>. The IBIS mask used a tiled pattern based on a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>53</mn><mo>×</mo><mn>53</mn></mrow><annotation encoding="application/x-tex">53\times53</annotation></semantics></math> MURA. <a href="https://www.aanda.org/articles/aa/pdf/2006/16/aa4804-06.pdf">Foschini et al., 2006</a></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/09_ura_mura_psf.png" class="img-fluid figure-img" alt="Mask grids and point-spread surfaces show one central peak and zero off-peak response for each design."></p>
+<figcaption>A 13-by-11 twin-prime URA and a 13-by-13 square MURA both decode to an isolated peak on a periodic grid.</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="What one decoder cell does in a 5 × 5 MURA">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>What one decoder cell does in a 5 × 5 MURA
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The residue rule makes the mask <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>1</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A=\begin{pmatrix}
+0&amp;0&amp;0&amp;0&amp;0\\
+1&amp;1&amp;0&amp;0&amp;1\\
+1&amp;0&amp;1&amp;1&amp;0\\
+1&amp;0&amp;1&amp;1&amp;0\\
+1&amp;1&amp;0&amp;0&amp;1
+\end{pmatrix}.
+</annotation></semantics></math> There are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>12</mn><annotation encoding="application/x-tex">12</annotation></semantics></math> open cells, and the autocorrelation outside the origin is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math> at open cells and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math> at closed cells. Subtracting <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>12</mn><annotation encoding="application/x-tex">12</annotation></semantics></math> from twice the autocorrelation leaves <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math> at each open cell. Flip the sign at the decoder origin and the decoded response becomes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mi>δ</mi></mrow><annotation encoding="application/x-tex">12\delta</annotation></semantics></math>.</p>
+<p>Put a source of brightness <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>12</mn><annotation encoding="application/x-tex">12</annotation></semantics></math> at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,0)</annotation></semantics></math> and a companion of brightness <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math> at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,3)</annotation></semantics></math>. That second position happens to be an open mask cell. With the unmodified decoder, the bright source’s sidelobe subtracts <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mi>/</mi><mn>12</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">12(2/12)=2</annotation></semantics></math> from the companion, making it appear to have brightness <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>. With the modified decoder, the two points have their original brightnesses and every other cell is zero in the noiseless reconstruction.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="more-photons-can-also-mean-more-noise" class="level2">
+<h2 class="anchored" data-anchor-id="more-photons-can-also-mean-more-noise">More photons can also mean more noise</h2>
+<p>An ideal URA or MURA cancels the sidelobes from the mask. The photons still arrive at random, the detector still sees background, and real mask tiles can transmit some radiation or block oblique rays through an opening. Poisson shot noise introduces a trade-off in particular. Each reconstructed pixel is a signed sum over the whole detector. Counts can cancel in the mean, while their variances add.</p>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> be the number of detector cells and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> the number of open mask cells. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(r)</annotation></semantics></math> be the expected count from sky pixel <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> through one hole, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>O</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><msub><mo>∑</mo><mi>r</mi></msub><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O_{\mathrm{tot}}=\sum_r O(r)</annotation></semantics></math> the total scene contribution through one hole, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> the mean background per detector cell. After subtracting the mean background, the decoded sum has mean <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">K O(r)</annotation></semantics></math> and variance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><msub><mi>O</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>+</mo><mi>N</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">K O_{\mathrm{tot}}+NB</annotation></semantics></math>. A single pinhole gives mean <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(r)</annotation></semantics></math> and variance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">O(r)+B</annotation></semantics></math>. For a mask that’s about half open, the ratio of signal-to-noise ratios is <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">R</mi></mrow><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>≈</mo><msqrt><mi>K</mi></msqrt><mspace width="0.167em"></mspace><msqrt><mfrac><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>B</mi></mrow><mrow><msub><mi>O</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>+</mo><mn>2</mn><mi>B</mi></mrow></mfrac></msqrt><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\frac{\mathrm{SNR}_{\mathrm{coded}}(r)}
+{\mathrm{SNR}_{\mathrm{pinhole}}(r)}
+\approx
+\sqrt K\,\sqrt{\frac{O(r)+B}{O_{\mathrm{tot}}+2B}}.
+</annotation></semantics></math></p>
+<ul>
+<li><strong>One bright source and little background.</strong> The ratio approaches <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mi>K</mi></msqrt><annotation encoding="application/x-tex">\sqrt K</annotation></semantics></math> because the extra holes collect more photons from that source.</li>
+<li><strong>Background-dominated counts.</strong> The ratio approaches <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mi>K</mi><mi>/</mi><mn>2</mn></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{K/2}</annotation></semantics></math> in this model. The source signal still grows with the number of holes.</li>
+<li><strong>A uniformly bright scene and little background.</strong> Each sky cell contributes shot noise to every reconstructed cell. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≈</mo><mn>2</mn><mi>K</mi></mrow><annotation encoding="application/x-tex">N\approx2K</annotation></semantics></math>, the ratio falls to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">1/\sqrt{2}</annotation></semantics></math>, so a single pinhole gives the higher per-pixel SNR in this comparison.</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled" title="Where the decoded variance comes from">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Where the decoded variance comes from
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The counts in detector cell <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> are Poisson with mean <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>I</mi><mo accent="true">‾</mo></mover><mi>j</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>u</mi></msub><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mi>A</mi><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>−</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">\bar I_j=\sum_u O(u)A(j-u)+B</annotation></semantics></math>. The mean of the decoded sum <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mo>∑</mo><mi>j</mi></msub><msub><mi>I</mi><mi>j</mi></msub><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>−</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">S(r)=\sum_j I_jG(j-r)</annotation></semantics></math> is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>B</mi><msub><mo>∑</mo><mi>j</mi></msub><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">K O(r)+B\sum_j G(j)</annotation></semantics></math> under the periodic model. Subtract the known constant background term. Because the counts are independent across detector cells and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>−</mo><mi>r</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">G(j-r)^2=1</annotation></semantics></math>, <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Var</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mover><mi>I</mi><mo accent="true">‾</mo></mover><mi>j</mi></msub><mo>=</mo><mi>K</mi><msub><mi>O</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>+</mo><mi>N</mi><mi>B</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\operatorname{Var}(S(r))=\sum_j\bar I_j=K O_{\mathrm{tot}}+NB.
+</annotation></semantics></math> Independent readout noise would add <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> times the readout variance of one cell. Reconstructed sky pixels can be correlated because they use the same detector counts.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="beyond-gamma-ray-telescopes" class="level2">
+<h2 class="anchored" data-anchor-id="beyond-gamma-ray-telescopes">Beyond gamma-ray telescopes</h2>
+<p>The same idea can encode information that a conventional camera would lose or mix together. The choice of mask depends on what you want to recover.</p>
+<ul>
+<li><strong>Depth and refocusing.</strong> A patterned aperture in a camera lens gives defocus a depth-dependent signature. Levin and colleagues used that signature to estimate depth and reconstruct an all-in-focus image from the same exposure. <a href="https://people.csail.mit.edu/billf/papers/CodedAperture-LevinEtAl-SIGGRAPH07.pdf">Levin et al., 2007</a></li>
+<li><strong>Hyperspectral imaging.</strong> CASSI pairs a mask with a disperser. Different wavelengths shift the coded image by different amounts, giving the reconstruction enough structure to estimate a spectral cube from a single 2D exposure under a scene model. <a href="https://doi.org/10.1364/AO.47.000B44">Wagadarikar et al., 2008</a></li>
+<li><strong>Lensless cameras.</strong> FlatCam puts a thin coded mask just above a bare sensor. DiffuserCam uses a phase diffuser to give points at different depths different patterns, enabling single-exposure 3D imaging. <a href="https://arxiv.org/abs/1509.00116">Asif et al., 2017</a> · <a href="https://arxiv.org/abs/1710.02134">Antipa et al., 2018</a></li>
+<li><strong>Ultrafast photography.</strong> Compressed ultrafast photography combines a digital micromirror pattern with a streak camera and reconstructs a sequence from a single shot. The reported system reached <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>11</mn></msup><annotation encoding="application/x-tex">10^{11}</annotation></semantics></math> frames per second. <a href="https://www.nature.com/articles/nature14005">Gao et al., 2014</a></li>
+<li><strong>Nuclear medicine.</strong> Coded gamma-ray cameras can use complementary mask measurements to reduce artifacts that arise when imaging nearby sources, where mask magnification changes with depth. <a href="https://www.sciencedirect.com/science/article/abs/pii/S0168900201013262">Accorsi et al., 2001</a></li>
+<li><strong>Learned optics.</strong> PhaseCam3D optimizes a phase mask jointly with a reconstruction algorithm for single-view depth estimation. The optics and the decoder are trained toward the same measurement goal. <a href="https://par.nsf.gov/servlets/purl/10106206">Wu et al., 2019</a></li>
+</ul>
+<p>The Crab example brings two design choices together. The hole size sets the angular scale of a shadow feature. The pattern and decoder determine whether those extra photons help you see a faint source next to a bright one.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button,
+          { trigger: "manual",
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/ksd3\.github\.io");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config);
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined;
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              }
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            }
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,237 @@
+---
+title: "How to photograph the gamma-ray sky with shadows"
+date: 2026-12-13
+categories: [physics, astronomy, computational-imaging]
+description: "How coded apertures turn overlapping shadows into images, from pinhole geometry to the tungsten mask on INTEGRAL."
+image: figures/08_ura_imaging_decoding.png
+format:
+  html:
+    toc-depth: 2
+---
+
+Imagine trying to photograph the Crab Nebula in gamma rays with a pinhole camera. Make the hole small enough to resolve two nearby sources and hardly any photons get through. Make it wider and the two sources blur together. Now try a third option. Drill hundreds of small holes in the plate and record all of their overlapping shadows. The result on the detector looks scrambled, but every source has left its own shifted copy of a pattern you already know.
+
+This is **coded aperture imaging**. The mask lets the telescope collect more photons, and the reconstruction turns the recorded shadows into a picture of the sky. The interesting part is choosing a pattern whose shadows can be disentangled even when one source is much brighter than another.
+
+## Why work with shadows?
+
+A familiar example is the dental X-ray machine. It records the shadow cast by your teeth directly on a sensor. At a photon energy of about $41\,\mathrm{keV}$, the wavelength is roughly $30\,\mathrm{pm}$ and the refractive index of fused silica differs from 1 by only about $3\times10^{-7}$. The bending power of an ordinary glass lens is tiny at that energy. Specialized compound lenses can focus hard X-rays, but sharp geometric shadows are much easier to arrange with millimeter-scale masks. [Snigirev et al., 1996](https://www.nature.com/articles/384049a0)
+
+The scale that tells us how much diffraction to expect is the Fresnel number $N_F=a^2/(\lambda z)$ for a feature of width $a$ and a detector a distance $z$ away. Take those same X-rays and put a detector $10\,\mathrm{cm}$ behind a mask. Features near $\sqrt{\lambda z}\approx1.7\,\mu\mathrm{m}$ give $N_F\sim1$. Millimeter-scale features give $N_F\gg1$, so the shadow is well described by straight rays at the scale of a mask element.
+
+::: {.callout-note collapse="true" title="Where the refractive-index estimate comes from"}
+Model a bound electron as a damped oscillator with resonance $\omega_0$ and damping $\gamma$. For an electric field oscillating at angular frequency $\omega$, the electron response gives
+$$
+n^2(\omega)=1+\frac{\omega_p^2}{\omega_0^2-\omega^2-i\gamma\omega}.
+$$
+Here $\omega_p^2=Ne^2/(\varepsilon_0m)$, where $N$ is electron density, $e$ is the magnitude of the electron charge and $m$ is its mass. Far above the binding resonances, $n\approx1-\omega_p^2/(2\omega^2)$. With $N\approx6.6\times10^{29}\,\mathrm{m}^{-3}$ for fused silica and $\omega\approx6.3\times10^{19}\,\mathrm{rad/s}$ for a $41\,\mathrm{keV}$ photon, this gives $1-n\approx2.7\times10^{-7}$.
+:::
+
+## From a pinhole to a shadowgram
+
+Put an object plane a distance $z_1$ in front of a mask and a detector a distance $z_2$ behind it. A straight ray from an object point $\mathbf r_o$ through an opening at $\mathbf r_a$ will arrive at
+$$
+\mathbf r_d=(1+M)\mathbf r_a-M\mathbf r_o,\qquad M=\frac{z_2}{z_1}.
+$$
+
+The two terms do different jobs. Moving the source shifts the image in the opposite direction by $M$ times the displacement. Moving the opening shifts the image in the same direction by $1+M$ times the displacement. The small-angle geometry follows directly from similar triangles.
+
+![A point source moving across the object plane shifts its detector spot in the opposite direction.](figures/01_one_point_one_pinhole.png){fig-alt="Ray diagrams show a centered source and an offset source passing through the same pinhole."}
+
+A centered pinhole gives an inverted, scaled image of the object. Every point source contributes one spot. With incoherent sources, their intensities simply add.
+
+![Several point sources imaged through one pinhole form an inverted picture on the detector.](figures/02_many_points_one_pinhole.png){fig-alt="Rays from multiple source points cross at the pinhole and form spots in reverse order."}
+
+Add several pinholes and each source now makes a copy of the entire pinhole pattern. Equivalently, each pinhole makes a separate, shifted image of the object, and the detector adds them all.
+
+![Several point sources imaged through several pinholes make overlapping copies of the aperture pattern.](figures/03_many_points_many_pinholes.png){fig-alt="Every source illuminates multiple holes, producing a cluster of spots on the detector."}
+
+Replace the pinholes with a continuous opening and each point source casts a shifted shadow of the full opening. A wide opening lets more photons through, but each of those shadows is wide too.
+
+![Three point sources cast overlapping shadows through one continuous aperture.](figures/04_many_points_continuous_aperture.png){fig-alt="The diagram follows rays from three points through a finite opening to show the displaced detector footprints."}
+
+Finally, a continuous object is a continuum of shifted aperture shadows. Adding them is a two-dimensional convolution. Write $o_p$ for the inverted and scaled scene an ideal pinhole would project and $A_p$ for the projected mask transmission. After absorbing a common geometric factor into the units, the detector image is
+$$
+I=o_p*A_p.
+$$
+
+![A continuous scene becomes a detector image by convolution with the projected aperture.](figures/05_continuous_object_continuous_aperture.png){fig-alt="A spatially extended source and aperture produce an overlapping irradiance pattern on the detector."}
+
+::: {.callout-note collapse="true" title="Deriving the convolution"}
+Let $A(\mathbf r_a)$ be the mask transmission and $o(\mathbf r_o)$ be the source intensity per unit area in the object plane. In the paraxial model, the inverse-square factor is approximately constant across the detector. Set $A_p(\mathbf r)=A(\mathbf r/(1+M))$ and integrate over source positions:
+$$
+\begin{gathered}
+I(\mathbf r_d)=\frac{1}{(z_1+z_2)^2}\\
+{}\times\iint o(\mathbf r_o)\,A_p(\mathbf r_d+M\mathbf r_o)\,d^2\mathbf r_o.
+\end{gathered}
+$$
+With $\mathbf r'=-M\mathbf r_o$, the Jacobian is $1/M^2$ and the projected object is $o_p(\mathbf r')=M^{-2}o(-\mathbf r'/M)$. The integral is then $(o_p*A_p)(\mathbf r_d)/(z_1+z_2)^2$. We can incorporate the prefactor into $o_p$ for the rest of the discussion.
+:::
+
+For astronomical sources, $M$ is effectively zero, so the shadow is the same size as the mask. A point source at a small angle $\boldsymbol\theta$ to the telescope axis shifts the pattern by $-z_2\boldsymbol\theta$. The shift tells you where to look in the sky, and how strongly the pattern appears tells you how bright the source is.
+
+## A thousand times more photons from the Crab
+
+The IBIS imager on ESA's INTEGRAL observatory put a tungsten mask $3.2\,\mathrm m$ above its ISGRI detector. Its $11.2\,\mathrm{mm}$ mask elements set an angular scale of $11.2\,\mathrm{mm}/3.2\,\mathrm m\approx12$ arcminutes. A source one degree off-axis shifts the shadow by $5.6\,\mathrm{cm}$, or about five mask elements. [Ubertini et al., 2003](https://doi.org/10.1051/0004-6361:20031224) · [Lebrun et al., 2003](https://arxiv.org/abs/astro-ph/0310362)
+
+How much does opening half the mask buy you? In a simplified $100\,\mathrm s$ observation of the Crab in the $100$–$200\,\mathrm{keV}$ band, a single hole of that size would admit about **four photons**. A half-open mask illuminating the full ISGRI sensitive area would admit about **four thousand**. Both use the same mask-element size, which sets the angular scale. The counts are idealized estimates before detector efficiency, background and other instrument losses. [Jourdain and Roques, 2009](https://arxiv.org/abs/0909.3437)
+
+::: {.callout-note collapse="true" title="Estimating the photon counts and the mask shift"}
+Use the approximate Crab spectrum $F(E)=6.5\times10^{-4}(E/100\,\mathrm{keV})^{-2.24}$ in photons per $\mathrm{cm}^2$, second and $\mathrm{keV}$. With $u=E/(100\,\mathrm{keV})$, the band-integrated flux is
+$$
+\begin{aligned}
+\Phi&=0.065\int_1^2 u^{-2.24}\,du\\
+&=\frac{0.065}{1.24}(1-2^{-1.24}).
+\end{aligned}
+$$
+This gives about $0.0302$ photons per square centimeter per second.
+
+The single hole exposes $(1.12\,\mathrm{cm})^2=1.254\,\mathrm{cm}^2$. Half the detector's $2621\,\mathrm{cm}^2$ sensitive area is $1310.5\,\mathrm{cm}^2$. Multiplying each area by $\Phi$ and $100\,\mathrm s$ gives about $3.8$ and $3960$ photons respectively.
+
+A $100\,\mathrm{keV}$ photon has $\lambda\approx12.4\,\mathrm{pm}$. The Fresnel number for one mask cell is about $3.2\times10^6$, so geometric shadow casting is a good approximation at the cell scale. At the Crab's distance of about $2\,\mathrm{kpc}$, $M\approx5.2\times10^{-20}$. The ideal detector pattern from a point source is $I(\mathbf r_d)=\Phi A(\mathbf r_d+z_2\boldsymbol\theta)$. Its Fourier transform contains a phase ramp $e^{2\pi i\mathbf f\cdot z_2\boldsymbol\theta}$, which carries the shift.
+:::
+
+## How to read overlapping shadows
+
+Convolution becomes multiplication in Fourier space. In an ideal measurement you could divide the spectrum of the detector image by the spectrum of the mask to recover the projected scene. With measurement error $\eta$,
+$$
+\frac{\widetilde I(\mathbf f)}{\widetilde A_p(\mathbf f)}
+=\widetilde o_p(\mathbf f)+\frac{\widetilde\eta(\mathbf f)}{\widetilde A_p(\mathbf f)}.
+$$
+A frequency where the mask spectrum is small amplifies the error, and a zero means direct division is undefined. A wide rectangular opening is a good demonstration because its Fourier transform has regularly spaced zeros.
+
+::: {.callout-note collapse="true" title="A numerical example near a Fourier zero"}
+For a rectangular opening of width $W$, the normalized transfer function $\widetilde A_p(f)/W=\sin(\pi W f)/(\pi W f)$ vanishes at nonzero integer multiples of $1/W$. At $f=0.99/W$ its value is about $0.0101$. In these normalized units a true object component of amplitude $5$ contributes only $0.0505$ to the measurement. A measurement error of amplitude $0.20$ becomes an error of about $19.8$ after division, four times larger than the original feature.
+:::
+
+An alternative is to slide a **decoding template** $G$ across the detector and calculate a dot product at each candidate shift. In the fully coded region, the shifted template has constant energy, so the strongest cross-correlation is also the best least-squares match to a fixed-amplitude template.
+
+![Sliding a decoding template across a detector image reveals the shift where the pattern aligns.](figures/06_template_matching.png){fig-alt="A sliding template produces the largest correlation where its openings align with the observed shadow."}
+
+Write $\star$ for cross-correlation. Correlating the detector image with the template gives
+$$
+I\star G=o_p*(A_p\star G)+\eta\star G.
+$$
+The quantity $h_{\mathrm{net}}=A_p\star G$ is the **decoded point spread function**. It tells you what a single point source looks like after both the mask and the decoder. If it is a single spike, each source appears at its own location. If it has sidelobes, every bright source scatters copies of those sidelobes across the reconstruction.
+
+Try $G=A_p$. A single wide square opening gives a broad autocorrelation. Scatter the same openings across a larger grid and you get a sharp central peak. At zero shift all the holes match themselves, while at other shifts only some of them line up.
+
+![The autocorrelation of a wide square opening is broad. A mask made of many small openings has a narrow peak above a pedestal.](figures/07_autocorrelation_psf.png){fig-alt="Plots compare the broad autocorrelation of a square opening with the narrow spike of a many-hole mask."}
+
+### What goes wrong with random holes
+
+Early proposals used the shadow of a Fresnel zone plate or a plate of randomly scattered holes. For a roughly half-open random mask, assign the decoder weight $+1$ at open cells and $-1$ at closed cells, so that $G=2A-1$. On a periodic grid, $A\star G=2(A\star A)-K$, where $K$ is the number of open cells. This removes the average pedestal. The remaining overlaps still vary from one shift to the next. The typical sidelobe amplitude relative to the peak scales as $1/\sqrt{N}$ for a grid of $N$ independently selected cells. [Mertz and Young, 1961](https://people.csail.mit.edu/bkph/courses/papers/Coded_Aperture/Fresnel_Transform_Mertz_Young.pdf) · [Dicke, 1968](https://doi.org/10.1086/180230)
+
+![A random coded aperture leaves false peaks and troughs around two sources even with a noiseless detector.](figures/07b_random_array_imaging.png){fig-alt="Rendered surfaces compare a two-source scene, its random-mask shadowgram, and a reconstruction with positive and negative artifacts."}
+
+This is **coding noise**, the deterministic pattern of false peaks and troughs produced by a particular mask. Given a bright source and a dim companion, a sidelobe from the bright source can look larger than the companion.
+
+::: {.callout-note collapse="true" title="Watching false stars appear on an eight-cell grid"}
+Take the cyclic mask $A=[1,1,0,1,0,0,1,0]$. With $G=2A-1$, its decoded point spread function is
+$$
+h_{\mathrm{net}}=[4,-2,0,2,-4,2,0,-2].
+$$
+Put sources of brightness $10$ and $2$ at positions $0$ and $2$. Their shadowgram is $I=[12,10,2,12,0,2,10,0]$. Decoding with $(I\star G)/4$ gives
+$$
+\widehat o_p=[10,-6,2,4,-10,6,-2,-4].
+$$
+The two true peaks survive at positions $0$ and $2$, but false peaks of $4$ and $6$ outrank the dim source. These artifacts arise in an exact calculation with zero measurement noise.
+:::
+
+## A mask with no sidelobes
+
+### Uniformly redundant arrays
+
+What if every nonzero shift produced exactly the same overlap? Fenimore and Cannon's **uniformly redundant arrays** (URAs) do exactly that. Their twin-prime construction uses quadratic residues to lay out the openings. A quadratic residue is a number you can get by squaring a nonzero integer modulo a prime. The pattern looks irregular, but its cyclic autocorrelation has only two values. If there are $K$ open cells, the overlap is $K$ at zero shift and $K/2$ everywhere else. [Fenimore and Cannon, 1978](https://doi.org/10.1364/AO.17.000337)
+
+The same bipolar decoder $G=2A-1$ now subtracts the whole pedestal, leaving
+$$
+A\star_{\mathrm{cyc}}G=K\,\delta.
+$$
+Here $\delta$ is 1 at zero shift and 0 everywhere else. In the ideal model the reconstruction $(I\star_{\mathrm{cyc}}G)/K$ returns the original scene exactly. The subscript indicates **cyclic** correlation. A real camera can tile the mask so that, within the fully coded field of view, each source projects one complete period onto the detector. Moving off-axis then gives a cyclic shift. Outside that field, the pattern is truncated and the exact cancellation no longer applies.
+
+![A tiled 5-by-3 URA encodes two sources. Correlation reconstructs both as isolated peaks.](figures/08_ura_imaging_decoding.png){fig-alt="The two peaks in the original scene reappear at the same positions after decoding the URA shadowgram."}
+
+::: {.callout-note collapse="true" title="Building a 5 × 3 URA and decoding two sources"}
+Take the twin primes $r=5$ and $s=3$. Close row $0$ and open column $0$ below that row. In the interior, open a cell $(i,j)$ when $i$ and $j$ have the same residue status modulo $r$ and $s$, respectively. The nonzero squares modulo $5$ are $1$ and $4$, and the only nonzero square modulo $3$ is $1$. This gives
+$$
+A=\begin{pmatrix}
+0&0&0\\
+1&1&0\\
+1&0&1\\
+1&0&1\\
+1&1&0
+\end{pmatrix}.
+$$
+In general this rule gives $K=(rs+1)/2$ open cells. Here there are $8$, and every nonzero cyclic shift aligns exactly $4$ of them with open cells in the original mask. For instance, shifting one column to the right matches one opening in each nonempty row.
+
+Now put sources of brightness $10$ and $2$ at grid positions $(1,1)$ and $(3,2)$, counting from zero. The detector image is the sum of two shifted masks:
+$$
+\begin{aligned}
+I(i,j)&=10A(i-1,j-1)\\
+&\quad+2A(i-3,j-2),
+\end{aligned}
+$$
+with indices taken modulo the grid dimensions. Its correlation with $G$ gives $80$ at $(1,1)$, $16$ at $(3,2)$ and $0$ everywhere else. Dividing by $8$ recovers the original brightnesses.
+:::
+
+### Modified uniformly redundant arrays
+
+Twin-prime URAs are rectangular. Gottesman and Fenimore's **modified uniformly redundant arrays** (MURAs) give a square option. Use the same residue rule for rows and columns, this time with the same odd prime $p$. The mask has $K=(p^2-1)/2$ open cells. Its autocorrelation at nonzero lags is $K/2$ where the mask is closed and $K/2-1$ where it is open. Using $2A-1$ alone therefore leaves a sidelobe of $-2$ at every lag corresponding to an open cell. [Gottesman and Fenimore, 1989](https://doi.org/10.1364/AO.28.004344)
+
+The fix is one cell in the decoder. Set $G(0,0)=+1$ even though $A(0,0)=0$. This adds $2A$ to the correlation, cancelling those $-2$ values and leaving the central peak at $K$. The IBIS mask used a tiled pattern based on a $53\times53$ MURA. [Foschini et al., 2006](https://www.aanda.org/articles/aa/pdf/2006/16/aa4804-06.pdf)
+
+![A 13-by-11 twin-prime URA and a 13-by-13 square MURA both decode to an isolated peak on a periodic grid.](figures/09_ura_mura_psf.png){fig-alt="Mask grids and point-spread surfaces show one central peak and zero off-peak response for each design."}
+
+::: {.callout-note collapse="true" title="What one decoder cell does in a 5 × 5 MURA"}
+The residue rule makes the mask
+$$
+A=\begin{pmatrix}
+0&0&0&0&0\\
+1&1&0&0&1\\
+1&0&1&1&0\\
+1&0&1&1&0\\
+1&1&0&0&1
+\end{pmatrix}.
+$$
+There are $12$ open cells, and the autocorrelation outside the origin is $5$ at open cells and $6$ at closed cells. Subtracting $12$ from twice the autocorrelation leaves $-2$ at each open cell. Flip the sign at the decoder origin and the decoded response becomes $12\delta$.
+
+Put a source of brightness $12$ at $(0,0)$ and a companion of brightness $3$ at $(2,3)$. That second position happens to be an open mask cell. With the unmodified decoder, the bright source's sidelobe subtracts $12(2/12)=2$ from the companion, making it appear to have brightness $1$. With the modified decoder, the two points have their original brightnesses and every other cell is zero in the noiseless reconstruction.
+:::
+
+## More photons can also mean more noise
+
+An ideal URA or MURA cancels the sidelobes from the mask. The photons still arrive at random, the detector still sees background, and real mask tiles can transmit some radiation or block oblique rays through an opening. Poisson shot noise introduces a trade-off in particular. Each reconstructed pixel is a signed sum over the whole detector. Counts can cancel in the mean, while their variances add.
+
+Let $N$ be the number of detector cells and $K$ the number of open mask cells. Let $O(r)$ be the expected count from sky pixel $r$ through one hole, $O_{\mathrm{tot}}=\sum_r O(r)$ the total scene contribution through one hole, and $B$ the mean background per detector cell. After subtracting the mean background, the decoded sum has mean $K O(r)$ and variance $K O_{\mathrm{tot}}+NB$. A single pinhole gives mean $O(r)$ and variance $O(r)+B$. For a mask that's about half open, the ratio of signal-to-noise ratios is
+$$
+\frac{\mathrm{SNR}_{\mathrm{coded}}(r)}
+{\mathrm{SNR}_{\mathrm{pinhole}}(r)}
+\approx
+\sqrt K\,\sqrt{\frac{O(r)+B}{O_{\mathrm{tot}}+2B}}.
+$$
+
+- **One bright source and little background.** The ratio approaches $\sqrt K$ because the extra holes collect more photons from that source.
+- **Background-dominated counts.** The ratio approaches $\sqrt{K/2}$ in this model. The source signal still grows with the number of holes.
+- **A uniformly bright scene and little background.** Each sky cell contributes shot noise to every reconstructed cell. With $N\approx2K$, the ratio falls to $1/\sqrt{2}$, so a single pinhole gives the higher per-pixel SNR in this comparison.
+
+::: {.callout-note collapse="true" title="Where the decoded variance comes from"}
+The counts in detector cell $j$ are Poisson with mean $\bar I_j=\sum_u O(u)A(j-u)+B$. The mean of the decoded sum $S(r)=\sum_j I_jG(j-r)$ is $K O(r)+B\sum_j G(j)$ under the periodic model. Subtract the known constant background term. Because the counts are independent across detector cells and $G(j-r)^2=1$,
+$$
+\operatorname{Var}(S(r))=\sum_j\bar I_j=K O_{\mathrm{tot}}+NB.
+$$
+Independent readout noise would add $N$ times the readout variance of one cell. Reconstructed sky pixels can be correlated because they use the same detector counts.
+:::
+
+## Beyond gamma-ray telescopes
+
+The same idea can encode information that a conventional camera would lose or mix together. The choice of mask depends on what you want to recover.
+
+- **Depth and refocusing.** A patterned aperture in a camera lens gives defocus a depth-dependent signature. Levin and colleagues used that signature to estimate depth and reconstruct an all-in-focus image from the same exposure. [Levin et al., 2007](https://people.csail.mit.edu/billf/papers/CodedAperture-LevinEtAl-SIGGRAPH07.pdf)
+- **Hyperspectral imaging.** CASSI pairs a mask with a disperser. Different wavelengths shift the coded image by different amounts, giving the reconstruction enough structure to estimate a spectral cube from a single 2D exposure under a scene model. [Wagadarikar et al., 2008](https://doi.org/10.1364/AO.47.000B44)
+- **Lensless cameras.** FlatCam puts a thin coded mask just above a bare sensor. DiffuserCam uses a phase diffuser to give points at different depths different patterns, enabling single-exposure 3D imaging. [Asif et al., 2017](https://arxiv.org/abs/1509.00116) · [Antipa et al., 2018](https://arxiv.org/abs/1710.02134)
+- **Ultrafast photography.** Compressed ultrafast photography combines a digital micromirror pattern with a streak camera and reconstructs a sequence from a single shot. The reported system reached $10^{11}$ frames per second. [Gao et al., 2014](https://www.nature.com/articles/nature14005)
+- **Nuclear medicine.** Coded gamma-ray cameras can use complementary mask measurements to reduce artifacts that arise when imaging nearby sources, where mask magnification changes with depth. [Accorsi et al., 2001](https://www.sciencedirect.com/science/article/abs/pii/S0168900201013262)
+- **Learned optics.** PhaseCam3D optimizes a phase mask jointly with a reconstruction algorithm for single-view depth estimation. The optics and the decoder are trained toward the same measurement goal. [Wu et al., 2019](https://par.nsf.gov/servlets/purl/10106206)
+
+The Crab example brings two design choices together. The hole size sets the angular scale of a shadow feature. The pattern and decoder determine whether those extra photons help you see a faint source next to a bright one.
