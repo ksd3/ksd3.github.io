@@ -15,6 +15,8 @@ format:
         </style>
 ---
 
+I wrote this guest chapter for a forthcoming textbook on computational Fourier optics aimed at second-year undergraduates. [Read *Engineering Fourier Optics* online](https://alanknguyen.com/notes/engineering-fourier-optics/).
+
 # Introduction
 
 So far, we have looked at Fourier optics as a means of describing image formation through the mathematical language of wave propagation and linear systems. In doing so, we have largely considered optical elements as devices that transform an input _field_ into an output field, with the ultimate goal of forming an image. In conventional imaging, the goal is to preserve the spatial structure of the scene as faithfully as possible, allowing a lens or aperture to form an image on a detector. However, in many cases this is not possible. For example, information about the inner structure of the human body can be obtained by shooting it with X-rays—requiring specialized sensors to read them—but you don't see a focusing lens in X-ray setups at the dentist!
