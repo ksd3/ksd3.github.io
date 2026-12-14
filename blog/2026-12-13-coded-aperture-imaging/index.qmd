@@ -28,15 +28,15 @@ So far, we have looked at Fourier optics as a means of describing image formatio
 Why don't lenses work for X-rays? To see, recall how a medium acquires its refractive index from the response of bound electrons to an electromagnetic wave $\mathbf{E}(t) = \mathbf{E}_0 e^{-i\omega t}$. Modeling a bound electron (mass $m$, charge $-e$) as a damped harmonic oscillator with binding frequency $\omega_0$ and damping rate $\gamma$, its equation of motion is
 $$
 m\left(\ddot{\mathbf{r}} + \gamma \dot{\mathbf{r}} + \omega_0^2 \mathbf{r}\right) = -e\mathbf{E}(t),
-$$ {#eq-electron-motion}
+$$
 which has the steady-state solution
 $$
 \mathbf{r}(t) = \frac{-e/m}{\omega_0^2 - \omega^2 - i\gamma\omega}\,\mathbf{E}(t).
-$$ {#eq-2}
+$$
 For a material with $N$ electrons per unit volume, the induced polarization is $\mathbf{P} = -Ne\mathbf{r} = \varepsilon_0 \chi(\omega)\mathbf{E}$, giving a refractive index $n(\omega) = \sqrt{1 + \chi(\omega)}$ satisfying
 $$
 n^2(\omega) = 1 + \frac{\omega_p^2}{\omega_0^2 - \omega^2 - i\gamma\omega}, \qquad \omega_p = \sqrt{\frac{Ne^2}{\varepsilon_0 m}},
-$$ {#eq-refractive-index}
+$$
 where $\omega_p$ is the material's plasma frequency. For visible light, $\omega$ sits below and close enough to the electronic resonances of glass that bound electrons respond strongly, yielding $n \approx 1.5$. Now take a typical dental X-ray with a frequency of $\nu = 10^{19}\text{ Hz}$ ($\omega = 2\pi\nu \approx 6.3 \times 10^{19}\text{ rad/s}$, corresponding to a photon energy of about $41\text{ keV}$). This frequency lies far above even the tightest atomic binding frequencies in glass ($\omega \gg \omega_0, \gamma$), so the electrons cannot keep up with the rapidly oscillating field and respond essentially as free charges:
 $$
 n(\omega) \approx \sqrt{1 - \frac{\omega_p^2}{\omega^2}} \approx 1 - \frac{\omega_p^2}{2\omega^2}.
@@ -44,21 +44,21 @@ $$ {#eq-high-frequency-index}
 For fused silica glass ($\text{SiO}_2$), the electron density is $N \approx 6.6 \times 10^{29}\text{ m}^{-3}$, which gives $\omega_p \approx 4.6 \times 10^{16}\text{ rad/s}$. Plugging this in,
 $$
 n \approx 1 - \frac{(4.6 \times 10^{16}\text{ rad/s})^2}{2(6.3 \times 10^{19}\text{ rad/s})^2} \approx 1 - 2.7 \times 10^{-7}.
-$$ {#eq-5}
+$$
 Because $|n - 1|$ is nearly two million times smaller than for visible light, a glass lens that focuses visible light in centimeters would have a focal length of tens of kilometers for X-rays—so ordinary lenses cannot bend the radiation to a focus at all.
 
 What happens if we try to shape or image X-rays using apertures and diffraction instead? For the same dental X-ray ($\nu = 10^{19}\text{ Hz}$), the wavelength is
 $$
 \lambda = \frac{c}{\nu} = \frac{3 \times 10^8\text{ m/s}}{10^{19}\text{ Hz}} = 3 \times 10^{-11}\text{ m} = 30\text{ pm},
-$$ {#eq-6}
+$$
 more than four orders of magnitude shorter than visible light ($\lambda \approx 500\text{ nm}$). Let's pass this X-ray through an aperture of width $a$ toward a detector placed $z = 10\text{ cm}$ away, roughly the scale of a dental X-ray setup. Wave diffraction only becomes noticeable when the Fresnel number $N_F = a^2 / (\lambda z)$ is of order unity or smaller. Just to reach the Fresnel regime ($N_F \sim 1$), the aperture size would have to be
 $$
 a \sim \sqrt{\lambda z} = \sqrt{(3 \times 10^{-11}\text{ m})(0.1\text{ m})} \approx 1.7\,\mu\text{m}.
-$$ {#eq-7}
+$$
 To enter the Fraunhofer regime ($N_F \ll 1$, say $N_F \approx 0.01$), the aperture must shrink by another order of magnitude to roughly $a \approx 0.17\,\mu\text{m}$—smaller than a single wavelength of visible light! And if we wanted the aperture to diffract the X-rays by even a modest angle of $\theta = 1^\circ \approx 0.017\text{ rad}$, the scaling $\theta \sim \lambda / a$ requires
 $$
 a \sim \frac{\lambda}{\theta} \approx 1.7\text{ nm},
-$$ {#eq-8}
+$$
  
 that is, the separation is on the order of a few atoms wide!
 
@@ -88,15 +88,15 @@ Keep in mind that we are still working in the paraxial approximation (small ray 
 Let us put a single point source of radiant intensity $o_1$ at $\mathbf{r}_1$ on the object plane,
 $$
 o(\mathbf{r}_o) = o_1\,\delta(\mathbf{r}_o - \mathbf{r}_1),
-$$ {#eq-9}
+$$
 and a single ideal pinhole of infinitesimal open area (be careful! this pinhole is big enough to allow us to work in the paraxial approximation!) $\alpha$ at $\mathbf{r}_{a,1}$ in an otherwise opaque aperture screen. Because rays travel in straight lines, the point $(\mathbf{r}_1, -z_1)$, the pinhole $(\mathbf{r}_{a,1}, 0)$, and the arrival point $(\mathbf{r}_d, +z_2)$ are collinear. Therefore, they form similar triangles, and the following relation holds:
 $$
 \frac{\mathbf{r}_d - \mathbf{r}_{a,1}}{z_2} = \frac{\mathbf{r}_{a,1} - \mathbf{r}_1}{z_1}.
-$$ {#eq-10}
+$$
 The magnification ratio also falls out because of this:
 $$
 M \dot{=} \frac{z_2}{z_1},
-$$ {#eq-11}
+$$
 and solving for the detector coordinate gives the fundamental ray-projection relation:
 $$
 \mathbf{r}_d = (1 + M)\,\mathbf{r}_{a,1} - M\,\mathbf{r}_1.
@@ -105,20 +105,20 @@ $$ {#eq-ray-projection}
 First consider a centered pinhole at the origin ($\mathbf{r}_{a,1} = \mathbf{0}$). The ray hits the detector at $\mathbf{r}_d = -M\mathbf{r}_1$. Since the pinhole subtends a solid angle $\alpha / z_1^2$ from the source, the total flux passing through it is $o_1\alpha / z_1^2$, giving a detector irradiance
 $$
 I(\mathbf{r}_d) = \frac{o_1\,\alpha}{z_1^2}\,\delta(\mathbf{r}_d + M\mathbf{r}_1).
-$$ {#eq-13}
+$$
 
 Now suppose we **translate the point source** by a displacement $\Delta\mathbf{r}_o$, moving it to $\mathbf{r}_1' = \mathbf{r}_1 + \Delta\mathbf{r}_o$. The detector spot moves to
 $$
 \mathbf{r}_d' = -M(\mathbf{r}_1 + \Delta\mathbf{r}_o) = -M\mathbf{r}_1 - M\Delta\mathbf{r}_o,
-$$ {#eq-14}
+$$
 so the translated source produces the shifted irradiance
 $$
 I_{\text{shifted}}(\mathbf{r}_d) = \frac{o_1\,\alpha}{z_1^2}\,\delta\!\left(\mathbf{r}_d + M\mathbf{r}_1 + M\Delta\mathbf{r}_o\right) = I(\mathbf{r}_d + M\Delta\mathbf{r}_o).
-$$ {#eq-15}
+$$
 Moving the source shifts the spot in the _opposite_ direction by $-M\Delta\mathbf{r}_o$. By contrast, if we place the pinhole off-axis at an arbitrary position $\mathbf{r}_{a,1}$, the irradiance becomes
 $$
 I(\mathbf{r}_d) = \frac{o_1\,\alpha}{z_1^2}\,\delta\!\left(\mathbf{r}_d - (1 + M)\,\mathbf{r}_{a,1} + M\mathbf{r}_1\right).
-$$ {#eq-16}
+$$
 Notice the crucial difference in both sign and scale: displacing the _source_ moves the image inverted by $-M$, whereas displacing the _pinhole_ moves the image upright by $+(1 + M)$.
 
 #### 2. Many point sources through a pinhole
@@ -129,21 +129,21 @@ What if we have multiple point sources?
 The calculation is straightforward. We can replace the single point source with an $N$-point incoherent object consisting of sources at positions $\mathbf{r}_1, \mathbf{r}_2, \dots, \mathbf{r}_N$ with strengths $o_1, o_2, \dots, o_N$:
 $$
 o(\mathbf{r}_o) = \sum_{n=1}^{N} o_n\,\delta(\mathbf{r}_o - \mathbf{r}_n).
-$$ {#eq-17}
+$$
 Because incoherent sources do not interfere, their intensities simply sum on the detector. For a single centered pinhole ($\mathbf{r}_{a,1} = \mathbf{0}$),
 $$
 I(\mathbf{r}_d) = \frac{\alpha}{z_1^2} \sum_{n=1}^{N} o_n\,\delta(\mathbf{r}_d + M\mathbf{r}_n).
-$$ {#eq-18}
+$$
 Each object point $\mathbf{r}_n$ maps one-to-one to a distinct detector spot $-M\mathbf{r}_n$, directly forming an _inverted, scaled replica of the point sources_.
 
 If we translate all sources rigidly (that is, their position vectors relative to each other do not change) by $\Delta\mathbf{r}_o$—so that $o_{\text{shifted}}(\mathbf{r}_o) = o(\mathbf{r}_o - \Delta\mathbf{r}_o) = \sum_{n=1}^{N} o_n\,\delta(\mathbf{r}_o - \mathbf{r}_n - \Delta\mathbf{r}_o)$—every term in the sum shifts identically:
 $$
 I_{\text{shifted}}(\mathbf{r}_d) = \frac{\alpha}{z_1^2} \sum_{n=1}^{N} o_n\,\delta\!\left(\mathbf{r}_d + M\mathbf{r}_n + M\Delta\mathbf{r}_o\right) = I(\mathbf{r}_d + M\Delta\mathbf{r}_o).
-$$ {#eq-19}
+$$
 Similarly, shifting the single pinhole to $\mathbf{r}_{a,1}$ shifts the entire $N$-point image rigidly across the detector by $+(1 + M)\mathbf{r}_{a,1}$:
 $$
 I(\mathbf{r}_d) = \frac{\alpha}{z_1^2} \sum_{n=1}^{N} o_n\,\delta\!\left(\mathbf{r}_d - (1 + M)\,\mathbf{r}_{a,1} + M\mathbf{r}_n\right).
-$$ {#eq-20}
+$$
 
 ---
 
@@ -156,11 +156,11 @@ $$ {#eq-20}
 Now assume that we have $K$ pinholes in the opaque aperture plate at positions $\mathbf{r}_{a,1}, \mathbf{r}_{a,2}, \dots, \mathbf{r}_{a,K}$ with infinitesimal open areas $a_1, a_2, \dots, a_K$, represented by the aperture transmittance
 $$
 A(\mathbf{r}_a) = \sum_{k=1}^{K} a_k\,\delta(\mathbf{r}_a - \mathbf{r}_{a,k}).
-$$ {#eq-21}
+$$
 Each pinhole projects its own shifted copy per object onto the detector. Summing the incoherent intensities over all $N$ sources and all $K$ pinholes gives a double sum:
 $$
 I(\mathbf{r}_d) = \frac{1}{z_1^2} \sum_{n=1}^{N} \sum_{k=1}^{K} o_n\, a_k\,\delta\!\left(\mathbf{r}_d - (1 + M)\,\mathbf{r}_{a,k} + M\mathbf{r}_n\right).
-$$ {#eq-22}
+$$
 
 You can interpret this double sum two ways:
 - Summing over $n$ first, the detector records $K$ shifted, inverted copies of the $N$-point object—one from each pinhole.
@@ -175,15 +175,15 @@ Crucially, rigid translation still holds: replacing $\mathbf{r}_n \to \mathbf{r}
 Let us now open up the aperture. Let the discrete set of pinholes merge into an arbitrary continuous aperture transmittance $A(\mathbf{r}_a) \in [0, 1]$ (where $A = 0$ is opaque and $A = 1$ is open). Replacing each infinitesimal pinhole area $a_k \to A(\mathbf{r}_a)\,d^2\mathbf{r}_a$ and letting the inner sum over $k$ become an integral over the aperture plane yields
 $$
 I(\mathbf{r}_d) = \frac{1}{z_1^2} \sum_{n=1}^{N} o_n \iint A(\mathbf{r}_a)\,\delta\!\left(\mathbf{r}_d - (1 + M)\,\mathbf{r}_a + M\mathbf{r}_n\right) d^2\mathbf{r}_a.
-$$ {#eq-23}
+$$
 To evaluate the integral over $\mathbf{r}_a$, we can factor $-(1 + M)$ out of the two-dimensional Dirac delta argument and apply the scaling identity $\delta(c\,\mathbf{u}) = |c|^{-2}\delta(\mathbf{u})$:
 $$
 \delta\!\left(\mathbf{r}_d - (1 + M)\,\mathbf{r}_a + M\mathbf{r}_n\right) = \frac{1}{(1 + M)^2}\,\delta\!\left(\mathbf{r}_a - \frac{\mathbf{r}_d + M\mathbf{r}_n}{1 + M}\right).
-$$ {#eq-24}
+$$
 We can also take out $\mathbf{r}_a$ and (noting that $z_1(1 + M) = z_1\!\left(1 + \frac{z_2}{z_1}\right) = z_1 + z_2$) obtain
 $$
 I(\mathbf{r}_d) = \frac{1}{(z_1 + z_2)^2} \sum_{n=1}^{N} o_n\, A\!\left(\frac{\mathbf{r}_d + M\mathbf{r}_n}{1 + M}\right).
-$$ {#eq-25}
+$$
 
 The factor $1/(z_1 + z_2)^2$ shows _inverse-square_ spreading over the total propagation distance $z_1 + z_2$ from object to detector. If we define the **magnified aperture shadow**—the exact shadow cast on the detector by a unit point source on the optical axis ($\mathbf{r}_o = \mathbf{0}$)—as
 $$
@@ -192,11 +192,11 @@ $$ {#eq-26}
 then the detector irradiance is the compact form
 $$
 I(\mathbf{r}_d) = \frac{1}{(z_1 + z_2)^2} \sum_{n=1}^{N} o_n\, A_p(\mathbf{r}_d + M\mathbf{r}_n).
-$$ {#eq-27}
+$$
 That is, each source point $\mathbf{r}_n$ casts an **upright shadow** of the continuous aperture magnified by $1 + M$, _translated_ to the inverted position $-M\mathbf{r}_n$ and _weighted_ by $o_n$. Where shadows from different points overlap, their intensities simply add. Once again, translating the $N$ point sources by $\Delta\mathbf{r}_o$ shifts every shadow identically:
 $$
 I_{\text{shifted}}(\mathbf{r}_d) = \frac{1}{(z_1 + z_2)^2} \sum_{n=1}^{N} o_n\, A_p\!\left(\mathbf{r}_d + M\mathbf{r}_n + M\Delta\mathbf{r}_o\right) = I(\mathbf{r}_d + M\Delta\mathbf{r}_o).
-$$ {#eq-28}
+$$
 
 #### 5. Continuous Object, Continuous Aperture
 
@@ -210,15 +210,15 @@ $$
 I(\mathbf{r}_d) &= \frac{1}{(z_1 + z_2)^2} \iint o(\mathbf{r}_o)\, A\!\left(\frac{\mathbf{r}_d + M\mathbf{r}_o}{1 + M}\right) d^2\mathbf{r}_o\\
 &= \frac{1}{(z_1 + z_2)^2} \iint o(\mathbf{r}_o)\, A_p(\mathbf{r}_d + M\mathbf{r}_o)\, d^2\mathbf{r}_o.
 \end{aligned}
-$$ {#eq-29}
+$$
 To express this integral directly in detector coordinates, make the change of variables
 $$
 \mathbf{r}' = -M\mathbf{r}_o \quad \Longleftrightarrow \quad \mathbf{r}_o = -\frac{\mathbf{r}'}{M}, \qquad d^2\mathbf{r}_o = \frac{d^2\mathbf{r}'}{M^2}.
-$$ {#eq-30}
+$$
 Substituting into the integral yields
 $$
 I(\mathbf{r}_d) = \frac{1}{(z_1 + z_2)^2} \iint \left[\frac{1}{M^2}\, o\!\left(-\frac{\mathbf{r}'}{M}\right)\right] A\!\left(\frac{\mathbf{r}_d - \mathbf{r}'}{1 + M}\right) d^2\mathbf{r}'.
-$$ {#eq-31}
+$$
 Defining the **projected object**—the inverted, magnified geometric image that an ideal pinhole would form—as
 $$
 o_p(\mathbf{r}') \equiv \frac{1}{M^2}\, o\!\left(-\frac{\mathbf{r}'}{M}\right),
@@ -233,12 +233,12 @@ And because of the properties of convolution, we can immediately get the detecto
 - **Translated continuous object:** Shifting the object to $o_{\text{shifted}}(\mathbf{r}_o) = o(\mathbf{r}_o - \Delta\mathbf{r}_o)$ transforms its projection to
   $$
   o_{p,\text{shifted}}(\mathbf{r}') = \frac{1}{M^2}\, o\!\left(-\frac{\mathbf{r}'}{M} - \Delta\mathbf{r}_o\right) = o_p(\mathbf{r}' + M\Delta\mathbf{r}_o),
-  $$ {#eq-34}
+  $$
   which shifts the convolution output directly to $I_{\text{shifted}}(\mathbf{r}_d) = I(\mathbf{r}_d + M\Delta\mathbf{r}_o)$.
 - **Ideal pinhole limit:** Setting $A(\mathbf{r}_a) = \alpha\,\delta(\mathbf{r}_a)$ gives $A_p(\mathbf{r}) = \alpha\,\delta\!\left(\frac{\mathbf{r}}{1+M}\right) = \alpha(1 + M)^2\,\delta(\mathbf{r})$. Since $\frac{(1 + M)^2}{(z_1 + z_2)^2 M^2} = \frac{1}{z_2^2}$, the convolution collapses to
   $$
   I(\mathbf{r}_d) = \frac{\alpha}{z_2^2}\, o\!\left(-\frac{\mathbf{r}_d}{M}\right),
-  $$ {#eq-35}
+  $$
   recovering a sharp, inverted image whose irradiance scales directly with the pinhole area $\alpha$.
 - **Distant-object limit ($z_1 \to \infty$):** When the object lies far away ($M = z_2 / z_1 \ll 1$, so $1 + M \to 1$), the shadow magnification vanishes, $A_p(\mathbf{r}) \to A(\mathbf{r})$, and the detector simply records the convolution of the angularly projected scene with the unmagnified aperture pattern itself.
 
@@ -253,17 +253,17 @@ Yet the spatial information about the object has not disappeared. Instead, by pa
 Because geometric image formation takes the form of a two-dimensional convolution,
 $$
 I(\mathbf{r}_d) = \frac{1}{(z_1 + z_2)^2}\,(o_p * A_p)(\mathbf{r}_d),
-$$ {#eq-36}
+$$
 a natural question follows: _given the measured detector irradiance $I(\mathbf{r}_d)$ and full control over our aperture $A(\mathbf{r}_a)$, can we invert this integral and recover the object radiance $o(\mathbf{r}_o)$?_
 
 In the ideal case, the answer is straightforward. Taking the two-dimensional spatial Fourier transform $\mathcal{F}\{\cdot\}$ of both sides converts the convolution into pointwise multiplication in the spatial-frequency domain $\mathbf{f} = (f_x, f_y)$:
 $$
 \tilde{I}(\mathbf{f}) = \frac{1}{(z_1 + z_2)^2}\,\tilde{o}_p(\mathbf{f})\,\tilde{A}_p(\mathbf{f}),
-$$ {#eq-37}
+$$
 where $\tilde{I}$, $\tilde{o}_p$, and $\tilde{A}_p$ denote the Fourier transforms of $I$, $o_p$, and $A_p$, respectively. By the Fourier scaling theorem, the aperture's transfer function $\tilde{A}_p(\mathbf{f})$ is set directly by the Fourier transform of the physical aperture mask:
 $$
 \tilde{A}_p(\mathbf{f}) = (1 + M)^2\,\tilde{A}\!\left((1 + M)\,\mathbf{f}\right).
-$$ {#eq-38}
+$$
 Viewed in this way, $\tilde{A}_p(\mathbf{f})$ acts as a geometric **transfer function** that we directly engineer through our choice of $A(\mathbf{r}_a)$. Wherever $\tilde{A}_p(\mathbf{f}) \neq 0$, we can divide by it in the Fourier domain to isolate the spectrum of the projected object:
 $$
 \tilde{o}_p(\mathbf{f}) = (z_1 + z_2)^2\,\frac{\tilde{I}(\mathbf{f})}{\tilde{A}_p(\mathbf{f})}.
@@ -271,11 +271,11 @@ $$ {#eq-fourier-division}
 Applying the inverse Fourier transform recovers $o_p(\mathbf{r}')$,
 $$
 o_p(\mathbf{r}') = (z_1 + z_2)^2\,\mathcal{F}^{-1}\!\left\{\frac{\tilde{I}(\mathbf{f})}{\tilde{A}_p(\mathbf{f})}\right\},
-$$ {#eq-40}
+$$
 and undoing the geometric inversion and magnification $o_p(\mathbf{r}') = \frac{1}{M^2}\,o\!\left(-\frac{\mathbf{r}'}{M}\right)$ immediately gives back the original object radiance distribution:
 $$
 o(\mathbf{r}_o) = M^2\,o_p(-M\mathbf{r}_o).
-$$ {#eq-41}
+$$
 
 This yields a clean **ideal reconstruction algorithm**:
 
@@ -308,7 +308,7 @@ The ESA space observatory **INTEGRAL** images the Crab in soft gamma rays using 
 From INTEGRAL measurements of the Crab [\[3\]](#ref-3), the photon flux spectrum above $100\text{ keV}$ is well described by a power law:
 $$
 F(E) = 6.5 \times 10^{-4}\left(\frac{E}{100\text{ keV}}\right)^{-2.24}\;\text{photons}\,\text{cm}^{-2}\,\text{s}^{-1}\,\text{keV}^{-1}.
-$$ {#eq-42}
+$$
 
 Assume an ideal detector (100% detection efficiency) throughout.
 
@@ -330,66 +330,66 @@ Assume an ideal detector (100% detection efficiency) throughout.
 Using $h = 4.136 \times 10^{-15}\text{ eV}\cdot\text{s}$ and $c = 3.00 \times 10^8\text{ m/s}$, a photon of energy $E = 100\text{ keV} = 10^5\text{ eV}$ has frequency, angular frequency, and wavelength:
 $$
 \nu = \frac{E}{h} = \frac{10^5\text{ eV}}{4.136 \times 10^{-15}\text{ eV}\cdot\text{s}} \approx 2.42 \times 10^{19}\text{ Hz},
-$$ {#eq-43}
+$$
 $$
 \omega = 2\pi\nu \approx 1.52 \times 10^{20}\text{ rad/s}, \qquad \lambda = \frac{c}{\nu} \approx 1.24 \times 10^{-11}\text{ m} = 12.4\text{ pm}.
-$$ {#eq-44}
+$$
 In fused silica glass ($\omega_p \approx 4.6 \times 10^{16}\text{ rad/s}$), the high-frequency refractive index formula (@eq-high-frequency-index) gives
 $$
 |n - 1| \approx \frac{\omega_p^2}{2\omega^2} = \frac{(4.6 \times 10^{16}\text{ rad/s})^2}{2(1.52 \times 10^{20}\text{ rad/s})^2} \approx 4.6 \times 10^{-8},
-$$ {#eq-45}
+$$
 nearly six times smaller even than for a $41\text{ keV}$ dental X-ray—making refractive glass lenses completely ineffective.
 
 For a single IBIS mask tile of width $a = 11.2\text{ mm} = 1.12 \times 10^{-2}\text{ m}$ at $z_2 = 3.2\text{ m}$, the Fresnel number is
 $$
 N_F = \frac{a^2}{\lambda z_2} = \frac{(1.12 \times 10^{-2}\text{ m})^2}{(1.24 \times 10^{-11}\text{ m})(3.2\text{ m})} \approx 3.2 \times 10^6 \gg 1.
-$$ {#eq-46}
+$$
 Equivalently, the first Fresnel zone width is $\sqrt{\lambda z_2} \approx 6.3\,\mu\text{m}$—nearly two thousand times smaller than a single mask tile—confirming that diffraction is utterly negligible and the telescope operates deep inside the geometric-optics regime.
 
 **(b) Distant-object geometry, shadow shift, and angular resolution.**  
 Converting $z_1 = 2.0\text{ kpc}$ to meters gives $z_1 = (2.0 \times 10^3)(3.086 \times 10^{16}\text{ m}) = 6.17 \times 10^{19}\text{ m}$, so the magnification ratio is
 $$
 M = \frac{z_2}{z_1} = \frac{3.2\text{ m}}{6.17 \times 10^{19}\text{ m}} \approx 5.2 \times 10^{-20} \ll 1.
-$$ {#eq-47}
+$$
 Thus $1 + M = 1$ to nearly twenty decimal places, and the magnified aperture shadow reduces directly to the unmagnified mask pattern, $A_p(\mathbf{r}) = A(\mathbf{r})$.
 
 A point source at small off-axis angle $\boldsymbol{\theta}_0 = (\theta_x, 0)$ sits at object-plane coordinate $\mathbf{r}_o = (z_1\theta_x,\, 0)$. By our ray-projection relation (@eq-ray-projection) $\mathbf{r}_d = (1 + M)\mathbf{r}_a - M\mathbf{r}_o$,
 $$
 \mathbf{r}_d = \mathbf{r}_a - \frac{z_2}{z_1}(z_1\theta_x,\, 0) = \mathbf{r}_a - (z_2\theta_x,\, 0).
-$$ {#eq-48}
+$$
 With $\theta_x = 1.0^\circ = 0.01745\text{ rad}$, the mask shadow shifts across the detector by
 $$
 \Delta x_d = -z_2\theta_x = -(3.2\text{ m})(0.01745) \approx -0.0559\text{ m} = -5.59\text{ cm},
-$$ {#eq-49}
+$$
 or $|\Delta x_d| / a = 55.9\text{ mm} / 11.2\text{ mm} \approx 5.0$ mask tiles in the $-x_d$ direction.
 
 The geometric angular resolution set by one mask tile of width $a = 11.2\text{ mm}$ at distance $z_2 = 3.2\text{ m}$ is
 $$
 \Delta\theta \approx \frac{a}{z_2} = \frac{11.2 \times 10^{-3}\text{ m}}{3.2\text{ m}} = 3.50 \times 10^{-3}\text{ rad} \approx 0.201^\circ = 12.0',
-$$ {#eq-50}
+$$
 matching the published $12'$ angular resolution of INTEGRAL/IBIS [\[1\]](#ref-1).
 
 **(c) Photon throughput: single pinhole vs. IBIS aperture mask.**  
 Substituting $u = E / (100\text{ keV})$ (so $dE = 100\,du$, with limits $u = 1$ to $u = 2$), the integrated Crab photon flux in the $100\text{--}200\text{ keV}$ band is
 $$
 \Phi = \int_{100\text{ keV}}^{200\text{ keV}} 6.5 \times 10^{-4}\left(\frac{E}{100\text{ keV}}\right)^{-2.24} dE = (6.5 \times 10^{-4})(100)\left[\frac{u^{-1.24}}{-1.24}\right]_{1}^{2}
-$$ {#eq-51}
+$$
 $$
 = \frac{0.065}{1.24}\left(1 - 2^{-1.24}\right) \approx 0.0302\;\text{photons}\,\text{cm}^{-2}\,\text{s}^{-1}.
-$$ {#eq-52}
+$$
 
 Over an exposure of $t = 100\text{ s}$:
 
 1. **Single pinhole** ($11.2\text{ mm} \times 11.2\text{ mm}$, open area $\alpha = (1.12\text{ cm})^2 = 1.254\text{ cm}^2$):
    $$
    N_{\text{pinhole}} = \Phi\,\alpha\,t \approx (0.0302)(1.254)(100) \approx 3.8\text{ photons}.
-   $$ {#eq-53}
+   $$
    Even from one of the brightest gamma-ray sources in the sky, a single pinhole achieving $12'$ resolution admits fewer than four photons in $100\text{ s}$.
 
 2. **50%-open IBIS aperture mask** illuminating the ISGRI detector ($A_{\text{open}} = 0.50 \times 2621\text{ cm}^2 = 1310.5\text{ cm}^2$):
    $$
    N_{\text{mask}} = \Phi\,A_{\text{open}}\,t \approx (0.0302)(1310.5)(100) \approx 3{,}960\text{ photons}.
-   $$ {#eq-54}
+   $$
 
 Opening up half of the mask increases the collected photon count by a factor of $A_{\text{open}} / \alpha \approx 1{,}045\times$ while preserving the exact same $12'$ angular resolution of a single $11.2\text{ mm}$ opening.
 
@@ -397,7 +397,7 @@ Opening up half of the mask increases the collected photon count by a factor of 
 For a distant point source at $\mathbf{r}_1 = z_1\boldsymbol{\theta}_0$ with radiant intensity $o_1$, its projected object distribution on the detector plane is $o_p(\mathbf{r}') = \frac{1}{M^2}\,o_1\,\delta(-\mathbf{r}'/M - \mathbf{r}_1) = o_1\,\delta(\mathbf{r}' + z_2\boldsymbol{\theta}_0)$. Using $z_1 + z_2 \approx z_1$, $A_p \approx A$, and noting that $o_1 / z_1^2 = \Phi$ is the incident photon flux at the telescope, our convolution equation (@eq-geometric-convolution) gives the encoded detector irradiance (flux distribution):
 $$
 I(\mathbf{r}_d) = \frac{1}{z_1^2}\,(o_p * A)(\mathbf{r}_d) = \Phi \iint \delta(\mathbf{r}' + z_2\boldsymbol{\theta}_0)\,A(\mathbf{r}_d - \mathbf{r}')\,d^2\mathbf{r}' = \Phi\,A(\mathbf{r}_d + z_2\boldsymbol{\theta}_0).
-$$ {#eq-55}
+$$
 That is, the detector records the full tungsten mask shadow shifted by $-z_2\boldsymbol{\theta}_0 = (-5.59\text{ cm},\, 0)$.
 
 Applying the ideal reconstruction algorithm:
@@ -405,16 +405,16 @@ Applying the ideal reconstruction algorithm:
 1. **Fourier transform the detector pattern.** By the 2D Fourier shift theorem,
    $$
    \tilde{I}(\mathbf{f}) = \mathcal{F}\!\left\{\Phi\,A(\mathbf{r}_d + z_2\boldsymbol{\theta}_0)\right\} = \Phi\,\tilde{A}(\mathbf{f})\,e^{+i 2\pi \mathbf{f}\cdot(z_2\boldsymbol{\theta}_0)}.
-   $$ {#eq-56}
+   $$
 2. **Divide by the known aperture transfer function** $\tilde{A}(\mathbf{f})$ (wherever $\tilde{A}(\mathbf{f}) \neq 0$):
    $$
    \frac{\tilde{I}(\mathbf{f})}{\tilde{A}(\mathbf{f})} = \Phi\,e^{+i 2\pi \mathbf{f}\cdot(z_2\boldsymbol{\theta}_0)}.
-   $$ {#eq-57}
+   $$
    Multiplying by $z_1^2$ yields $\tilde{o}_p(\mathbf{f}) = o_1\,e^{+i 2\pi \mathbf{f}\cdot(z_2\boldsymbol{\theta}_0)}$; all structure of the tungsten mask cancels out, leaving a pure linear phase ramp whose slope encodes the Crab's sky angle.
 3. **Inverse Fourier transform** to recover the sky image on the detector plane:
    $$
    \mathcal{F}^{-1}\!\left\{\frac{\tilde{I}(\mathbf{f})}{\tilde{A}(\mathbf{f})}\right\}(\mathbf{r}') = \Phi\,\delta(\mathbf{r}' + z_2\boldsymbol{\theta}_0).
-   $$ {#eq-58}
+   $$
 
 With $z_2\theta_x = 5.59\text{ cm}$ and $z_2\theta_y = 0$, the inverse transform collapses the entire shifted shadowgram back into a single sharp delta peak at $\mathbf{r}' = (-5.59\text{ cm},\, 0)$ with integrated strength $\Phi \approx 0.0302\text{ photons cm}^{-2}\text{ s}^{-1}$, directly recovering both the Crab's exact off-axis sky position $\boldsymbol{\theta}_0 = -\mathbf{r}' / z_2 = (1.0^\circ,\, 0)$ and its gamma-ray flux.
 
@@ -432,7 +432,7 @@ where $\eta(\mathbf{r}_d)$ represents additive measurement noise (such as cosmic
 Now see what happens if we blindly apply our ideal Fourier-division algorithm (@eq-fourier-division). Taking the 2D Fourier transform gives
 $$
 \tilde{I}(\mathbf{f}) = \tilde{o}_p(\mathbf{f})\,\tilde{A}_p(\mathbf{f}) + \tilde{\eta}(\mathbf{f}),
-$$ {#eq-60}
+$$
 and dividing by the known transfer function $\tilde{A}_p(\mathbf{f})$ yields
 $$
 \hat{\tilde{o}}_p(\mathbf{f}) = \frac{\tilde{I}(\mathbf{f})}{\tilde{A}_p(\mathbf{f})} = \tilde{o}_p(\mathbf{f}) + \frac{\tilde{\eta}(\mathbf{f})}{\tilde{A}_p(\mathbf{f})}.
@@ -450,7 +450,7 @@ A_p(x) = \operatorname{rect}\!\left(\frac{x}{W}\right) =
 1, & |x| \le W/2, \\
 0, & |x| > W/2.
 \end{cases}
-$$ {#eq-62}
+$$
 Suppose the projected scene $o_p(x)$ has variable intensity: a bright uniform component with Fourier amplitude $|\tilde{o}_p(0)| = 100$ together with a $20\times$ dimmer fine-detail component of amplitude $|\tilde{o}_p(f_1)| = 5.0$ at spatial frequency $f_1 = 0.99\text{ cm}^{-1}$. The detector introduces a small, flat noise spectrum of magnitude $|\tilde{\eta}(f)| = 0.20$ at all frequencies—only $0.2\%$ of the bright DC detector signal and $25\times$ smaller than the dim object feature itself.
 
 **(a)** Compute the aperture transfer function $\tilde{A}_p(f)$ and locate all spatial frequencies where it vanishes.
@@ -467,29 +467,29 @@ Suppose the projected scene $o_p(x)$ has variable intensity: a bright uniform co
 The Fourier transform of $\operatorname{rect}(x / W)$ is
 $$
 \tilde{A}_p(f) = \int_{-W/2}^{W/2} e^{-i 2\pi f x}\,dx = W\,\frac{\sin(\pi W f)}{\pi W f} = W\,\operatorname{sinc}(W f).
-$$ {#eq-63}
+$$
 This transfer function vanishes whenever $W f = m$ for any nonzero integer $m$, i.e., at
 $$
 f = \frac{m}{W} = m\;\text{cm}^{-1}, \qquad m = \pm 1, \pm 2, \pm 3, \dots
-$$ {#eq-64}
+$$
 (In two dimensions, a square opening $\operatorname{rect}(x/W)\operatorname{rect}(y/W)$ has $\tilde{A}_p(f_x, f_y) = W^2\operatorname{sinc}(Wf_x)\operatorname{sinc}(Wf_y)$, which vanishes along an entire grid of lines $f_x = m/W$ and $f_y = n/W$.)
 
 **(b) Noise blow-up near a transfer-function zero.**  
 At $f_1 = 0.99\text{ cm}^{-1}$ (just $1\%$ below the first zero at $f = 1.0\text{ cm}^{-1}$),
 $$
 \tilde{A}_p(f_1) = (1.0\text{ cm})\,\frac{\sin(0.99\pi)}{0.99\pi} \approx 0.0101\text{ cm}.
-$$ {#eq-65}
+$$
 In the detector measurement, the dim feature is attenuated by nearly a factor of $100$ down to $|\tilde{o}_p(f_1)\tilde{A}_p(f_1)| \approx 0.0505$—already four times below the tiny raw noise floor $0.20$. When we apply direct Fourier division, the noise error at $f_1$ is amplified by $1 / |\tilde{A}_p(f_1)| \approx 99\times$:
 $$
 \left|\frac{\tilde{\eta}(f_1)}{\tilde{A}_p(f_1)}\right| \approx \frac{0.20}{0.0101} \approx 19.8.
-$$ {#eq-66}
+$$
 Even though the raw noise was $25\times$ smaller than the dim object feature ($0.20$ vs. $5.0$), after Fourier division the noise error ($19.8$) is nearly **$4\times$ larger than the true dim signal ($5.0$)**, completely burying it.
 
 **(c) Divergence of total reconstructed noise power.**  
 Near every zero $f_m = m/W$, $\tilde{A}_p(f)$ vanishes linearly as $(f - f_m)$, so $|\tilde{\eta}(f) / \tilde{A}_p(f)|^2 \propto (f - f_m)^{-2}$, which is non-integrable. Thus the total reconstructed noise power diverges to infinity,
 $$
 \int_{-\infty}^{\infty} \left|\frac{\tilde{\eta}(f)}{\tilde{A}_p(f)}\right|^2 df = \infty,
-$$ {#eq-67}
+$$
 making direct Fourier division physically infeasible for noisy measurements.
 
 ---
@@ -503,11 +503,11 @@ If dividing by $\tilde{A}_p(\mathbf{f})$ blows up noise, how can we decode the s
 A natural, noise-tolerant approach is **template matching**. Suppose we take a known real-valued decoding template $G$ and slide it across the detector plane as a moving window $G(\mathbf{r}_d - \mathbf{r}')$ centered at each candidate shift $\mathbf{r}'$. At every position $\mathbf{r}'$, we measure how poorly the shifted template matches the recorded detector image $I(\mathbf{r}_d)$ via the integrated squared difference:
 $$
 E(\mathbf{r}') = \iint \left[ I(\mathbf{r}_d) - G(\mathbf{r}_d - \mathbf{r}') \right]^2 d^2\mathbf{r}_d.
-$$ {#eq-68}
+$$
 Expanding the square gives three terms:
 $$
 E(\mathbf{r}') = \underbrace{\iint I^2(\mathbf{r}_d)\,d^2\mathbf{r}_d}_{\text{independent of }\mathbf{r}'} \;+\; \underbrace{\iint G^2(\mathbf{r}_d - \mathbf{r}')\,d^2\mathbf{r}_d}_{\text{independent of }\mathbf{r}'} \;-\; 2\iint I(\mathbf{r}_d)\,G(\mathbf{r}_d - \mathbf{r}')\,d^2\mathbf{r}_d.
-$$ {#eq-69}
+$$
 The first integral depends only on the fixed detector image $I$, and by shift invariance of integration the second integral equals the constant total energy $\iint G^2(\mathbf{u})\,d^2\mathbf{u}$ of the template. Neither of the first two terms changes as we slide the window! Consequently, **minimizing the difference $E(\mathbf{r}')$ is completely equivalent to maximizing the third integral**:
 $$
 \hat{o}_p(\mathbf{r}') \equiv (I \star G)(\mathbf{r}') = \iint I(\mathbf{r}_d)\,G(\mathbf{r}_d - \mathbf{r}')\,d^2\mathbf{r}_d,
@@ -517,22 +517,22 @@ which is precisely the **two-dimensional cross-correlation** of the detector ima
 Now substitute the noisy forward model $I = o_p * A_p + \eta$ (@eq-noisy-forward-model) into this cross-correlation decoder:
 $$
 \hat{o}_p(\mathbf{r}') = \left[(o_p * A_p) \star G\right](\mathbf{r}') + (\eta \star G)(\mathbf{r}').
-$$ {#eq-71}
+$$
 Look closely at the signal term $\left[(o_p * A_p) \star G\right](\mathbf{r}')$. Writing both integrals out explicitly,
 $$
 \left[(o_p * A_p) \star G\right](\mathbf{r}') = \iint \left[\iint o_p(\mathbf{u})\,A_p(\mathbf{r}_d - \mathbf{u})\,d^2\mathbf{u}\right] G(\mathbf{r}_d - \mathbf{r}')\,d^2\mathbf{r}_d
-$$ {#eq-72}
+$$
 $$
 = \iint o_p(\mathbf{u}) \left[\iint A_p(\mathbf{r}_d - \mathbf{u})\,G(\mathbf{r}_d - \mathbf{r}')\,d^2\mathbf{r}_d\right] d^2\mathbf{u}.
-$$ {#eq-73}
+$$
 Changing variables in the inner integral to $\mathbf{w} = \mathbf{r}_d - \mathbf{u}$ (so $\mathbf{r}_d - \mathbf{r}' = \mathbf{w} - (\mathbf{r}' - \mathbf{u})$), the inner integral becomes $(A_p \star G)(\mathbf{r}' - \mathbf{u})$, yielding the **associativity of convolution and cross-correlation**:
 $$
 \left[(o_p * A_p) \star G\right](\mathbf{r}') = \iint o_p(\mathbf{u})\,(A_p \star G)(\mathbf{r}' - \mathbf{u})\,d^2\mathbf{u} = \left[o_p * (A_p \star G)\right](\mathbf{r}').
-$$ {#eq-74}
+$$
 Therefore, our decoded estimate takes the remarkably clean form
 $$
 \hat{o}_p(\mathbf{r}') = (o_p * h_{\text{net}})(\mathbf{r}') + (\eta \star G)(\mathbf{r}'),
-$$ {#eq-75}
+$$
 where
 $$
 h_{\text{net}}(\mathbf{r}) \equiv (A_p \star G)(\mathbf{r})
@@ -542,12 +542,12 @@ is the **net point spread function (net PSF)** of the combined encode–decode s
 Now it is obvious what we want. Since convolution with a Dirac delta function returns the object identically ($o_p * \delta = o_p$), our goal is to design the aperture $A_p$ and the decoding template $G$ so that the net point spread function is as close to a Dirac delta function as possible:
 $$
 h_{\text{net}}(\mathbf{r}) = (A_p \star G)(\mathbf{r}) \approx \delta(\mathbf{r}).
-$$ {#eq-77}
+$$
 
 What net PSF do we use? The simplest and most natural first choice is to pick the decoding template equal to the aperture shadow itself, $G = A_p$, so that the net PSF is simply the **autocorrelation** of the aperture:
 $$
 h_{\text{net}}(\mathbf{r}) = (A_p \star A_p)(\mathbf{r}) = \iint A_p(\mathbf{w})\,A_p(\mathbf{w} - \mathbf{r})\,d^2\mathbf{w}.
-$$ {#eq-78}
+$$
 
 ![Autocorrelation net PSF for a single wide opening versus a random multi-pinhole array](figures/07_autocorrelation_psf.png)
 
@@ -577,7 +577,7 @@ We can quantify this directly. Consider a cyclic binary array of $M_{\text{tot}}
 Summing over all $M_{\text{tot}}$ elements, the off-peak sidelobes of $h_{\text{net}} = A \star_{\text{cyc}} G$ fluctuate randomly around zero with exact root-mean-square (RMS) amplitude
 $$
 \sigma_{\text{sidelobe}} = \sqrt{\frac{M_{\text{tot}}}{2}}.
-$$ {#eq-79}
+$$
 Relative to the central peak $K \approx M_{\text{tot}} / 2$, the random sidelobe floor has fractional amplitude
 $$
 \frac{\sigma_{\text{sidelobe}}}{\mathbb{E}[K]} = \frac{\sqrt{M_{\text{tot}} / 2}}{M_{\text{tot}} / 2} = \sqrt{\frac{2}{M_{\text{tot}}}}.
@@ -591,7 +591,7 @@ Because the decoded image is $\hat{o}_p = o_p * h_{\text{net}}$ (even with $\eta
 Consider a one-dimensional cyclic random 50%-open pinhole array of length $L = 8$ with $K = 4$ open holes:
 $$
 A = [\,1,\; 1,\; 0,\; 1,\; 0,\; 0,\; 1,\; 0\,],
-$$ {#eq-81}
+$$
 paired with the balanced decoding template $G = 2A - 1 = [\,+1,\; +1,\; -1,\; +1,\; -1,\; -1,\; +1,\; -1\,]$.
 
 **(a)** Compute the cyclic autocorrelation $(A \star_{\text{cyc}} A)(\tau) = \sum_{x=0}^{7} A(x)\,A((x - \tau) \bmod 8)$ and the balanced net PSF $h_{\text{net}}(\tau) = (A \star_{\text{cyc}} G)(\tau)$ for all shifts $\tau = 0, 1, \dots, 7$. Confirm that the off-peak sidelobes are non-uniform and nonzero.
@@ -616,36 +616,36 @@ Evaluating $(A \star_{\text{cyc}} A)(\tau)$ by shifting $A$ cyclically by $\tau 
 Thus:
 $$
 A \star_{\text{cyc}} A = [\,4,\; 1,\; 2,\; 3,\; 0,\; 3,\; 2,\; 1\,].
-$$ {#eq-82}
+$$
 Since $G = 2A - 1$, we have $(A \star_{\text{cyc}} G)(\tau) = 2(A \star_{\text{cyc}} A)(\tau) - K = 2(A \star_{\text{cyc}} A)(\tau) - 4$, giving
 $$
 h_{\text{net}} = A \star_{\text{cyc}} G = [\,+4,\; -2,\; 0,\; +2,\; -4,\; +2,\; 0,\; -2\,].
-$$ {#eq-83}
+$$
 Rather than vanishing off-peak, $h_{\text{net}}$ exhibits large, uneven positive and negative sidelobes reaching half (and at $\tau = 4$, the full magnitude!) of the central peak.
 
 **(b) Encoding and decoding the noiseless two-star scene.**  
 The cyclic convolution of $o_p$ with $A$ adds $10$ times $A(x)$ and $2$ times $A((x - 2) \bmod 8) = [1, 0, 1, 1, 0, 1, 0, 0]$:
 $$
 I = 10\,[\,1, 1, 0, 1, 0, 0, 1, 0\,] + 2\,[\,1, 0, 1, 1, 0, 1, 0, 0\,] = [\,12,\; 10,\; 2,\; 12,\; 0,\; 2,\; 10,\; 0\,].
-$$ {#eq-84}
+$$
 Notice that the encoded detector profile $I$ is irregular and asymmetric. Using associativity, $\hat{o}_p = \frac{1}{4}(I \star_{\text{cyc}} G) = \frac{1}{4}(o_p *_{\text{cyc}} h_{\text{net}})$, which adds $\frac{10}{4}h_{\text{net}}(r)$ and $\frac{2}{4}h_{\text{net}}((r - 2) \bmod 8)$:
 $$
 \begin{aligned}
 \frac{10}{4} h_{\text{net}}(r) &= [\,+10.0,\; -5.0,\; 0.0,\; +5.0,\; -10.0,\; +5.0,\; 0.0,\; -5.0\,], \\
 \frac{2}{4} h_{\text{net}}((r - 2) \bmod 8) &= [\,\;\;0.0,\; -1.0,\; +2.0,\; -1.0,\;\; 0.0,\; +1.0,\; -2.0,\; +1.0\,].
 \end{aligned}
-$$ {#eq-85}
+$$
 Summing the two rows gives the decoded image:
 $$
 \hat{o}_p = [\,\mathbf{10},\; -6,\; \mathbf{2},\; +4,\; -10,\; +6,\; -2,\; -4\,].
-$$ {#eq-86}
+$$
 Even with **zero detector noise**, the bright star's sidelobes inject huge spurious positive ghost peaks of height **$+4$** (at $r = 3$) and **$+6$** (at $r = 5$)—two to three times brighter than the genuine dim star of intensity **$+2$** at $r = 2$—alongside deep negative troughs down to $-10$. The dim star is completely overwhelmed by the random mask's own coding noise.
 
 **(c) Scaling for a $19 \times 19$ random array.**  
 For $M_{\text{tot}} = 19 \times 19 = 361$ tiles,
 $$
 \frac{\sigma_{\text{sidelobe}}}{\mathbb{E}[K]} = \sqrt{\frac{2}{361}} \approx 0.0744 \approx 7.4\%.
-$$ {#eq-87}
+$$
 Thus a single bright star generates random ghost fluctuations across the entire decoded sky at roughly $7\%$ of its brightness, burying any companion source dimmer than $\sim 1/15$ of the bright star's flux.
 
 ---
@@ -665,7 +665,7 @@ C_p(i) =
 +1, & \text{if } i \equiv x^2 \pmod p \text{ for some integer } x \text{ (quadratic residue)}, \\
 -1, & \text{otherwise (quadratic non-residue)}.
 \end{cases}
-$$ {#eq-88}
+$$
 The basic $r \times s$ **URA aperture function** $A(i, j)$ ($0 \le i < r$, $0 \le j < s$) is then defined by:
 $$
 A(i, j) =
@@ -680,7 +680,7 @@ $$ {#eq-89}
 Because exactly half of the nonzero residues modulo an odd prime are quadratic residues, the number of open elements ($A = 1$) is
 $$
 K = (r - 1) + \frac{(r - 1)(s - 1)}{2} = \frac{(r - 1)(s + 1)}{2} = \frac{(s + 1)^2}{2} = \frac{rs + 1}{2},
-$$ {#eq-90}
+$$
 giving an open fraction $\frac{rs + 1}{2rs} \to 50\%$ as $r, s$ grow.
 
 What makes a URA extraordinary is its **periodic two-valued autocorrelation**: every possible nonzero vector displacement $(u, v)$ between pairs of open pinholes occurs the _exact same number of times_ (hence the name _uniformly redundant_):
@@ -690,7 +690,7 @@ $$
 \dfrac{rs + 1}{2}, & (u, v) = (0, 0), \\[8pt]
 \dfrac{rs + 1}{4}, & (u, v) \neq (0, 0).
 \end{cases}
-$$ {#eq-91}
+$$
 (Since $s$ is odd, $rs + 1 = (s + 1)^2$ is always divisible by $4$.) Pairing $A$ with the balanced bipolar decoding array $G(i, j) = 2A(i, j) - 1$ (which sets $+1$ where $A = 1$ and $-1$ where $A = 0$) shifts that perfectly flat pedestal identically to zero:
 $$
 h_{\text{net}}(u, v) = (A \star_{\text{cyc}} G)(u, v) = 2(A \star_{\text{cyc}} A)(u, v) - K = \frac{rs + 1}{2}\,\delta_{u,0}\,\delta_{v,0}.
@@ -718,7 +718,7 @@ o_p = \begin{pmatrix}
 0 & 0 & 2 \\
 0 & 0 & 0
 \end{pmatrix}.
-$$ {#eq-93}
+$$
 Compute the encoded $5 \times 3$ detector shadowgram $I = o_p *_{\text{cyc}} A$ cast through the mosaicked $5 \times 3$ URA, and decode it via $\hat{o}_p = \frac{1}{8}(I \star_{\text{cyc}} G)$. Compare the result against the random-array ghosts of [Problem 1.3](#problem-1.3-sidelobes-and-ghost-artifacts-in-a-half-filled-random-pinhole-array).
 
 ---
@@ -730,11 +730,11 @@ Check the squares of nonzero integers modulo $5$ and modulo $3$:
 - Modulo $5$: $1^2 \equiv 1$, $2^2 \equiv 4$, $3^2 \equiv 4$, $4^2 \equiv 1 \pmod 5$. Thus the quadratic residues are $\{1, 4\}$, giving
   $$
   C_5(1) = +1,\quad C_5(2) = -1,\quad C_5(3) = -1,\quad C_5(4) = +1.
-  $$ {#eq-94}
+  $$
 - Modulo $3$: $1^2 \equiv 1$, $2^2 \equiv 1 \pmod 3$. Thus the only quadratic residue is $\{1\}$, giving
   $$
   C_3(1) = +1,\quad C_3(2) = -1.
-  $$ {#eq-95}
+  $$
 
 Applying the twin-prime URA definition row by row ($i = 0, \dots, 4$ down; $j = 0, 1, 2$ across):
 - Row $i = 0$: all entries are $0$.
@@ -758,7 +758,7 @@ G = \begin{pmatrix}
 +1 & -1 & +1 \\
 +1 & +1 & -1
 \end{pmatrix}.
-$$ {#eq-96}
+$$
 
 **(b) Periodic two-valued autocorrelation and zero-sidelobe net PSF.**  
 At zero lag $(u, v) = (0, 0)$, $(A \star_{\text{cyc}} A)(0, 0) = \sum_{i,j} A(i,j)^2 = 8$. Checking representative nonzero cyclic shifts:
@@ -773,7 +773,7 @@ A \star_{\text{cyc}} A = \begin{pmatrix}
 4 & 4 & 4 \\
 4 & 4 & 4
 \end{pmatrix}.
-$$ {#eq-97}
+$$
 Hence, with $G = 2A - 1$:
 $$
 (A \star_{\text{cyc}} G)(u, v) = 2(A \star_{\text{cyc}} A)(u, v) - 8 = \begin{pmatrix}
@@ -783,7 +783,7 @@ $$
 0 & 0 & 0 \\
 0 & 0 & 0
 \end{pmatrix} = 8\,\delta_{u,0}\,\delta_{v,0}.
-$$ {#eq-98}
+$$
 
 **(c) Encoding and zero-sidelobe decoding of the two-star sky.**  
 For $o_p$ with $10$ at $(1, 1)$ and $2$ at $(3, 2)$, the cyclic convolution $I(x, y) = 10\,A((x - 1)\bmod 5,\, (y - 1)\bmod 3) + 2\,A((x - 3)\bmod 5,\, (y - 2)\bmod 3)$ adds two cyclically shifted copies of $A$:
@@ -809,7 +809,7 @@ I = 10\begin{pmatrix}
 10 & 10 & 0 \\
 12 & 10 & 2
 \end{pmatrix}.
-$$ {#eq-99}
+$$
 The raw shadowgram $I$ looks completely scrambled, with nonzero counts across almost the entire detector. Now decode via $\hat{o}_p = \frac{1}{8}(I \star_{\text{cyc}} G)$. By associativity of cyclic convolution and cross-correlation,
 $$
 \hat{o}_p = \frac{1}{8}\left[(o_p *_{\text{cyc}} A) \star_{\text{cyc}} G\right] = \frac{1}{8}\left[o_p *_{\text{cyc}} (A \star_{\text{cyc}} G)\right] = o_p *_{\text{cyc}} \delta = \begin{pmatrix}
@@ -819,7 +819,7 @@ $$
 0 & 0 & 2 \\
 0 & 0 & 0
 \end{pmatrix}.
-$$ {#eq-100}
+$$
 We can also check individual entries directly from $I \star_{\text{cyc}} G$: for example, at $(1, 1)$, shifting $G$ cyclically down by $1$ and right by $1$ and taking the Frobenius inner product with $I$ gives $(12 + 12 + 10 + 12 + 10 + 10 + 12 + 10) - (0 + 2 + 2 + 2 + 0 + 2) = 88 - 8 = 80$, and $80 / 8 = 10$; at $(3, 2)$, the dot product gives $16$, and $16 / 8 = 2$; at every other pixel, positive and negative terms cancel to identically $0$. Unlike the random mask in [Problem 1.3](#problem-1.3-sidelobes-and-ghost-artifacts-in-a-half-filled-random-pinhole-array), the dim star ($2$) is recovered cleanly with **zero coding noise**.
 
 ---
@@ -839,11 +839,11 @@ A(i, j) =
 1, & \text{if } C_p(i)\,C_p(j) = +1, \\
 0, & \text{otherwise}.
 \end{cases}
-$$ {#eq-101}
+$$
 Counting open entries gives
 $$
 K = (p - 1) + \frac{(p - 1)^2}{2} = \frac{p^2 - 1}{2},
-$$ {#eq-102}
+$$
 which approaches an exact $50\%$ open fraction for large $p$.
 
 Why is it called a _Modified_ URA? Because setting $r = s = p$ introduces a tiny $1$-count discrepancy in the raw cyclic autocorrelation $A \star_{\text{cyc}} A$: at nonzero lags $(u, v) \neq (0, 0)$, $(A \star_{\text{cyc}} A)(u, v)$ equals $\frac{p^2 - 1}{4}$ where $A(u, v) = 0$ and $\frac{p^2 - 1}{4} - 1$ where $A(u, v) = 1$. To cancel that discrepancy completely, we modify just a **single element**—the origin $(0, 0)$—in the unimodular decoding array $G(i, j)$:
@@ -858,7 +858,7 @@ $$ {#eq-103}
 Compactly, $G(i, j) = 2A(i, j) - 1 + 2\,\delta_{i,0}\,\delta_{j,0}$. Because $A(0, 0) = 0$, this single-pixel modification leaves the zero-lag peak unchanged while adding $+2A(u, v)$ at every nonzero lag, turning the cyclic net PSF into an **exact Kronecker delta**:
 $$
 h_{\text{net}}(u, v) = (A \star_{\text{cyc}} G)(u, v) = 2(A \star_{\text{cyc}} A)(u, v) - K + 2A(u, v) = \frac{p^2 - 1}{2}\,\delta_{u,0}\,\delta_{v,0}.
-$$ {#eq-104}
+$$
 
 Viewed from information theory, both **URAs and MURAs are prime examples of binary pseudonoise (PN) sequences** (closely related to maximal-length shift-register $m$-sequences and Legendre sequences used in radar, sonar, and spread-spectrum communications). Visually, a large URA or MURA resembles a random 50%-open array—admitting half of the incoming photons and transmitting all spatial frequencies uniformly—yet its deterministic algebraic structure gives it a **periodic two-valued autocorrelation** (exact for URAs, and exact under the single-element origin modification $G(0, 0) = +1$ for MURAs), collapsing the decoded net PSF to an ideal delta function with identically zero sidelobes.
 
@@ -890,7 +890,7 @@ A = \begin{pmatrix}
 1 & 0 & 1 & 1 & 0 \\
 1 & 1 & 0 & 0 & 1
 \end{pmatrix}.
-$$ {#eq-105}
+$$
 Counting ones gives $0 + 3 + 3 + 3 + 3 = 12 = (5^2 - 1)/2$ open tiles ($48.0\%$ open). Moreover, since $C_5(-i)C_5(-j) = C_5(-1)^2 C_5(i)C_5(j) = C_5(i)C_5(j)$, rows $1 \leftrightarrow 4$, rows $2 \leftrightarrow 3$, columns $1 \leftrightarrow 4$, and columns $2 \leftrightarrow 3$ match identically: $A((-i)\bmod 5, (-j)\bmod 5) = A(i, j)$.
 
 Flipping only the origin element $(0, 0)$ from $-1$ to $+1$ gives the unimodular MURA decoding matrix:
@@ -902,7 +902,7 @@ G = \begin{pmatrix}
 +1 & -1 & +1 & +1 & -1 \\
 +1 & +1 & -1 & -1 & +1
 \end{pmatrix}.
-$$ {#eq-106}
+$$
 
 **(b) Autocorrelation, failure of $G_{\text{naive}}$, and exact delta net PSF.**  
 Evaluating the cyclic autocorrelation $(A \star_{\text{cyc}} A)(u, v)$ across all shifts yields:
@@ -914,7 +914,7 @@ A \star_{\text{cyc}} A = \begin{pmatrix}
 5 & 6 & 5 & 5 & 6 \\
 5 & 5 & 6 & 6 & 5
 \end{pmatrix}.
-$$ {#eq-107}
+$$
 Notice the exact structure: at $(0, 0)$ the value is $K = 12$; at every nonzero shift where $A(u, v) = 0$ the value is $\frac{K}{2} = 6$; and at every nonzero shift where $A(u, v) = 1$ the value is $\frac{K}{2} - 1 = 5$.
 
 If we naively decode with $G_{\text{naive}} = 2A - 1$, then $(A \star_{\text{cyc}} G_{\text{naive}})(u, v) = 2(A \star_{\text{cyc}} A)(u, v) - 12$:
@@ -926,7 +926,7 @@ A \star_{\text{cyc}} G_{\text{naive}} = \begin{pmatrix}
 -2 & 0 & -2 & -2 & 0 \\
 -2 & -2 & 0 & 0 & -2
 \end{pmatrix},
-$$ {#eq-108}
+$$
 leaving a $-2$ sidelobe at every single pixel where $A(u, v) = 1$!
 
 Now include the single modified origin pixel, $G(i, j) = G_{\text{naive}}(i, j) + 2\,\delta_{i,0}\,\delta_{j,0}$. Because $(A \star_{\text{cyc}} \delta_0)(u, v) = A(u, v)$, adding $2A(u, v)$ cancels every single $-2$ entry identically while leaving the $(0, 0)$ peak untouched (since $A(0, 0) = 0$):
@@ -938,7 +938,7 @@ A \star_{\text{cyc}} G = (A \star_{\text{cyc}} G_{\text{naive}}) + 2A = \begin{p
 0 & 0 & 0 & 0 & 0 \\
 0 & 0 & 0 & 0 & 0
 \end{pmatrix} = 12\,\delta_{u,0}\,\delta_{v,0}.
-$$ {#eq-109}
+$$
 
 **(c) Encoding and decoding the two-star sky.**  
 With $o_p(0, 0) = 12$ and $o_p(2, 3) = 3$, the encoded shadowgram is $I(x, y) = 12\,A(x, y) + 3\,A((x - 2)\bmod 5,\, (y - 3)\bmod 5)$:
@@ -964,7 +964,7 @@ I = 12\begin{pmatrix}
 12 & 0 & 15 & 15 & 3 \\
 15 & 15 & 0 & 3 & 12
 \end{pmatrix}.
-$$ {#eq-110}
+$$
 Decoding with the modified MURA array $G$ via $\hat{o}_p = \frac{1}{12}(I \star_{\text{cyc}} G) = \frac{1}{12}\left[o_p *_{\text{cyc}} (12\,\delta)\right]$ recovers the exact two-star scene with zero sidelobes:
 $$
 \hat{o}_p = \frac{1}{12}(I \star_{\text{cyc}} G) = \begin{pmatrix}
@@ -974,7 +974,7 @@ $$
 0 & 0 & 0 & 0 & 0 \\
 0 & 0 & 0 & 0 & 0
 \end{pmatrix}.
-$$ {#eq-111}
+$$
 By contrast, decoding the very same shadowgram with the unmodified $G_{\text{naive}} = 2A - 1$ adds $-\frac{2}{12} = -\frac{1}{6}$ times the shifted mask of every star to the image, distorting the dim star's reconstructed intensity at $(2, 3)$ from $3$ all the way down to $3 - 12 \cdot \frac{2}{12} = 1$ (since $A(2, 3) = 1$) while peppering the empty sky with negative artifacts down to $-2.5$! That single modified origin element $G(0, 0) = +1$ is what makes square MURAs exact, zero-sidelobe coded apertures.
 
 
@@ -989,7 +989,7 @@ URAs and MURAs completely eliminate deterministic **coding noise** ($h_{\text{ne
 1. **Quantum shot noise (Poisson photon statistics):** Electromagnetic radiation arrives at a detector as discrete quanta—photons. Even if a source emits at a perfectly constant average rate, the actual number of photons $I_j$ registered in detector pixel $j$ during an exposure fluctuates randomly according to a **Poisson distribution** with mean $\bar{I}_j$:
    $$
    I_j \sim \operatorname{Poisson}(\bar{I}_j), \qquad \mathbb{E}[I_j] = \bar{I}_j, \qquad \operatorname{Var}(I_j) = \bar{I}_j.
-   $$ {#eq-112}
+   $$
    In photon-starved regimes like gamma-ray astronomy (recall the handful of photons from [Problem 1.1](#problem-1.1-imaging-the-crab-pulsar-with-integralibis)) and low-dose nuclear medicine, these irreducible $\sqrt{\bar{I}_j}$ quantum fluctuations set the fundamental limit on image quality.
 2. **Uncoded background and detector noise:** Real detectors also register counts that never passed cleanly through the aperture pattern—ambient cosmic-ray background in space, Compton-scattered radiation from surrounding tissue or spacecraft structure, thermal dark counts, and electronic readout noise. Modeling this as an average uncoded background count $B$ per detector pixel (with variance $B$, plus electronic readout variance $\sigma_{\text{read}}^2$ if significant) adds an independent noise floor across the entire sensor.
 3. **Physical mask imperfections:** At high gamma-ray energies (hundreds of $\text{keV}$ to $\text{MeV}$), opaque tungsten or lead tiles cannot be infinitely thin and perfectly opaque at the same time. Partial transmission through opaque elements lowers shadow contrast, while oblique rays entering deep holes experience geometric self-collimation (vignetting) along the tile walls.
@@ -1003,17 +1003,17 @@ Consider a cyclic $M_{\text{tot}}$-pixel sky where $O(u)$ denotes the mean numbe
 Each detector pixel $j$ receives photons from every sky pixel aligned with the $K$ open holes, plus uncoded background $B$:
 $$
 \bar{I}_j = \sum_{u} O(u)\,A(j - u) + B.
-$$ {#eq-113}
+$$
 Summing over all $M_{\text{tot}}$ detector pixels gives the total expected photon count recorded anywhere on the detector:
 $$
 \sum_{j=1}^{M_{\text{tot}}} \bar{I}_j = K\,O_{\text{tot}} + M_{\text{tot}}\,B.
-$$ {#eq-114}
+$$
 
 Now form the unnormalized decoded signal $S(r) = (I \star_{\text{cyc}} G)(r) = \sum_{j=1}^{M_{\text{tot}}} I_j\,G(j - r)$:
 - **Mean signal at sky pixel $r$:** Since $A \star_{\text{cyc}} G = K\,\delta$ (and $\sum_j G(j - r) = 1$ contributes a known constant background offset $B$ that is directly subtracted), the net recovered signal at pixel $r$ is
   $$
   \bar{S}(r) = K\,O(r).
-  $$ {#eq-115}
+  $$
 - **Noise variance at sky pixel $r$:** Because detector pixels are independent Poisson counters ($\operatorname{Var}(I_j) = \bar{I}_j$) and every entry of the unimodular decoding matrix satisfies $G(j - r)^2 = (\pm 1)^2 = 1$,
   $$
   \operatorname{Var}\!\left[S(r)\right] = \sum_{j=1}^{M_{\text{tot}}} G(j - r)^2\,\operatorname{Var}(I_j) = \sum_{j=1}^{M_{\text{tot}}} \bar{I}_j = K\,O_{\text{tot}} + M_{\text{tot}}\,B.
@@ -1022,13 +1022,13 @@ Now form the unnormalized decoded signal $S(r) = (I \star_{\text{cyc}} G)(r) = \
 Because every pixel of the detector contributes with weight $G^2 = 1$ to the reconstruction of pixel $r$, **the quantum shot noise from the entire scene spreads uniformly across every pixel of the decoded image.** Taking the ratio of mean signal to standard deviation gives the SNR of the coded aperture:
 $$
 \text{SNR}_{\text{coded}}(r) = \frac{K\,O(r)}{\sqrt{K\,O_{\text{tot}} + M_{\text{tot}}\,B}} = \frac{\sqrt{K}\,O(r)}{\sqrt{O_{\text{tot}} + \frac{M_{\text{tot}}}{K}\,B}} \approx \frac{\sqrt{K}\,O(r)}{\sqrt{O_{\text{tot}} + 2B}},
-$$ {#eq-117}
+$$
 where the last step uses the 50%-open condition $M_{\text{tot}} / K \approx 2$.
 
 Compare this directly with a **single pinhole** of the same angular resolution, where detector pixel $r$ directly receives $O(r) + B$ Poisson photons and achieves
 $$
 \text{SNR}_{\text{pinhole}}(r) = \frac{O(r)}{\sqrt{O(r) + B}}.
-$$ {#eq-118}
+$$
 Dividing the two yields the **coded-aperture SNR advantage**:
 $$
 \frac{\text{SNR}_{\text{coded}}(r)}{\text{SNR}_{\text{pinhole}}(r)} \approx \sqrt{K}\,\sqrt{\frac{O(r) + B}{O_{\text{tot}} + 2B}}.
@@ -1039,17 +1039,17 @@ This ratio falls into three regimes:
 1. **Sparse / point-source scene ($O_{\text{tot}} \approx O(r)$) in the shot-noise limit ($B \to 0$):**  
    $$
    \frac{\text{SNR}_{\text{coded}}}{\text{SNR}_{\text{pinhole}}} \approx \sqrt{K}.
-   $$ {#eq-120}
+   $$
    Opening $K$ pinholes boosts SNR by $\sqrt{K}$—for a telescope like INTEGRAL/IBIS ($K \sim 10^3$), an improvement of over $30\times$ (cutting exposure time by roughly a factor of a thousand).
 2. **Background- or readout-noise-dominated regime ($B \gg O_{\text{tot}}$):**  
    $$
    \frac{\text{SNR}_{\text{coded}}}{\text{SNR}_{\text{pinhole}}} \approx \sqrt{\frac{K}{2}}.
-   $$ {#eq-121}
+   $$
    When uncoded cosmic background or electronic detector noise dominates, coded apertures keep almost the full $\sqrt{K}$ multiplexing gain.
 3. **Bright, uniformly extended scene with negligible background ($B \to 0$, $O(r) = O_0$ across all $M_{\text{tot}} \approx 2K$ pixels, so $O_{\text{tot}} \approx 2K\,O_0$):**  
    $$
    \frac{\text{SNR}_{\text{coded}}}{\text{SNR}_{\text{pinhole}}} \approx \sqrt{K}\,\sqrt{\frac{O_0}{2K\,O_0}} = \frac{1}{\sqrt{2}} \approx 0.71 < 1.
-   $$ {#eq-122}
+   $$
    Here quantum shot noise produces a **multiplex disadvantage**: opening $K$ holes admits $K\times$ more signal photons, _but_ the overlapping shadows spread shot noise from every other bright pixel into the pixel being decoded, erasing the SNR advantage over a pinhole. (In extended scenes, reducing the open fraction below $50\%$ or using iterative maximum-likelihood and regularized decoders instead of simple linear cross-correlation helps mitigate this penalty.)
 
 In short, coded apertures deliver their strongest SNR advantage for sparse scenes or background-dominated measurements—such as gamma-ray stars or localized nuclear-medicine tracers—rather than uniformly bright extended scenes.
