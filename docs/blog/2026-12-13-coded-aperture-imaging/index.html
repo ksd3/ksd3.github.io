@@ -81,7 +81,8 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>
-  main :is(p, li):has(> math, > span[id^="eq-"]) {
+  main p:has(> math, > span[id^="eq-"]),
+  main :is(ol, ul):has(> li > :is(math, span[id^="eq-"])) {
     overflow-x: auto;
   }
   main :is(span[id^="eq-"], a[id^="ref-"]) {
