@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="365" viewBox="0 0 800 365" role="img" aria-labelledby="title desc">
+  <title id="title">The intermediate values in square(2*x+3)</title>
+  <desc id="desc">After loading x the stack contains square, 2, 2 from the bottom up. Multiplication reduces the two numbers to 4, then 3 is loaded. Addition yields 7, and calling square with this argument leaves only 49.</desc>
+  <rect x="0" y="0" width="800" height="365" rx="0" stroke="none" stroke-width="1.5" fill="#ffffff"/>
+  <text x="91" y="35" text-anchor="middle" font-family="Lato, Helvetica, Arial, sans-serif" font-size="21" fill="#172d41" font-weight="bold">Load x</text>
+  <text x="91" y="65" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#4c6374" font-style="italic">offset 4</text>
+  <path d="M35 79L147 79" fill="none" stroke="#d5e0e7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="35" y="226" width="112" height="60" rx="0" stroke="#4c6374" stroke-width="1.35" fill="#f1f5f7"/>
+  <text x="91" y="264" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#4c6374">square</text>
+  <rect x="35" y="161" width="112" height="60" rx="0" stroke="#065e89" stroke-width="1.35" fill="#e5f3fa"/>
+  <text x="91" y="199" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="26" fill="#065e89" font-weight="bold">2</text>
+  <rect x="35" y="96" width="112" height="60" rx="0" stroke="#065e89" stroke-width="1.35" fill="#e5f3fa"/>
+  <text x="91" y="134" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="26" fill="#065e89" font-weight="bold">2</text>
+  <path d="M150 256L181 256" fill="none" stroke="#4c6374" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M185 256L177 252.48L178.76 256L177 259.52Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M150 126 C165 126 164 185 185 185" fill="none" stroke="#b4431f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M185 185L177 181.48L178.76 185L177 188.52Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M150 197L181 197" fill="none" stroke="#b4431f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M185 197L177 193.48L178.76 197L177 200.52Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="167" cy="155" r="12" fill="#ffffff" stroke="#b4431f" stroke-width="1.6"/>
+  <text x="167" y="162" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="22" fill="#b4431f">×</text>
+  <text x="245" y="35" text-anchor="middle" font-family="Lato, Helvetica, Arial, sans-serif" font-size="21" fill="#172d41" font-weight="bold">Multiply</text>
+  <text x="245" y="65" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#4c6374" font-style="italic">offset 6</text>
+  <path d="M189 79L301 79" fill="none" stroke="#d5e0e7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="189" y="226" width="112" height="60" rx="0" stroke="#4c6374" stroke-width="1.35" fill="#f1f5f7"/>
+  <text x="245" y="264" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#4c6374">square</text>
+  <rect x="189" y="161" width="112" height="60" rx="0" stroke="#b4431f" stroke-width="1.35" fill="#ffefe5"/>
+  <text x="245" y="199" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="26" fill="#b4431f" font-weight="bold">4</text>
+  <path d="M304 256L335 256" fill="none" stroke="#4c6374" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M339 256L331 252.48L332.76 256L331 259.52Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M304 191L335 191" fill="none" stroke="#065e89" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M339 191L331 187.48L332.76 191L331 194.52Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="399" y="35" text-anchor="middle" font-family="Lato, Helvetica, Arial, sans-serif" font-size="21" fill="#172d41" font-weight="bold">Load 3</text>
+  <text x="399" y="65" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#4c6374" font-style="italic">offset 8</text>
+  <path d="M343 79L455 79" fill="none" stroke="#d5e0e7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="343" y="226" width="112" height="60" rx="0" stroke="#4c6374" stroke-width="1.35" fill="#f1f5f7"/>
+  <text x="399" y="264" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#4c6374">square</text>
+  <rect x="343" y="161" width="112" height="60" rx="0" stroke="#065e89" stroke-width="1.35" fill="#e5f3fa"/>
+  <text x="399" y="199" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="26" fill="#065e89" font-weight="bold">4</text>
+  <rect x="343" y="96" width="112" height="60" rx="0" stroke="#065e89" stroke-width="1.35" fill="#e5f3fa"/>
+  <text x="399" y="134" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="26" fill="#065e89" font-weight="bold">3</text>
+  <path d="M458 256L489 256" fill="none" stroke="#4c6374" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M493 256L485 252.48L486.76 256L485 259.52Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M458 126 C473 126 472 185 493 185" fill="none" stroke="#b4431f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M493 185L485 181.48L486.76 185L485 188.52Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M458 197L489 197" fill="none" stroke="#b4431f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M493 197L485 193.48L486.76 197L485 200.52Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="475" cy="155" r="12" fill="#ffffff" stroke="#b4431f" stroke-width="1.6"/>
+  <text x="475" y="162" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="22" fill="#b4431f">+</text>
+  <text x="553" y="35" text-anchor="middle" font-family="Lato, Helvetica, Arial, sans-serif" font-size="21" fill="#172d41" font-weight="bold">Add</text>
+  <text x="553" y="65" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#4c6374" font-style="italic">offset 10</text>
+  <path d="M497 79L609 79" fill="none" stroke="#d5e0e7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="497" y="226" width="112" height="60" rx="0" stroke="#4c6374" stroke-width="1.35" fill="#f1f5f7"/>
+  <text x="553" y="264" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#4c6374">square</text>
+  <rect x="497" y="161" width="112" height="60" rx="0" stroke="#b4431f" stroke-width="1.35" fill="#ffefe5"/>
+  <text x="553" y="199" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="26" fill="#b4431f" font-weight="bold">7</text>
+  <path d="M612 256L643 256" fill="none" stroke="#4c6374" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M647 256L639 252.48L640.76 256L639 259.52Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M612 191 C629 191 629 243 647 243" fill="none" stroke="#b4431f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M647 243L639 239.48L640.76 243L639 246.52Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="707" y="35" text-anchor="middle" font-family="Lato, Helvetica, Arial, sans-serif" font-size="21" fill="#172d41" font-weight="bold">Call square</text>
+  <text x="707" y="65" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#4c6374" font-style="italic">offset 12</text>
+  <path d="M651 79L763 79" fill="none" stroke="#d5e0e7" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="651" y="226" width="112" height="60" rx="0" stroke="#b4431f" stroke-width="1.35" fill="#ffefe5"/>
+  <text x="707" y="264" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="26" fill="#b4431f" font-weight="bold">49</text>
+  <path d="M36 298 q0 8.0 9 8.0 H312.0 q10 0 10 8.0 q0 -8.0 10 -8.0 H599 q9 0 9 -8.0" fill="none" stroke="#b5c9d3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="322" y="344" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#4c6374" font-style="italic">The function stays on the stack until the call.</text>
+  <text x="707" y="344" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="27" fill="#b4431f">7 × 7</text>
+</svg>

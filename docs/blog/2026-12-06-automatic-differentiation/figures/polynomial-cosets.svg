@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="380" viewBox="0 0 960 380"
+     role="img" aria-labelledby="title desc">
+  <title id="title">One class modulo x splits into several classes modulo x squared</title>
+  <desc id="desc">Four parabolas have height one at zero. The two orange curves have slope
+    minus one, and the two blue curves have slope one. In the coefficient plane the four
+    polynomials lie on two vertical lines, one for each slope. Their affine representatives
+    are the open points at c = 0.</desc>
+  <rect width="960" height="380" fill="white"/>
+  <g font-family="Liberation Serif, Times New Roman, serif" fill="#192531">
+    <g font-size="22">
+      <path d="M112 23h32" stroke="#c44b15" stroke-width="3.5"/>
+      <path d="M285 23h32" stroke="#006da8" stroke-width="3.5"/>
+      <text x="154" y="30"><tspan font-style="italic">b</tspan> = &#8722;1</text>
+      <text x="327" y="30"><tspan font-style="italic">b</tspan> = 1</text>
+      <text x="736" y="30" text-anchor="middle">Coefficient plane, <tspan font-style="italic">a</tspan> = 1</text>
+    </g>
+    <!-- For y = 1 + bx + cx^2 use coordinates (240x, 90(1-y)) about the shared point. -->
+    <g transform="translate(256 194)" font-size="18">
+      <rect x="-192" y="-144" width="384" height="288" fill="none" stroke="#c9d1da"/>
+      <path d="M-120 -144V144 M120 -144V144 M-192 -90H192 M-192 0H192" stroke="#e5e9ef"/>
+      <path d="M0 -144V144 M-192 90H192" stroke="#9ba7b5"/>
+      <g text-anchor="end">
+        <text x="-204" y="-84">2</text>
+        <text x="-204" y="6">1</text>
+        <text x="-204" y="96">0</text>
+      </g>
+      <g text-anchor="middle">
+        <text x="-120" y="170">&#8722;0.5</text>
+        <text y="170">0</text>
+        <text x="120" y="170">0.5</text>
+      </g>
+      <text x="-213" y="-133" font-style="italic">y</text>
+      <text x="184" y="170" font-style="italic">x</text>
+      <g fill="none" stroke="#c44b15">
+        <path d="M-192 -72L192 72" stroke-width="2" stroke-dasharray="6 5"/>
+        <path d="M-192 -129.6Q0 57.6 192 14.4 M-192 -14.4Q0 -57.6 192 129.6" stroke-width="3.2"/>
+      </g>
+      <g fill="none" stroke="#006da8">
+        <path d="M-192 72L192 -72" stroke-width="2" stroke-dasharray="6 5"/>
+        <path d="M-192 14.4Q0 57.6 192 -129.6 M-192 129.6Q0 -57.6 192 -14.4" stroke-width="3.2"/>
+      </g>
+      <circle r="5.5" stroke="white" stroke-width="1.5"/>
+    </g>
+    <g transform="translate(736 194)" font-size="18">
+      <rect x="-192" y="-144" width="384" height="288" fill="#f6f9fc" stroke="#c9d1da"/>
+      <path d="M-192 -108H192 M-192 108H192" stroke="#dce4eb"/>
+      <path d="M0 -144V144 M-192 0H192" stroke="#9ba7b5"/>
+      <g text-anchor="end">
+        <text x="-204" y="-102">1</text>
+        <text x="-204" y="6">0</text>
+        <text x="-204" y="114">&#8722;1</text>
+      </g>
+      <g text-anchor="middle">
+        <text x="-120" y="170">&#8722;1</text>
+        <text y="170">0</text>
+        <text x="120" y="170">1</text>
+      </g>
+      <text x="-213" y="-133" font-style="italic">c</text>
+      <text x="184" y="170" font-style="italic">b</text>
+      <g transform="translate(-120 0)" stroke="#c44b15" fill="#c44b15">
+        <path d="M0 -144V144" stroke-width="2.5"/>
+        <circle cy="-108" r="8" stroke="white" stroke-width="1.5"/>
+        <circle cy="108" r="8" stroke="white" stroke-width="1.5"/>
+        <circle r="7" fill="white" stroke-width="3"/>
+      </g>
+      <g transform="translate(120 0)" stroke="#006da8" fill="#006da8">
+        <path d="M0 -144V144" stroke-width="2.5"/>
+        <circle cy="-108" r="8" stroke="white" stroke-width="1.5"/>
+        <circle cy="108" r="8" stroke="white" stroke-width="1.5"/>
+        <circle r="7" fill="white" stroke-width="3"/>
+      </g>
+    </g>
+  </g>
+</svg>

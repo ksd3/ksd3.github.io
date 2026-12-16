@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" role="img" aria-labelledby="title desc">
+  <title id="title">One pair of inputs, two products</title>
+  <desc id="desc">The same t supplies both products. At b the change in t is multiplied by zero. At q it contributes −2, cancelling the contribution of 2 from a.</desc>
+  <rect x="0" y="0" width="800" height="500" rx="0" stroke="none" stroke-width="1.5" fill="#ffffff"/>
+  <text x="395" y="34.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#172d41">(ẋ, ṫ) = (1, −2)</text>
+  <path d="M28 53L772 53" fill="none" stroke="#d5e0e7" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M579 106L224.5 106" fill="none" stroke="#006e65" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M219 106L230 110.84L227.58 106L230 101.16Z" fill="#006e65" stroke="#006e65" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M130 237L130 147.5" fill="none" stroke="#006e65" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M130 142L125.16 153L130 150.58L134.84 153Z" fill="#006e65" stroke="#006e65" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M130 317L130 394.5" fill="none" stroke="#006e65" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M130 400L134.84 389L130 391.42L125.16 389Z" fill="#006e65" stroke="#006e65" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M670 237L670 147.5" fill="none" stroke="#065e89" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M670 142L665.16 153L670 150.58L674.84 153Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M670 402L670 322.5" fill="none" stroke="#065e89" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M670 317L665.16 328L670 325.58L674.84 328Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M573 440L231.5 440" fill="none" stroke="#006e65" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M226 440L237 444.84L234.58 440L237 435.16Z" fill="#006e65" stroke="#006e65" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M400 207L400 232.5" fill="none" stroke="#065e89" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M400 238L404.84 227L400 229.42L395.16 227Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M307 277L227.5 277" fill="none" stroke="#065e89" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M222 277L233 281.84L230.58 277L233 272.16Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M492 277L571.5 277" fill="none" stroke="#065e89" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M577 277L566 272.16L568.42 277L566 281.84Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="43" y="73" width="174" height="66" rx="10" stroke="#006e65" stroke-width="2" fill="#e1f3ee"/>
+  <text x="130" y="113.75" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="25" fill="#006e65">y = 1 + 3ε</text>
+  <rect x="583" y="73" width="174" height="66" rx="10" stroke="#4c6374" stroke-width="2" fill="#ffffff"/>
+  <text x="670" y="113.75" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="25" fill="#4c6374">c = 0 + 2ε</text>
+  <rect x="322.5" y="139" width="155" height="66" rx="10" stroke="#065e89" stroke-width="2" fill="#e5f3fa"/>
+  <text x="400" y="179.75" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="25" fill="#065e89">x = 0 + ε</text>
+  <rect x="43" y="244" width="174" height="66" rx="10" stroke="#4c6374" stroke-width="2" fill="#ffffff"/>
+  <text x="130" y="284.75" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="25" fill="#4c6374">a = 1 + ε</text>
+  <rect x="311" y="244" width="178" height="66" rx="10" stroke="#4c6374" stroke-width="2" fill="#ffffff"/>
+  <text x="400" y="284.75" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="25" fill="#4c6374">u = 0 + ε</text>
+  <rect x="581" y="244" width="178" height="66" rx="10" stroke="#4c6374" stroke-width="2" fill="#ffffff"/>
+  <text x="670" y="284.75" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="25" fill="#4c6374">b = 0 + 2ε</text>
+  <rect x="38" y="407" width="184" height="66" rx="10" stroke="#006e65" stroke-width="2" fill="#e1f3ee"/>
+  <text x="130" y="447.75" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="25" fill="#006e65">q = 2 + 0ε</text>
+  <rect x="578" y="407" width="184" height="66" rx="10" stroke="#065e89" stroke-width="2" fill="#e5f3fa"/>
+  <text x="670" y="447.75" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="25" fill="#065e89">t = 2 − 2ε</text>
+  <text x="400" y="356.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#065e89">ḃ = 0(−2) + 2(1) = 2</text>
+  <text x="400" y="399.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#006e65">q̇ = 1(−2) + 2(1) = 0</text>
+</svg>

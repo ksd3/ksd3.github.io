@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="388" viewBox="0 0 800 388" role="img" aria-labelledby="title desc">
+  <title id="title">Running the same calculation on two Linux computers</title>
+  <desc id="desc">Java compilation produces one class file. An x86-64 JVM and an ARM64 JVM can both load it. A native C++ build for each target produces its own executable, with LLVM IR as an intermediate stage in each Clang build.</desc>
+  <rect x="0" y="0" width="800" height="388" rx="0" stroke="none" stroke-width="1.5" fill="#ffffff"/>
+  <path d="M400 18L400 367" fill="none" stroke="#d5e0e7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="200" y="34" text-anchor="middle" font-family="Lato, Helvetica, Arial, sans-serif" font-size="24" fill="#172d41" font-weight="bold">Java</text>
+  <text x="200" y="78" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="22" fill="#065e89">Square.java</text>
+  <path d="M40 47L360 47" fill="none" stroke="#d5e0e7" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="600" y="34" text-anchor="middle" font-family="Lato, Helvetica, Arial, sans-serif" font-size="24" fill="#172d41" font-weight="bold">C++ with Clang</text>
+  <text x="600" y="78" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="22" fill="#065e89">square.cpp</text>
+  <path d="M440 47L760 47" fill="none" stroke="#d5e0e7" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M200 91L200 139" fill="none" stroke="#4c6374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M200 144L204.4 134L200 136.2L195.6 134Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="218" y="124" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="19" fill="#4c6374">javac</text>
+  <rect x="49" y="150" width="302" height="72" rx="0" stroke="none" stroke-width="1.5" fill="#e5f3fa"/>
+  <text x="200" y="181" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="22" fill="#065e89" font-weight="bold">Square.class</text>
+  <text x="200" y="207" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="22" fill="#065e89" font-style="italic">JVM bytecode</text>
+  <path d="M200 223V246M105 246H295" fill="none" stroke="#4c6374" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M600 91V111M505 111H695" fill="none" stroke="#4c6374" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M105 246L105 265" fill="none" stroke="#4c6374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M105 270L109.4 260L105 262.2L100.6 260Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M505 111L505 141" fill="none" stroke="#4c6374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M505 146L509.4 136L505 138.2L500.6 136Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="424" y="151" width="162" height="70" rx="0" stroke="none" stroke-width="1.5" fill="#f1f5f7"/>
+  <text x="505" y="180" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#172d41">LLVM IR</text>
+  <text x="505" y="206" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="20" fill="#4c6374" font-style="italic">for x86-64</text>
+  <path d="M505 222L505 265" fill="none" stroke="#4c6374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M505 270L509.4 260L505 262.2L500.6 260Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="21" y="277" width="168" height="77" rx="0" stroke="none" stroke-width="1.5" fill="#ffefe5"/>
+  <text x="105" y="307" text-anchor="middle" font-family="Lato, Helvetica, Arial, sans-serif" font-size="20" fill="#b4431f" font-weight="bold">JVM</text>
+  <text x="105" y="336" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#b4431f">x86-64</text>
+  <rect x="421" y="277" width="168" height="77" rx="0" stroke="none" stroke-width="1.5" fill="#ffefe5"/>
+  <text x="505" y="307" text-anchor="middle" font-family="Lato, Helvetica, Arial, sans-serif" font-size="20" fill="#b4431f" font-weight="bold">Executable</text>
+  <text x="505" y="336" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#b4431f">x86-64</text>
+  <path d="M295 246L295 265" fill="none" stroke="#4c6374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M295 270L299.4 260L295 262.2L290.6 260Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M695 111L695 141" fill="none" stroke="#4c6374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M695 146L699.4 136L695 138.2L690.6 136Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="614" y="151" width="162" height="70" rx="0" stroke="none" stroke-width="1.5" fill="#f1f5f7"/>
+  <text x="695" y="180" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#172d41">LLVM IR</text>
+  <text x="695" y="206" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="20" fill="#4c6374" font-style="italic">for ARM64</text>
+  <path d="M695 222L695 265" fill="none" stroke="#4c6374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M695 270L699.4 260L695 262.2L690.6 260Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="211" y="277" width="168" height="77" rx="0" stroke="none" stroke-width="1.5" fill="#ffefe5"/>
+  <text x="295" y="307" text-anchor="middle" font-family="Lato, Helvetica, Arial, sans-serif" font-size="20" fill="#b4431f" font-weight="bold">JVM</text>
+  <text x="295" y="336" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#b4431f">ARM64</text>
+  <rect x="611" y="277" width="168" height="77" rx="0" stroke="none" stroke-width="1.5" fill="#ffefe5"/>
+  <text x="695" y="307" text-anchor="middle" font-family="Lato, Helvetica, Arial, sans-serif" font-size="20" fill="#b4431f" font-weight="bold">Executable</text>
+  <text x="695" y="336" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#b4431f">ARM64</text>
+</svg>

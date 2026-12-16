@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="576" viewBox="0 0 800 576" role="img" aria-labelledby="title desc">
+  <title id="title">Which frames do we find in each loop?</title>
+  <desc id="desc">For a.dualadd(b), 71.9 percent of samples contain dualadd and 23.1 percent contain __init__. With the body of dualadd copied into the loop, __init__ sits directly on inner. With i+j we find only the loop itself. Each base spans all the samples for that expression.</desc>
+  <rect x="0" y="0" width="800" height="576" rx="0" stroke="none" stroke-width="1.5" fill="#ffffff"/>
+  <!-- py-spy 0.4.4, Python 3.10.12, requested 997 samples/s. 50,000,000 repetitions of a.dualadd(b). Python stacks from timeit.inner upwards. -->
+  <!-- inner 1760 -->
+  <!-- inner;dualadd 3057 -->
+  <!-- inner;dualadd;__init__ 1443 -->
+  <text x="17" y="33" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="24" fill="#172d41" font-weight="bold">a.dualadd(b)</text>
+  <text x="783" y="33" text-anchor="end" font-family="Lato, Helvetica, Arial, sans-serif" font-size="23" fill="#4c6374">6,260 samples</text>
+  <path d="M17 47L783 47" fill="none" stroke="#d5e0e7" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <g><title>__init__ in 1,443 of 6,260 samples (23.1%)</title>
+  <rect x="17" y="61" width="176.572" height="53" rx="0" stroke="#a33917" stroke-width="1.3" fill="#b4431f"/>
+  <text x="105.286" y="95.5" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="23" fill="#ffffff" font-weight="bold">__init__</text>
+  </g>
+  <path d="M195.572 87.5L223.572 87.5" fill="none" stroke="#b5c9d3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="233.572" y="94.5" text-anchor="start" font-family="Lato, Helvetica, Arial, sans-serif" font-size="21" fill="#4c6374">23.1%</text>
+  <g><title>dualadd in 4,500 of 6,260 samples (71.9%)</title>
+  <rect x="17" y="117" width="550.639" height="53" rx="0" stroke="#d86f2c" stroke-width="1.3" fill="#ffb166"/>
+  <text x="292.319" y="151.5" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="23" fill="#452811" font-weight="bold">dualadd</text>
+  </g>
+  <path d="M569.639 143.5L597.639 143.5" fill="none" stroke="#b5c9d3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="607.639" y="150.5" text-anchor="start" font-family="Lato, Helvetica, Arial, sans-serif" font-size="21" fill="#4c6374">71.9%</text>
+  <g><title>inner in 6,260 of 6,260 samples (100.0%)</title>
+  <rect x="17" y="173" width="766" height="53" rx="0" stroke="#da9b4e" stroke-width="1.3" fill="#ffebc7"/>
+  <text x="400" y="207.5" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="23" fill="#172d41" font-weight="bold">inner</text>
+  </g>
+  <!-- py-spy 0.4.4, Python 3.10.12, requested 997 samples/s. 50,000,000 repetitions of Dual(a.real+b.real, a.dual+b.dual). Python stacks from timeit.inner upwards. -->
+  <!-- inner 4695 -->
+  <!-- inner;__init__ 1460 -->
+  <text x="17" y="283" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="24" fill="#172d41" font-weight="bold">Dual(a.real+b.real, a.dual+b.dual)</text>
+  <text x="783" y="283" text-anchor="end" font-family="Lato, Helvetica, Arial, sans-serif" font-size="23" fill="#4c6374">6,155 samples</text>
+  <path d="M17 297L783 297" fill="none" stroke="#d5e0e7" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <g><title>__init__ in 1,460 of 6,155 samples (23.7%)</title>
+  <rect x="17" y="311" width="181.699" height="53" rx="0" stroke="#a33917" stroke-width="1.3" fill="#b4431f"/>
+  <text x="107.85" y="345.5" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="23" fill="#ffffff" font-weight="bold">__init__</text>
+  </g>
+  <path d="M200.699 337.5L228.699 337.5" fill="none" stroke="#b5c9d3" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="238.699" y="344.5" text-anchor="start" font-family="Lato, Helvetica, Arial, sans-serif" font-size="21" fill="#4c6374">23.7%</text>
+  <g><title>inner in 6,155 of 6,155 samples (100.0%)</title>
+  <rect x="17" y="367" width="766" height="53" rx="0" stroke="#da9b4e" stroke-width="1.3" fill="#ffebc7"/>
+  <text x="400" y="401.5" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="23" fill="#172d41" font-weight="bold">inner</text>
+  </g>
+  <!-- py-spy 0.4.4, Python 3.10.12, requested 997 samples/s. 500,000,000 repetitions of i+j. Python stacks from timeit.inner upwards. -->
+  <!-- inner 6631 -->
+  <text x="17" y="477" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="24" fill="#172d41" font-weight="bold">i+j</text>
+  <text x="783" y="477" text-anchor="end" font-family="Lato, Helvetica, Arial, sans-serif" font-size="23" fill="#4c6374">6,631 samples</text>
+  <path d="M17 491L783 491" fill="none" stroke="#d5e0e7" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <g><title>inner in 6,631 of 6,631 samples (100.0%)</title>
+  <rect x="17" y="505" width="766" height="53" rx="0" stroke="#da9b4e" stroke-width="1.3" fill="#ffebc7"/>
+  <text x="400" y="539.5" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="23" fill="#172d41" font-weight="bold">inner</text>
+  </g>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="960" height="324" viewBox="0 0 960 324" role="img" aria-labelledby="title desc">
+  <title id="title">Three operations on the same set of affine polynomials</title>
+  <desc id="desc">In the coefficient plane, composition by t translates the square one unit to
+    the right. Tangent multiplication by t shears it into a parallelogram. Tangent multiplication
+    by x collapses it onto a vertical segment, sending its left and right edges to opposite ends.</desc>
+  <defs>
+    <g id="plane">
+      <rect x="-99" y="-99" width="198" height="198" fill="none" stroke="#c9d1da"/>
+      <path d="M-88 -99V99 M-44 -99V99 M44 -99V99 M88 -99V99
+               M-99 -88H99 M-99 -44H99 M-99 44H99 M-99 88H99" stroke="#e5e9ef"/>
+      <path d="M-99 0H99 M0 -99V99" stroke="#9ba7b5" stroke-width="1.3"/>
+      <g font-size="17" fill="#394858">
+        <g text-anchor="end">
+          <text x="-107" y="-38">1</text>
+          <text x="-107" y="50">&#8722;1</text>
+          <text x="-107" y="-85" font-style="italic">b</text>
+        </g>
+        <g text-anchor="middle">
+          <text x="-44" y="120">&#8722;1</text>
+          <text x="44" y="120">1</text>
+          <text x="94" y="120" font-style="italic">a</text>
+        </g>
+      </g>
+    </g>
+    <rect id="reference" x="-44" y="-44" width="88" height="88"
+          fill="none" stroke="#8295a7" stroke-width="1.6" stroke-dasharray="5 4"/>
+    <g id="edge">
+      <path d="M0 -44V44" stroke-width="4"/>
+      <circle cy="-44" r="4"/>
+      <circle cy="44" r="4"/>
+    </g>
+    <g id="square">
+      <rect x="-44" y="-44" width="88" height="88" fill="#dcebf5" fill-opacity=".7" stroke="#526579" stroke-width="2"/>
+      <use xlink:href="#edge" x="-44" fill="#c44b15" stroke="#c44b15"/>
+      <use xlink:href="#edge" x="44" fill="#006da8" stroke="#006da8"/>
+    </g>
+  </defs>
+  <rect width="960" height="324" fill="white"/>
+  <g font-family="Liberation Serif, Times New Roman, serif" fill="#192531">
+    <g text-anchor="middle" font-size="24" font-style="italic">
+      <text x="128" y="31">v</text>
+      <text x="364" y="31">t <tspan font-style="normal">&#8728;</tspan> v</text>
+      <text x="600" y="31">t <tspan font-style="normal">&#8902;</tspan> v</text>
+      <text x="836" y="31">x <tspan font-style="normal">&#8902;</tspan> v</text>
+    </g>
+    <!-- Local plot coordinates are (44a, -44b). -->
+    <g transform="translate(128 147)">
+      <use xlink:href="#plane"/>
+      <use xlink:href="#square"/>
+    </g>
+    <g transform="translate(364 147)">
+      <use xlink:href="#plane"/>
+      <use xlink:href="#reference"/>
+      <use xlink:href="#square" x="44"/>
+    </g>
+    <g transform="translate(600 147)">
+      <use xlink:href="#plane"/>
+      <path d="M-44 0L44 -88V0L-44 88Z" fill="#dcebf5" fill-opacity=".7" stroke="#526579" stroke-width="2"/>
+      <use xlink:href="#reference"/>
+      <use xlink:href="#edge" x="-44" y="44" fill="#c44b15" stroke="#c44b15"/>
+      <use xlink:href="#edge" x="44" y="-44" fill="#006da8" stroke="#006da8"/>
+    </g>
+    <g transform="translate(836 147)">
+      <use xlink:href="#plane"/>
+      <use xlink:href="#reference"/>
+      <path d="M0 -44V44" stroke="#192531" stroke-width="4"/>
+      <circle cy="44" r="6.5" fill="#c44b15" stroke="white" stroke-width="1.5"/>
+      <circle cy="-44" r="6.5" fill="#006da8" stroke="white" stroke-width="1.5"/>
+    </g>
+    <g text-anchor="middle" font-size="21">
+      <text x="128" y="303">(<tspan font-style="italic">a</tspan>, <tspan font-style="italic">b</tspan>)</text>
+      <text x="364" y="303">(1 + <tspan font-style="italic">a</tspan>, <tspan font-style="italic">b</tspan>)</text>
+      <text x="600" y="303">(<tspan font-style="italic">a</tspan>, <tspan font-style="italic">a</tspan> + <tspan font-style="italic">b</tspan>)</text>
+      <text x="836" y="303">(0, <tspan font-style="italic">a</tspan>)</text>
+    </g>
+  </g>
+</svg>

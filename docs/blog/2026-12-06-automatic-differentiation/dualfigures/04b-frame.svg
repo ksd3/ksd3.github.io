@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="350" viewBox="0 0 800 350" role="img" aria-labelledby="title desc">
+  <title id="title">The frame for myfunc2(2) at the call to square</title>
+  <desc id="desc">The local name x still refers to 2. The frame refers to the code object for myfunc2. Offset 12 in its bytecode is CALL_FUNCTION with one argument, the 7 we have just calculated.</desc>
+  <rect x="0" y="0" width="800" height="350" rx="0" stroke="none" stroke-width="1.5" fill="#ffffff"/>
+  <!-- The caller's byte offset and local x are taken from the call event for square in square.py. -->
+  <rect x="15" y="15" width="287" height="320" rx="0" stroke="#065e89" stroke-width="1.8" fill="#ffffff"/>
+  <rect x="15" y="15" width="287" height="61" rx="0" stroke="none" stroke-width="1.5" fill="#065e89"/>
+  <text x="33" y="53" text-anchor="start" font-family="Lato, Helvetica, Arial, sans-serif" font-size="22" fill="#ffffff">Frame for</text>
+  <text x="280" y="54" text-anchor="end" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="22" fill="#ffffff" font-weight="bold">myfunc2(2)</text>
+  <rect x="395" y="15" width="390" height="320" rx="0" stroke="#b5c9d3" stroke-width="1.6" fill="#ffffff"/>
+  <rect x="395" y="15" width="390" height="61" rx="0" stroke="#b5c9d3" stroke-width="1.4" fill="#f1f5f7"/>
+  <text x="590" y="54" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="23" fill="#172d41" font-weight="bold">myfunc2.__code__</text>
+  <text x="448" y="103" text-anchor="end" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#4c6374">0</text>
+  <text x="472" y="103" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#172d41">LOAD_GLOBAL</text>
+  <text x="677" y="103" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#172d41">square</text>
+  <text x="448" y="134" text-anchor="end" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#4c6374">2</text>
+  <text x="472" y="134" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#172d41">LOAD_CONST</text>
+  <text x="677" y="134" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#172d41">2</text>
+  <text x="448" y="165" text-anchor="end" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#4c6374">4</text>
+  <text x="472" y="165" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#172d41">LOAD_FAST</text>
+  <text x="677" y="165" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#172d41">x</text>
+  <text x="448" y="196" text-anchor="end" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#4c6374">6</text>
+  <text x="472" y="196" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#172d41">BINARY_MULTIPLY</text>
+  <text x="448" y="227" text-anchor="end" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#4c6374">8</text>
+  <text x="472" y="227" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#172d41">LOAD_CONST</text>
+  <text x="677" y="227" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#172d41">3</text>
+  <text x="448" y="258" text-anchor="end" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#4c6374">10</text>
+  <text x="472" y="258" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#172d41">BINARY_ADD</text>
+  <rect x="396" y="266" width="388" height="31" rx="0" stroke="none" stroke-width="1.5" fill="#ffefe5"/>
+  <text x="448" y="289" text-anchor="end" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#b4431f" font-weight="bold">12</text>
+  <text x="472" y="289" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#b4431f" font-weight="bold">CALL_FUNCTION</text>
+  <text x="677" y="289" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#b4431f" font-weight="bold">1</text>
+  <text x="448" y="320" text-anchor="end" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#4c6374">14</text>
+  <text x="472" y="320" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#172d41">RETURN_VALUE</text>
+  <text x="39" y="126" text-anchor="start" font-family="Lato, Helvetica, Arial, sans-serif" font-size="23" fill="#172d41">Code</text>
+  <circle cx="262" cy="118" r="5.5" fill="#065e89" stroke="none" stroke-width="1.5"/>
+  <path d="M262 118 C355 118 322 46 391 46" fill="none" stroke="#065e89" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M391 46L379 40.72L381.64 46L379 51.28Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 159L284 159" fill="none" stroke="#d5e0e7" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="39" y="209" text-anchor="start" font-family="Lato, Helvetica, Arial, sans-serif" font-size="22" fill="#172d41">Local variable</text>
+  <text x="277" y="210" text-anchor="end" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="24" fill="#065e89" font-weight="bold">x = 2</text>
+  <path d="M32 242L284 242" fill="none" stroke="#d5e0e7" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="39" y="289" text-anchor="start" font-family="Lato, Helvetica, Arial, sans-serif" font-size="22" fill="#172d41">Byte offset</text>
+  <text x="277" y="289" text-anchor="end" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="24" fill="#b4431f" font-weight="bold">12</text>
+  <path d="M290 281L400 281" fill="none" stroke="#b4431f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M406 281L394 275.72L396.64 281L394 286.28Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

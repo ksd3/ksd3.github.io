@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="960" height="430" viewBox="0 0 960 430" role="img" aria-labelledby="title desc">
+  <title id="title">The sine of a dual argument maps a rectangle onto a disk</title>
+  <desc id="desc">A rectangular grid in a and b maps to u = sin a and v = b cos a.
+    The blue and orange edges become semicircles, and the vertical ends collapse to two points.
+    The violet chord corresponds to a = pi over four.</desc>
+  <defs>
+    <linearGradient id="bands" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#d4eafa"/>
+      <stop offset=".5" stop-color="#fbfcfd"/>
+      <stop offset="1" stop-color="#fbe3d5"/>
+    </linearGradient>
+    <g id="endpoint" stroke="white" stroke-width="1.8">
+      <circle r="6.5"/>
+    </g>
+  </defs>
+  <rect width="960" height="430" fill="white"/>
+  <g font-family="Liberation Serif, Times New Roman, serif" fill="#192531">
+    <g font-size="24" text-anchor="middle">
+      <text x="246" y="35"><tspan font-style="italic">a</tspan> + <tspan font-style="italic">b</tspan>&#949;</text>
+      <text x="748" y="35"><tspan font-style="italic">u</tspan> + <tspan font-style="italic">v</tspan>&#949; = sin <tspan font-style="italic">a</tspan> + <tspan font-style="italic">b</tspan> cos <tspan font-style="italic">a</tspan> &#949;</text>
+    </g>
+    <g transform="translate(246 220)">
+      <rect x="-188.496" y="-120" width="376.992" height="240" fill="url(#bands)"/>
+      <g stroke-width="1.3" fill="none">
+        <path d="M-188.496 -30H188.496 M-188.496 -60H188.496 M-188.496 -90H188.496" stroke="#9fc6df"/>
+        <path d="M-188.496 30H188.496 M-188.496 60H188.496 M-188.496 90H188.496" stroke="#e4b399"/>
+        <path d="M-141.372 -120V120 M-94.248 -120V120 M-47.124 -120V120 M47.124 -120V120 M141.372 -120V120" stroke="#a7b9c7"/>
+      </g>
+      <path d="M0 -146V120 M-188.496 0H211" stroke="#708699" stroke-width="1.5"/>
+      <path d="M-188.496 -120H188.496" stroke="#006da8" stroke-width="4"/>
+      <path d="M-188.496 120H188.496" stroke="#c44b15" stroke-width="4"/>
+      <path d="M-188.496 -122V122 M188.496 -122V122" stroke="#192531" stroke-width="3.5"/>
+      <path d="M94.248 -120V120" stroke="#7048a3" stroke-width="3.5"/>
+      <use xlink:href="#endpoint" x="94.248" y="-120" fill="#006da8"/>
+      <use xlink:href="#endpoint" x="94.248" y="120" fill="#c44b15"/>
+      <g font-size="19">
+        <g text-anchor="middle">
+          <text x="-188.496" y="147">&#8722;&#960;/2</text>
+          <text x="-94.248" y="147">&#8722;&#960;/4</text>
+          <text y="147">0</text>
+          <text x="94.248" y="147" fill="#7048a3">&#960;/4</text>
+          <text x="188.496" y="147">&#960;/2</text>
+        </g>
+        <g text-anchor="end">
+          <text x="-201" y="-114">1</text>
+          <text x="-201" y="6">0</text>
+          <text x="-201" y="126">&#8722;1</text>
+        </g>
+        <text x="208" y="-9" font-style="italic">a</text>
+        <text x="10" y="-138" font-style="italic">b</text>
+      </g>
+    </g>
+    <g transform="translate(520 220)" fill="#394858">
+      <path d="M-38 0H38 M27 -9L38 0 27 9" fill="none" stroke="#526579" stroke-width="2.4"/>
+      <text y="-16" text-anchor="middle" font-size="25" font-style="italic">S</text>
+      <path d="M-5 -35L2 -40 9 -35" fill="none" stroke="#394858" stroke-width="1.6"/>
+    </g>
+    <!-- At a = k*pi/8 the vertical segment runs from -150 cos(a) to 150 cos(a). -->
+    <g transform="translate(748 220)">
+      <circle r="150" fill="url(#bands)"/>
+      <g stroke-width="1.3" fill="none">
+        <path d="M-150 0A150 37.5 0 0 1 150 0 M-150 0A150 75 0 0 1 150 0 M-150 0A150 112.5 0 0 1 150 0"
+              stroke="#9fc6df"/>
+        <path d="M-150 0A150 37.5 0 0 0 150 0 M-150 0A150 75 0 0 0 150 0 M-150 0A150 112.5 0 0 0 150 0"
+              stroke="#e4b399"/>
+        <path d="M-138.582 -57.403V57.403 M-106.066 -106.066V106.066 M-57.403 -138.582V138.582
+                 M57.403 -138.582V138.582 M138.582 -57.403V57.403" stroke="#a7b9c7"/>
+      </g>
+      <path d="M0 -166V150 M-166 0H176" stroke="#708699" stroke-width="1.5"/>
+      <path d="M-150 0A150 150 0 0 1 150 0" fill="none" stroke="#006da8" stroke-width="4"/>
+      <path d="M-150 0A150 150 0 0 0 150 0" fill="none" stroke="#c44b15" stroke-width="4"/>
+      <path d="M106.066 -106.066V106.066" stroke="#7048a3" stroke-width="3.5"/>
+      <use xlink:href="#endpoint" x="-150"/>
+      <use xlink:href="#endpoint" x="150"/>
+      <use xlink:href="#endpoint" x="106.066" y="-106.066" fill="#006da8"/>
+      <use xlink:href="#endpoint" x="106.066" y="106.066" fill="#c44b15"/>
+      <g font-size="19">
+        <text x="-184" y="23">&#8722;1</text>
+        <text x="159" y="23">1</text>
+        <text x="-12" y="-159" text-anchor="end">1</text>
+        <text x="-12" y="172" text-anchor="end">&#8722;1</text>
+        <text x="176" y="-8" font-style="italic">u</text>
+        <text x="10" y="-159" font-style="italic">v</text>
+        <text x="116" y="-114" fill="#006da8" font-style="italic">(s, s)</text>
+        <text x="116" y="126" fill="#c44b15" font-style="italic">(s, &#8722;s)</text>
+      </g>
+    </g>
+  </g>
+</svg>

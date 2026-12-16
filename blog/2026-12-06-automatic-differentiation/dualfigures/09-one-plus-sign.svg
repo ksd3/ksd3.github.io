@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="358" viewBox="0 0 800 358" role="img" aria-labelledby="title desc">
+  <title id="title">The same addition applied to three pairs of objects</title>
+  <desc id="desc">In the same function, add(1, 2) returns the integer 3. Adding the two Dual instances gives Dual(3, 5). Adding the strings &quot;1&quot; and &quot;2&quot; gives the string &quot;12&quot;. The method names show which implementation supplies each result.</desc>
+  <rect x="0" y="0" width="800" height="358" rx="0" stroke="none" stroke-width="1.5" fill="#ffffff"/>
+  <text x="400" y="38" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="27" fill="#172d41" font-weight="bold">return a+b</text>
+  <path d="M400 52L400 69" fill="none" stroke="#4c6374" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M135 69L665 69" fill="none" stroke="#4c6374" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M135 69L135 93" fill="none" stroke="#4c6374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M135 98L139.4 88L135 90.2L130.6 88Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- int operands -->
+  <text x="135" y="124" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#172d41">a = 1</text>
+  <text x="135" y="155" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#172d41">b = 2</text>
+  <path d="M135 171L135 194" fill="none" stroke="#065e89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M135 199L139.4 189L135 191.2L130.6 189Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="14" y="205" width="242" height="53" rx="0" stroke="none" stroke-width="1.5" fill="#e5f3fa"/>
+  <text x="135" y="239" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="22" fill="#065e89" font-weight="bold">int.__add__</text>
+  <path d="M135 264L135 284" fill="none" stroke="#065e89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M135 289L139.4 279L135 281.2L130.6 279Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="135" y="325" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="25" fill="#065e89" font-weight="bold">3</text>
+  <path d="M400 69L400 93" fill="none" stroke="#4c6374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M400 98L404.4 88L400 90.2L395.6 88Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Dual operands -->
+  <text x="400" y="124" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#172d41">a = Dual(1, 2)</text>
+  <text x="400" y="155" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#172d41">b = Dual(2, 3)</text>
+  <path d="M400 171L400 194" fill="none" stroke="#006e65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M400 199L404.4 189L400 191.2L395.6 189Z" fill="#006e65" stroke="#006e65" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="279" y="205" width="242" height="53" rx="0" stroke="none" stroke-width="1.5" fill="#e1f3ee"/>
+  <text x="400" y="239" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="22" fill="#006e65" font-weight="bold">Dual.__add__</text>
+  <path d="M400 264L400 284" fill="none" stroke="#006e65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M400 289L404.4 279L400 281.2L395.6 279Z" fill="#006e65" stroke="#006e65" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="400" y="325" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="25" fill="#006e65" font-weight="bold">Dual(3, 5)</text>
+  <path d="M665 69L665 93" fill="none" stroke="#4c6374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M665 98L669.4 88L665 90.2L660.6 88Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- str operands -->
+  <text x="665" y="124" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#172d41">a = &#x27;1&#x27;</text>
+  <text x="665" y="155" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#172d41">b = &#x27;2&#x27;</text>
+  <path d="M665 171L665 194" fill="none" stroke="#b4431f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M665 199L669.4 189L665 191.2L660.6 189Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="544" y="205" width="242" height="53" rx="0" stroke="none" stroke-width="1.5" fill="#ffefe5"/>
+  <text x="665" y="239" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="22" fill="#b4431f" font-weight="bold">str.__add__</text>
+  <path d="M665 264L665 284" fill="none" stroke="#b4431f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M665 289L669.4 279L665 281.2L660.6 279Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="665" y="325" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="25" fill="#b4431f" font-weight="bold">&#x27;12&#x27;</text>
+</svg>

@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-labelledby="title desc">
+  <title id="title">An adjacency matrix</title>
+  <desc id="desc">The ones in row u occur in columns a and b. Reading down column y gives a and c. The zero at row u and column c rules out a direct arrow.</desc>
+  <rect x="0" y="0" width="800" height="450" rx="0" stroke="none" stroke-width="1.5" fill="#ffffff"/>
+  <text x="220" y="37.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#172d41">To</text>
+  <text x="581" y="37.75" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="25" fill="#172d41">Follow the arrows</text>
+  <path d="M402 54L766 54" fill="none" stroke="#d5e0e7" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="106" y="75.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#172d41" font-weight="bold" font-style="italic">x</text>
+  <text x="56" y="127.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#172d41" font-weight="bold" font-style="italic">x</text>
+  <rect x="83.5" y="96.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#f5f8fa"/>
+  <text x="106" y="126.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#708994">0</text>
+  <rect x="131.5" y="96.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#172d41"/>
+  <text x="154" y="126.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#ffffff" font-weight="bold">1</text>
+  <rect x="179.5" y="96.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#f5f8fa"/>
+  <text x="202" y="126.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#708994">0</text>
+  <rect x="227.5" y="96.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#f5f8fa"/>
+  <text x="250" y="126.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#708994">0</text>
+  <rect x="275.5" y="96.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#f5f8fa"/>
+  <text x="298" y="126.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#708994">0</text>
+  <rect x="323.5" y="96.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#e1f3ee"/>
+  <text x="346" y="126.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#708994">0</text>
+  <text x="154" y="75.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#172d41" font-weight="bold" font-style="italic">u</text>
+  <text x="56" y="175.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#065e89" font-weight="bold" font-style="italic">u</text>
+  <rect x="83.5" y="144.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#e5f3fa"/>
+  <text x="106" y="174.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#708994">0</text>
+  <rect x="131.5" y="144.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#e5f3fa"/>
+  <text x="154" y="174.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#708994">0</text>
+  <rect x="179.5" y="144.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#065e89"/>
+  <text x="202" y="174.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#ffffff" font-weight="bold">1</text>
+  <rect x="227.5" y="144.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#065e89"/>
+  <text x="250" y="174.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#ffffff" font-weight="bold">1</text>
+  <rect x="275.5" y="144.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#e5f3fa"/>
+  <text x="298" y="174.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#708994">0</text>
+  <rect x="323.5" y="144.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#e5f3fa"/>
+  <text x="346" y="174.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#708994">0</text>
+  <text x="202" y="75.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#172d41" font-weight="bold" font-style="italic">a</text>
+  <text x="56" y="223.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#172d41" font-weight="bold" font-style="italic">a</text>
+  <rect x="83.5" y="192.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#f5f8fa"/>
+  <text x="106" y="222.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#708994">0</text>
+  <rect x="131.5" y="192.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#f5f8fa"/>
+  <text x="154" y="222.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#708994">0</text>
+  <rect x="179.5" y="192.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#f5f8fa"/>
+  <text x="202" y="222.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#708994">0</text>
+  <rect x="227.5" y="192.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#f5f8fa"/>
+  <text x="250" y="222.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#708994">0</text>
+  <rect x="275.5" y="192.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#f5f8fa"/>
+  <text x="298" y="222.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#708994">0</text>
+  <rect x="323.5" y="192.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#006e65"/>
+  <text x="346" y="222.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#ffffff" font-weight="bold">1</text>
+  <text x="250" y="75.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#172d41" font-weight="bold" font-style="italic">b</text>
+  <text x="56" y="271.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#172d41" font-weight="bold" font-style="italic">b</text>
+  <rect x="83.5" y="240.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#f5f8fa"/>
+  <text x="106" y="270.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#708994">0</text>
+  <rect x="131.5" y="240.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#f5f8fa"/>
+  <text x="154" y="270.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#708994">0</text>
+  <rect x="179.5" y="240.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#f5f8fa"/>
+  <text x="202" y="270.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#708994">0</text>
+  <rect x="227.5" y="240.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#f5f8fa"/>
+  <text x="250" y="270.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#708994">0</text>
+  <rect x="275.5" y="240.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#172d41"/>
+  <text x="298" y="270.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#ffffff" font-weight="bold">1</text>
+  <rect x="323.5" y="240.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#e1f3ee"/>
+  <text x="346" y="270.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#708994">0</text>
+  <text x="298" y="75.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#172d41" font-weight="bold" font-style="italic">c</text>
+  <text x="56" y="319.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#172d41" font-weight="bold" font-style="italic">c</text>
+  <rect x="83.5" y="288.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#f5f8fa"/>
+  <text x="106" y="318.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#708994">0</text>
+  <rect x="131.5" y="288.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#f5f8fa"/>
+  <text x="154" y="318.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#708994">0</text>
+  <rect x="179.5" y="288.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#f5f8fa"/>
+  <text x="202" y="318.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#708994">0</text>
+  <rect x="227.5" y="288.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#f5f8fa"/>
+  <text x="250" y="318.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#708994">0</text>
+  <rect x="275.5" y="288.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#f5f8fa"/>
+  <text x="298" y="318.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#708994">0</text>
+  <rect x="323.5" y="288.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#006e65"/>
+  <text x="346" y="318.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#ffffff" font-weight="bold">1</text>
+  <text x="346" y="75.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#006e65" font-weight="bold" font-style="italic">y</text>
+  <text x="56" y="367.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#172d41" font-weight="bold" font-style="italic">y</text>
+  <rect x="83.5" y="336.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#f5f8fa"/>
+  <text x="106" y="366.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#708994">0</text>
+  <rect x="131.5" y="336.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#f5f8fa"/>
+  <text x="154" y="366.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#708994">0</text>
+  <rect x="179.5" y="336.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#f5f8fa"/>
+  <text x="202" y="366.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#708994">0</text>
+  <rect x="227.5" y="336.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#f5f8fa"/>
+  <text x="250" y="366.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#708994">0</text>
+  <rect x="275.5" y="336.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#f5f8fa"/>
+  <text x="298" y="366.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#708994">0</text>
+  <rect x="323.5" y="336.5" width="45" height="45" rx="4" stroke="none" stroke-width="0" fill="#e1f3ee"/>
+  <text x="346" y="366.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#708994">0</text>
+  <rect x="276.6" y="145.6" width="42.8" height="42.8" rx="4" stroke="#b4431f" stroke-width="2.5" fill="none"/>
+  <g transform="translate(19 239) rotate(-90)">
+  <text x="0" y="6.82" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="22" fill="#172d41">From</text>
+  </g>
+  <path d="M444 163L474.665 163" fill="none" stroke="#4c6374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M480 163L469.74 158.486L471.997 163L469.74 167.514Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M518.546 153.402L594.896 111.638" fill="none" stroke="#065e89" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M599.576 109.078L588.408 110.041L592.555 112.919L592.741 117.962Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M516.693 175.399L561.336 210.673" fill="none" stroke="#065e89" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M565.523 213.981L560.271 204.078L559.243 209.019L554.674 211.162Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M635.772 108.173L718.598 150.922" fill="none" stroke="#006e65" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M723.339 153.368L716.292 144.651L716.228 149.698L712.151 152.674Z" fill="#006e65" stroke="#006e65" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M602 227L650.665 227" fill="none" stroke="#b4431f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M656 227L645.74 222.486L647.997 227L645.74 231.514Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M691.251 212.968L723.234 181.477" fill="none" stroke="#006e65" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M727.036 177.734L716.558 181.715L721.334 183.348L722.892 188.149Z" fill="#006e65" stroke="#006e65" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="424" cy="163" r="19" fill="#ffffff" stroke="#4c6374" stroke-width="2.0"/>
+  <text x="424" y="170.13" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#4c6374" font-weight="bold" font-style="italic">x</text>
+  <circle cx="501" cy="163" r="19" fill="#e5f3fa" stroke="#065e89" stroke-width="2.0"/>
+  <text x="501" y="170.13" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#065e89" font-weight="bold" font-style="italic">u</text>
+  <circle cx="618" cy="99" r="19" fill="#ffffff" stroke="#4c6374" stroke-width="2.0"/>
+  <text x="618" y="106.13" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#4c6374" font-weight="bold" font-style="italic">a</text>
+  <circle cx="582" cy="227" r="19" fill="#ffffff" stroke="#4c6374" stroke-width="2.0"/>
+  <text x="582" y="234.13" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#4c6374" font-weight="bold" font-style="italic">b</text>
+  <circle cx="677" cy="227" r="19" fill="#ffefe5" stroke="#b4431f" stroke-width="2.0"/>
+  <text x="677" y="234.13" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#b4431f" font-weight="bold" font-style="italic">c</text>
+  <circle cx="742" cy="163" r="19" fill="#e1f3ee" stroke="#006e65" stroke-width="2.0"/>
+  <text x="742" y="170.13" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#006e65" font-weight="bold" font-style="italic">y</text>
+  <path d="M402 270L766 270" fill="none" stroke="#d5e0e7" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="584" y="312.13" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#065e89">Row u gives a and b.</text>
+  <text x="584" y="349.13" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#006e65">Column y gives a and c.</text>
+  <text x="584" y="395.82" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="22" fill="#b4431f">u → b → c takes two steps.</text>
+</svg>

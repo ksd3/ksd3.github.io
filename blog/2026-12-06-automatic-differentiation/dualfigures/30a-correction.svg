@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-labelledby="title desc">
+  <title id="title">Correcting the position of the pen</title>
+  <desc id="desc">The linear prediction ends at the target. Turning the second ruler by a radian puts the pen at roughly (0.159, 0.540). Recalculating the tangent at each new position brings the pen to the target.</desc>
+  <rect x="0" y="0" width="800" height="420" rx="0" stroke="none" stroke-width="1.5" fill="#ffffff"/>
+  <text x="200" y="38.75" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="25" fill="#172d41">One radian about the pin</text>
+  <text x="600" y="38.75" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="25" fill="#172d41">Successive corrections</text>
+  <path d="M24 57L384 57" fill="none" stroke="#d5e0e7" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M416 57L776 57" fill="none" stroke="#d5e0e7" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M62 342L367 342" fill="none" stroke="#b5c9d3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M99 109L99 342" fill="none" stroke="#b5c9d3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+  <path d="M332 342L332 109" fill="none" stroke="#065e89" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M332 342L135.937 216.11" fill="none" stroke="#006e65" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M332 109 L329.051 109.019 L326.102 109.075 L323.154 109.168 L320.208 109.299 L317.263 109.467 L314.321 109.672 L311.381 109.914 L308.445 110.194 L305.513 110.51 L302.585 110.864 L299.662 111.255 L296.744 111.683 L293.831 112.148 L290.925 112.649 L288.025 113.187 L285.132 113.762 L282.247 114.374 L279.37 115.022 L276.501 115.706 L273.641 116.427 L270.79 117.184 L267.949 117.977 L265.119 118.805 L262.299 119.67 L259.49 120.57 L256.693 121.505 L253.908 122.476 L251.136 123.482 L248.376 124.523 L245.63 125.599 L242.898 126.71 L240.18 127.855 L237.477 129.034 L234.789 130.248 L232.116 131.495 L229.46 132.777 L226.819 134.091 L224.196 135.439 L221.59 136.82 L219.002 138.234 L216.432 139.681 L213.88 141.16 L211.347 142.671 L208.834 144.214 L206.34 145.789 L203.867 147.396 L201.414 149.033 L198.982 150.702 L196.571 152.401 L194.182 154.13 L191.815 155.89 L189.47 157.679 L187.148 159.498 L184.85 161.346 L182.575 163.223 L180.324 165.129 L178.097 167.063 L175.895 169.025 L173.718 171.015 L171.567 173.032 L169.441 175.076 L167.341 177.147 L165.268 179.245 L163.221 181.368 L161.201 183.517 L159.209 185.692 L157.244 187.892 L155.307 190.116 L153.399 192.365 L151.519 194.638 L149.668 196.934 L147.847 199.254 L146.055 201.596 L144.292 203.961 L142.56 206.348 L140.858 208.757 L139.187 211.187 L137.546 213.638 L135.937 216.11" fill="none" stroke="#006e65" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M135.937 216.11L145.043 210.072L140.152 209.546L137.638 205.318Z" fill="#006e65" stroke="#006e65" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M326 109L113.75 109" fill="none" stroke="#b4431f" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M108 109L119.5 114.06L116.97 109L119.5 103.94Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M332 278 L331.19 278.005 L330.38 278.021 L329.57 278.046 L328.761 278.082 L327.952 278.128 L327.144 278.184 L326.337 278.251 L325.53 278.328 L324.725 278.415 L323.92 278.512 L323.117 278.619 L322.316 278.737 L321.516 278.865 L320.717 279.002 L319.921 279.15 L319.126 279.308 L318.334 279.476 L317.544 279.654 L316.756 279.842 L315.97 280.04 L315.187 280.248 L314.407 280.466 L313.629 280.693 L312.855 280.931 L312.083 281.178 L311.315 281.435 L310.55 281.702 L309.788 281.978 L309.03 282.264 L308.276 282.559 L307.526 282.865 L306.779 283.179 L306.037 283.503 L305.298 283.836 L304.564 284.179 L303.834 284.531 L303.109 284.892 L302.389 285.262 L301.673 285.642 L300.962 286.03 L300.256 286.427 L299.555 286.834 L298.859 287.249 L298.169 287.673 L297.484 288.105 L296.805 288.546 L296.131 288.996 L295.463 289.455 L294.801 289.921 L294.144 290.396 L293.494 290.88 L292.85 291.371 L292.212 291.871 L291.581 292.378 L290.956 292.894 L290.338 293.417 L289.726 293.949 L289.122 294.488 L288.524 295.034 L287.933 295.588 L287.349 296.15 L286.772 296.719 L286.202 297.295 L285.64 297.878 L285.085 298.468 L284.538 299.066 L283.998 299.67 L283.466 300.281 L282.942 300.899 L282.426 301.523 L281.917 302.154 L281.417 302.791 L280.925 303.434 L280.441 304.084 L279.965 304.739 L279.498 305.401 L279.038 306.068 L278.588 306.742 L278.146 307.421" fill="none" stroke="#4c6374" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M278.146 307.421L287.251 301.383L282.36 300.857L279.846 296.629Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="332" cy="342" r="7" fill="#ffffff" stroke="#172d41" stroke-width="2.1"/>
+  <circle cx="332" cy="342" r="3.22" fill="#172d41" stroke="none" stroke-width="1.5"/>
+  <text x="282" y="266.51" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#4c6374">1 rad</text>
+  <text x="332" y="374.51" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#4c6374">(1, 0)</text>
+  <text x="212" y="93.13" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#b4431f">Tangent</text>
+  <text x="68" y="149.51" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#b4431f">Target</text>
+  <text x="151" y="252.82" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="22" fill="#006e65">First try</text>
+  <circle cx="99" cy="109" r="6" fill="#b4431f" stroke="#ffffff" stroke-width="1.7"/>
+  <circle cx="332" cy="109" r="6.5" fill="#065e89" stroke="#ffffff" stroke-width="1.6"/>
+  <circle cx="135.937" cy="216.11" r="6.5" fill="#006e65" stroke="#ffffff" stroke-width="1.6"/>
+  <defs><clipPath id="panel473_85"><rect x="473" y="85" width="282" height="269"/></clipPath></defs>
+  <path d="M525.875 354L525.875 85" fill="none" stroke="#e6edf1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M525.875 354L525.875 359" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="525.875" y="379.2" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="20" fill="#4c6374">−0.2</text>
+  <path d="M614 354L614 85" fill="none" stroke="#b5c9d3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M614 354L614 359" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="614" y="379.2" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="20" fill="#4c6374">0</text>
+  <path d="M702.125 354L702.125 85" fill="none" stroke="#e6edf1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M702.125 354L702.125 359" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="702.125" y="379.2" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="20" fill="#4c6374">0.2</text>
+  <path d="M473 340.77L755 340.77" fill="none" stroke="#e6edf1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M467 340.77L473 340.77" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="462" y="346.97" text-anchor="end" font-family="Liberation Serif, Times New Roman, serif" font-size="20" fill="#4c6374">0.5</text>
+  <path d="M473 296.672L755 296.672" fill="none" stroke="#e6edf1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M467 296.672L473 296.672" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="462" y="302.872" text-anchor="end" font-family="Liberation Serif, Times New Roman, serif" font-size="20" fill="#4c6374">0.6</text>
+  <path d="M473 252.574L755 252.574" fill="none" stroke="#e6edf1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M467 252.574L473 252.574" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="462" y="258.774" text-anchor="end" font-family="Liberation Serif, Times New Roman, serif" font-size="20" fill="#4c6374">0.7</text>
+  <path d="M473 208.475L755 208.475" fill="none" stroke="#e6edf1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M467 208.475L473 208.475" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="462" y="214.675" text-anchor="end" font-family="Liberation Serif, Times New Roman, serif" font-size="20" fill="#4c6374">0.8</text>
+  <path d="M473 164.377L755 164.377" fill="none" stroke="#e6edf1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M467 164.377L473 164.377" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="462" y="170.577" text-anchor="end" font-family="Liberation Serif, Times New Roman, serif" font-size="20" fill="#4c6374">0.9</text>
+  <path d="M473 120.279L755 120.279" fill="none" stroke="#e6edf1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M467 120.279L473 120.279" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="462" y="126.479" text-anchor="end" font-family="Liberation Serif, Times New Roman, serif" font-size="20" fill="#4c6374">1</text>
+  <path d="M473 85L473 354" fill="none" stroke="#b5c9d3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M473 354L755 354" fill="none" stroke="#b5c9d3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g clip-path="url(#panel473_85)">
+  <path d="M683.852 322.998 L525.348 154.195 L618.652 130.49" fill="none" stroke="#006e65" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+  </g>
+  <circle cx="683.852" cy="322.998" r="6.5" fill="#006e65" stroke="#ffffff" stroke-width="1.6"/>
+  <text x="705.852" y="319.128" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#006e65" font-weight="bold">1</text>
+  <circle cx="525.348" cy="154.195" r="6.5" fill="#006e65" stroke="#ffffff" stroke-width="1.6"/>
+  <text x="510.348" y="143.325" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#006e65" font-weight="bold">2</text>
+  <circle cx="618.652" cy="130.49" r="6.5" fill="#006e65" stroke="#ffffff" stroke-width="1.6"/>
+  <text x="640.652" y="159.62" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#006e65" font-weight="bold">3</text>
+  <circle cx="614" cy="120.279" r="9" fill="none" stroke="#b4431f" stroke-width="2.3"/>
+  <text x="593" y="112.789" text-anchor="end" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#b4431f">Target</text>
+  <text x="615" y="410.51" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#4c6374">Horizontal position</text>
+</svg>

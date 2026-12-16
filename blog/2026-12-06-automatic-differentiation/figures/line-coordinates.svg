@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="960" height="384" viewBox="0 0 960 384" role="img" aria-labelledby="title desc">
+  <title id="title">Concurrent lines and their coefficient pairs</title>
+  <desc id="desc">Left: of nine lines with intercepts 0, 1, 2 and slopes minus 1, 0, 1,
+    the lines y = x, y = 1 and y = 2 minus x pass through P subscript 1 at (1,1).
+    Right: their three coefficient pairs (0,1), (1,0) and (2,-1) lie on a + b = 1.</desc>
+  <defs>
+    <g id="grid">
+      <rect x="-192" y="-150" width="384" height="300" fill="none" stroke="#c9d1da"/>
+      <path d="M-120 -150V150 M0 -150V150 M120 -150V150 M-192 -120H192 M-192 0H192 M-192 120H192"
+            fill="none" stroke="#e5e9ef"/>
+      <g fill="#394858" text-anchor="middle" font-size="18">
+        <text x="-120" y="174">0</text>
+        <text x="0" y="174">1</text>
+        <text x="120" y="174">2</text>
+      </g>
+    </g>
+  </defs>
+  <rect width="960" height="384" fill="white"/>
+  <g font-family="Liberation Serif, Times New Roman, serif" fill="#192531">
+    <g font-size="21">
+      <path d="M82 21h32" stroke="#006da8" stroke-width="3.5"/>
+      <path d="M195 21h32" stroke="#7048a3" stroke-width="3.5"/>
+      <path d="M308 21h32" stroke="#c44b15" stroke-width="3.5"/>
+      <text x="123" y="27"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">x</tspan></text>
+      <text x="236" y="27"><tspan font-style="italic">y</tspan> = 1</text>
+      <text x="349" y="27"><tspan font-style="italic">y</tspan> = 2 &#8722; <tspan font-style="italic">x</tspan></text>
+      <circle cx="580" cy="21" r="6" fill="#006da8"/>
+      <circle cx="701" cy="21" r="6" fill="#7048a3"/>
+      <circle cx="817" cy="21" r="6" fill="#c44b15"/>
+      <text x="594" y="27">(0, 1)</text>
+      <text x="715" y="27">(1, 0)</text>
+      <text x="831" y="27">(2, &#8722;1)</text>
+    </g>
+    <!-- Both panels use 120 pixels per unit, centered at (1,1) and (1,0) respectively. -->
+    <g transform="translate(256 194)">
+      <use xlink:href="#grid"/>
+      <g fill="#394858" font-size="18" text-anchor="end">
+        <text x="-202" y="-114">2</text>
+        <text x="-202" y="6">1</text>
+        <text x="-202" y="126">0</text>
+        <text x="-202" y="-140" font-style="italic">y</text>
+        <text x="192" y="174" font-style="italic">x</text>
+      </g>
+      <path d="M-192 48L-90 150 M-192 120H192 M-192 -72L30 150
+               M-192 72L30 -150 M-192 -120H192 M-192 -48L-90 -150"
+            fill="none" stroke="#aeb9c4" stroke-width="2"/>
+      <path d="M-150 150L150 -150" stroke="#006da8" stroke-width="3.5"/>
+      <path d="M-192 0H192" stroke="#7048a3" stroke-width="3.5"/>
+      <path d="M-150 -150L150 150" stroke="#c44b15" stroke-width="3.5"/>
+      <circle r="5.5" stroke="white" stroke-width="1.5"/>
+      <text y="-23" font-size="22" text-anchor="middle"><tspan font-style="italic">P</tspan><tspan dy="5" font-size="15">1</tspan></text>
+    </g>
+    <g transform="translate(736 194)">
+      <use xlink:href="#grid"/>
+      <g fill="#394858" font-size="18" text-anchor="end">
+        <text x="-202" y="-114">1</text>
+        <text x="-202" y="6">0</text>
+        <text x="-202" y="126">&#8722;1</text>
+        <text x="-202" y="-140" font-style="italic">b</text>
+        <text x="192" y="174" font-style="italic">a</text>
+      </g>
+      <path d="M-150 -150L150 150" stroke="#192531" stroke-width="2.3" stroke-dasharray="7 5"/>
+      <g fill="#95a4b2">
+        <circle cx="-120" cy="0" r="5.5"/>
+        <circle cx="-120" cy="120" r="5.5"/>
+        <circle cx="0" cy="-120" r="5.5"/>
+        <circle cx="0" cy="120" r="5.5"/>
+        <circle cx="120" cy="-120" r="5.5"/>
+        <circle cx="120" cy="0" r="5.5"/>
+      </g>
+      <g stroke="white" stroke-width="1.5">
+        <circle cx="-120" cy="-120" r="8" fill="#006da8"/>
+        <circle cx="0" cy="0" r="8" fill="#7048a3"/>
+        <circle cx="120" cy="120" r="8" fill="#c44b15"/>
+      </g>
+    </g>
+  </g>
+</svg>

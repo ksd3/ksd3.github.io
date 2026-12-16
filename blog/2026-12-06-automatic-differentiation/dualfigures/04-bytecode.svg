@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="340" viewBox="0 0 800 340" role="img" aria-labelledby="title desc">
+  <title id="title">Reading three pairs of bytes in myfunc2</title>
+  <desc id="desc">In Python 3.10 the bytes 116, 0 load the global square. The pairs 100, 1 and 100, 2 load the constants 2 and 3. The second byte indexes a different table according to the first byte.</desc>
+  <rect x="0" y="0" width="800" height="340" rx="0" stroke="none" stroke-width="1.5" fill="#ffffff"/>
+  <text x="16" y="30" text-anchor="start" font-family="Lato, Helvetica, Arial, sans-serif" font-size="19" fill="#4c6374">Start byte</text>
+  <text x="61" y="58" text-anchor="middle" font-family="Lato, Helvetica, Arial, sans-serif" font-size="19" fill="#4c6374">0</text>
+  <rect x="16" y="68" width="45" height="45" rx="0" stroke="none" stroke-width="1.5" fill="#e5f3fa"/>
+  <text x="38.5" y="98" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#065e89">116</text>
+  <rect x="62" y="68" width="45" height="45" rx="0" stroke="none" stroke-width="1.5" fill="#ffefe5"/>
+  <text x="84.5" y="98" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#b4431f">0</text>
+  <text x="157" y="58" text-anchor="middle" font-family="Lato, Helvetica, Arial, sans-serif" font-size="19" fill="#4c6374">2</text>
+  <rect x="112" y="68" width="45" height="45" rx="0" stroke="none" stroke-width="1.5" fill="#e5f3fa"/>
+  <text x="134.5" y="98" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#065e89">100</text>
+  <rect x="158" y="68" width="45" height="45" rx="0" stroke="none" stroke-width="1.5" fill="#ffefe5"/>
+  <text x="180.5" y="98" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#b4431f">1</text>
+  <text x="253" y="58" text-anchor="middle" font-family="Lato, Helvetica, Arial, sans-serif" font-size="19" fill="#4c6374">4</text>
+  <rect x="208" y="68" width="45" height="45" rx="0" stroke="none" stroke-width="1.5" fill="#f1f5f7"/>
+  <text x="230.5" y="98" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#4c6374">124</text>
+  <rect x="254" y="68" width="45" height="45" rx="0" stroke="none" stroke-width="1.5" fill="#f1f5f7"/>
+  <text x="276.5" y="98" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#4c6374">0</text>
+  <text x="349" y="58" text-anchor="middle" font-family="Lato, Helvetica, Arial, sans-serif" font-size="19" fill="#4c6374">6</text>
+  <rect x="304" y="68" width="45" height="45" rx="0" stroke="none" stroke-width="1.5" fill="#f1f5f7"/>
+  <text x="326.5" y="98" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#4c6374">20</text>
+  <rect x="350" y="68" width="45" height="45" rx="0" stroke="none" stroke-width="1.5" fill="#f1f5f7"/>
+  <text x="372.5" y="98" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#4c6374">0</text>
+  <text x="445" y="58" text-anchor="middle" font-family="Lato, Helvetica, Arial, sans-serif" font-size="19" fill="#4c6374">8</text>
+  <rect x="400" y="68" width="45" height="45" rx="0" stroke="none" stroke-width="1.5" fill="#e5f3fa"/>
+  <text x="422.5" y="98" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#065e89">100</text>
+  <rect x="446" y="68" width="45" height="45" rx="0" stroke="none" stroke-width="1.5" fill="#ffefe5"/>
+  <text x="468.5" y="98" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#b4431f">2</text>
+  <text x="541" y="58" text-anchor="middle" font-family="Lato, Helvetica, Arial, sans-serif" font-size="19" fill="#4c6374">10</text>
+  <rect x="496" y="68" width="45" height="45" rx="0" stroke="none" stroke-width="1.5" fill="#f1f5f7"/>
+  <text x="518.5" y="98" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#4c6374">23</text>
+  <rect x="542" y="68" width="45" height="45" rx="0" stroke="none" stroke-width="1.5" fill="#f1f5f7"/>
+  <text x="564.5" y="98" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#4c6374">0</text>
+  <text x="637" y="58" text-anchor="middle" font-family="Lato, Helvetica, Arial, sans-serif" font-size="19" fill="#4c6374">12</text>
+  <rect x="592" y="68" width="45" height="45" rx="0" stroke="none" stroke-width="1.5" fill="#f1f5f7"/>
+  <text x="614.5" y="98" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#4c6374">131</text>
+  <rect x="638" y="68" width="45" height="45" rx="0" stroke="none" stroke-width="1.5" fill="#f1f5f7"/>
+  <text x="660.5" y="98" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#4c6374">1</text>
+  <text x="733" y="58" text-anchor="middle" font-family="Lato, Helvetica, Arial, sans-serif" font-size="19" fill="#4c6374">14</text>
+  <rect x="688" y="68" width="45" height="45" rx="0" stroke="none" stroke-width="1.5" fill="#f1f5f7"/>
+  <text x="710.5" y="98" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#4c6374">83</text>
+  <rect x="734" y="68" width="45" height="45" rx="0" stroke="none" stroke-width="1.5" fill="#f1f5f7"/>
+  <text x="756.5" y="98" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#4c6374">0</text>
+  <path d="M18 118 q0 7.5 9 7.5 H51.0 q10 0 10 7.5 q0 -7.5 10 -7.5 H95 q9 0 9 -7.5" fill="none" stroke="#4c6374" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M61 134 C61 167 137 152 137 182" fill="none" stroke="#4c6374" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M137 182L141.4 172L137 174.2L132.6 172Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="137" y="211" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#065e89" font-weight="bold">LOAD_GLOBAL</text>
+  <text x="137" y="247" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#b4431f">co_names[0]</text>
+  <path d="M137 258L137 275" fill="none" stroke="#4c6374" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M137 280L141.4 270L137 272.2L132.6 270Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="137" y="314" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="26" fill="#172d41" font-weight="bold">&#x27;square&#x27;</text>
+  <path d="M114 118 q0 7.5 9 7.5 H147.0 q10 0 10 7.5 q0 -7.5 10 -7.5 H191 q9 0 9 -7.5" fill="none" stroke="#4c6374" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M157 134 C157 167 400 152 400 182" fill="none" stroke="#4c6374" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M400 182L404.4 172L400 174.2L395.6 172Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="400" y="211" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#065e89" font-weight="bold">LOAD_CONST</text>
+  <text x="400" y="247" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#b4431f">co_consts[1]</text>
+  <path d="M400 258L400 275" fill="none" stroke="#4c6374" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M400 280L404.4 270L400 272.2L395.6 270Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="400" y="314" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="26" fill="#172d41" font-weight="bold">2</text>
+  <path d="M402 118 q0 7.5 9 7.5 H435.0 q10 0 10 7.5 q0 -7.5 10 -7.5 H479 q9 0 9 -7.5" fill="none" stroke="#4c6374" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M445 134 C445 167 663 152 663 182" fill="none" stroke="#4c6374" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M663 182L667.4 172L663 174.2L658.6 172Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="663" y="211" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#065e89" font-weight="bold">LOAD_CONST</text>
+  <text x="663" y="247" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#b4431f">co_consts[2]</text>
+  <path d="M663 258L663 275" fill="none" stroke="#4c6374" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M663 280L667.4 270L663 272.2L658.6 270Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="663" y="314" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="26" fill="#172d41" font-weight="bold">3</text>
+  <text x="636" y="29" text-anchor="end" font-family="Lato, Helvetica, Arial, sans-serif" font-size="19" fill="#065e89" font-weight="bold">opcode</text>
+  <text x="779" y="29" text-anchor="end" font-family="Lato, Helvetica, Arial, sans-serif" font-size="19" fill="#b4431f" font-weight="bold">argument</text>
+</svg>

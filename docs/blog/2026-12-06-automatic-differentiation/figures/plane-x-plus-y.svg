@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="544" viewBox="0 0 820 544"
+     role="img" aria-labelledby="title desc">
+  <title id="title">The plane z = x + y and the approach to the origin</title>
+  <desc id="desc">A blue plane rises one unit for each unit increase in either x or y.
+    Its orange section at y = 0 runs through (−1, 0, −1), the origin and (1, 0, 1).
+    Two arrows along this section approach the origin from opposite sides.</desc>
+  <defs>
+    <linearGradient id="plane" x1="0" y1="1" x2="0.75" y2="0">
+      <stop stop-color="#eff7fb"/>
+      <stop offset="0.55" stop-color="#d1e8f5"/>
+      <stop offset="1" stop-color="#93c6e3"/>
+    </linearGradient>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="12"
+            refX="12" refY="6" orient="auto">
+      <path d="M0 0L13 6 0 12 3 6Z" fill="#394858"/>
+    </marker>
+    <path id="approach" d="M-13 -9L12 0 -13 9 -8 0Z" fill="#b64111"
+          stroke="white" stroke-width="1.7" stroke-linejoin="round" paint-order="stroke"/>
+  </defs>
+  <rect width="820" height="544" fill="white"/>
+
+  <!-- Parallel projection (x,y,z) -> (410 + 248x + 96y, 272 + 44x - 80y - 108z). -->
+  <path d="M66 308L258 148 754 236 562 396Z" fill="#f4f6f8" stroke="#cad5df" stroke-width="1.5"/>
+  <path d="M66 308V524 M754 236V20" stroke="#acbbc8" stroke-width="1.6" stroke-dasharray="5 5"/>
+
+  <!-- On the graph, z = x + y and both x and y range from -1 to 1. -->
+  <path d="M66 524L562 396 754 20 258 148Z" fill="url(#plane)" fill-opacity=".88"
+        stroke="#387ea7" stroke-width="2.2" stroke-linejoin="round"/>
+  <g transform="matrix(248 -64 96 -188 410 272)" fill="none" stroke="#5c99bd" stroke-opacity=".67">
+    <path d="M-.75 -1V1 M-.5 -1V1 M-.25 -1V1 M0 -1V1 M.25 -1V1 M.5 -1V1 M.75 -1V1"
+          stroke-width=".006"/>
+    <path d="M-1 -.75H1 M-1 -.5H1 M-1 -.25H1 M-1 .25H1 M-1 .5H1 M-1 .75H1"
+          stroke-width=".007"/>
+  </g>
+
+  <!-- The portions of the axes behind the graph are dashed. -->
+  <g fill="none" stroke="#394858" stroke-width="2.3">
+    <path d="M410 272L607.44 307.03 M410 272V435.23 M410 272L588.8 123"
+          stroke="#536e82" stroke-dasharray="7 5" stroke-width="2"/>
+    <path d="M607.44 307.03L782 338" marker-end="url(#arrow)"/>
+    <path d="M588.8 123L602 112" marker-end="url(#arrow)"/>
+    <path d="M38 206L410 272 M218 432L410 272 M410 502V435.23"/>
+    <path d="M410 272V42" marker-end="url(#arrow)"/>
+  </g>
+  <g fill="none" stroke="#b64111">
+    <path d="M162 228V336 M658 316V208" stroke-width="2.3" stroke-dasharray="6 5"/>
+    <path d="M162 336L658 208" stroke="white" stroke-width="8"/>
+    <path d="M162 336L658 208" stroke-width="4.5"/>
+  </g>
+  <!-- Two directions of approach, at x = ±1/2 along (x, 0, x). -->
+  <use href="#approach" transform="translate(286 304) rotate(-14.4703)"/>
+  <use href="#approach" transform="translate(534 240) rotate(165.5297)"/>
+  <g stroke="white" stroke-width="2.3" fill="#c44b15">
+    <circle cx="162" cy="336" r="7"/>
+    <circle cx="658" cy="208" r="7"/>
+    <circle cx="410" cy="272" r="6.5" fill="#192531"/>
+  </g>
+  <g stroke="#394858" stroke-width="2" fill="white">
+    <circle cx="162" cy="228" r="4.5"/>
+    <circle cx="658" cy="316" r="4.5"/>
+  </g>
+  <g font-family="Liberation Serif, Times New Roman, serif" font-size="28" fill="#192531"
+     text-anchor="middle" stroke="white" stroke-width="4.2" stroke-linejoin="round" paint-order="stroke">
+    <g font-style="italic" font-size="32">
+      <text x="799" y="350">x</text>
+      <text x="617" y="105">y</text>
+      <text x="410" y="28">z</text>
+    </g>
+    <text x="162" y="212">−1</text>
+    <text x="658" y="346">1</text>
+    <text x="388" y="256">0</text>
+    <g fill="#a33a0d">
+      <text x="146" y="331" text-anchor="end">(−1, 0, −1)</text>
+      <text x="674" y="218" text-anchor="start">(1, 0, 1)</text>
+    </g>
+    <text transform="translate(501 116) rotate(-14.47)" font-size="31" fill="#154f73">
+      <tspan font-style="italic">z</tspan> = <tspan font-style="italic">x</tspan> + <tspan font-style="italic">y</tspan>
+    </text>
+  </g>
+</svg>

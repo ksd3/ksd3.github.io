@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="336" viewBox="0 0 800 336" role="img" aria-labelledby="title desc">
+  <title id="title">What happens when we run python square.py?</title>
+  <desc id="desc">The operating system loads the Python executable and schedules its thread on a processor. The compiler in Python reads square.py and produces bytecode. The processor runs the native instructions of the interpreter, which carries out each bytecode operation.</desc>
+  <rect x="0" y="0" width="800" height="336" rx="0" stroke="none" stroke-width="1.5" fill="#ffffff"/>
+  <text x="400" y="36" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="25" fill="#172d41" font-weight="bold">python square.py</text>
+  <path d="M321 48V58H185V69M447 48V58H612V69" fill="none" stroke="#4c6374" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="185" y="98" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="22" fill="#b4431f">python</text>
+  <text x="185" y="132" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="22" fill="#4c6374" font-style="italic">The OS loads the executable</text>
+  <path d="M185 143L185 166" fill="none" stroke="#b4431f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M185 171L189.4 161L185 163.2L180.6 161Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="33" y="177" width="304" height="77" rx="0" stroke="none" stroke-width="1.5" fill="#ffefe5"/>
+  <text x="185" y="208" text-anchor="middle" font-family="Lato, Helvetica, Arial, sans-serif" font-size="22" fill="#b4431f" font-weight="bold">Python interpreter</text>
+  <text x="185" y="237" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="22" fill="#b4431f" font-style="italic">machine code</text>
+  <text x="612" y="98" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="22" fill="#065e89">square.py</text>
+  <text x="612" y="132" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="22" fill="#4c6374" font-style="italic">Python compiles the source</text>
+  <path d="M612 143L612 166" fill="none" stroke="#065e89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M612 171L616.4 161L612 163.2L607.6 161Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="460" y="177" width="304" height="77" rx="0" stroke="none" stroke-width="1.5" fill="#e5f3fa"/>
+  <text x="612" y="208" text-anchor="middle" font-family="Lato, Helvetica, Arial, sans-serif" font-size="22" fill="#065e89" font-weight="bold">Python bytecode</text>
+  <text x="612" y="237" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="22" fill="#065e89" font-style="italic">instructions for square</text>
+  <path d="M341 218L449 218" fill="none" stroke="#4c6374" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M454 218L444 213.6L446.2 218L444 222.4Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="398" y="204" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#4c6374" font-style="italic">reads</text>
+  <path d="M185 292L185 265" fill="none" stroke="#b4431f" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M185 260L180.6 270L185 267.8L189.4 270Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="185" y="319" text-anchor="middle" font-family="Lato, Helvetica, Arial, sans-serif" font-size="21" fill="#b4431f" font-weight="bold">The processor runs it</text>
+  <text x="611" y="300" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="29" fill="#172d41">7 × 7 = 49</text>
+  <path d="M610 258L610 267.5" fill="none" stroke="#065e89" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M610 271L613.08 264L610 265.54L606.92 264Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

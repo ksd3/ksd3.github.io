@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="960" height="618" viewBox="0 0 960 618" role="img" aria-labelledby="title desc">
+  <title id="title">The first jet lift of sine and its two projections</title>
+  <desc id="desc">The helix (a, sin a, cos a) is shown from zero to five pi. Its three
+    maxima have identical height and slope at different base points. Projecting onto the
+    base and height gives a sine wave; projecting onto height and slope gives a clockwise
+    unit circle. Blue arcs rise and orange arcs fall in the graph of sine.</desc>
+  <defs>
+    <linearGradient id="cylinder" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#d9e7f1"/>
+      <stop offset=".24" stop-color="#f7fbfe"/>
+      <stop offset=".56" stop-color="#ecf4fa"/>
+      <stop offset=".9" stop-color="#dceaf4"/>
+      <stop offset="1" stop-color="#cedfeb"/>
+    </linearGradient>
+    <marker id="axis" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L10 5 0 10 2.5 5Z" fill="#526579"/>
+    </marker>
+    <path id="direction" d="M-9 -7L10 0 -9 7 -6 0Z"/>
+    <circle id="stationary" r="5.8" fill="#192531" stroke="white" stroke-width="1.7"/>
+    <clipPath id="upper"><rect x="-115" y="-120" width="230" height="120"/></clipPath>
+    <!-- Cubic Hermite segments, spaced pi/6 apart, for -pi/2 <= a <= pi/2.
+         The oblique view uses (132a/pi - 90 cos a, -112 sin a). -->
+    <path id="turn" d="M-66 112
+      C-74.375 112 -82.73 106.769 -89 96.995
+      C-95.27 87.221 -99.422 72.929 -99.942 56
+      C-100.463 39.071 -97.333 19.548 -90 0
+      C-82.667 -19.548 -71.13 -39.071 -55.942 -56
+      C-40.755 -72.929 -21.937 -87.221 -1 -96.995
+      C19.937 -106.769 42.959 -112 66 -112"/>
+    <g id="front" fill="none">
+      <use xlink:href="#turn" stroke="white" stroke-width="9"/>
+      <use xlink:href="#turn" stroke="#006da8" stroke-width="5"/>
+    </g>
+    <path id="wave" d="M-54 68
+      C-48 68 -42 64.824 -36 58.89
+      C-30 52.956 -24 44.278 -18 34
+      C-12 23.722 -6 11.868 0 0
+      C6 -11.868 12 -23.722 18 -34
+      C24 -44.278 30 -52.956 36 -58.89
+      C42 -64.824 48 -68 54 -68"/>
+  </defs>
+  <rect width="960" height="618" fill="white"/>
+  <g font-family="Liberation Serif, Times New Roman, serif" fill="#192531">
+    <g transform="translate(0 178)">
+      <path d="M150 -112H810A90 112 0 0 1 810 112H150A90 112 0 0 1 150 -112Z"
+            fill="url(#cylinder)" stroke="#a7bdcd" stroke-width="1.4"/>
+      <g fill="none" stroke="#adc3d3" stroke-width="1.3">
+        <path d="M150 -112A90 112 0 0 1 150 112" stroke-dasharray="5 5"/>
+        <ellipse cx="414" rx="90" ry="112" stroke-dasharray="5 5"/>
+        <ellipse cx="678" rx="90" ry="112" stroke-dasharray="5 5"/>
+        <ellipse cx="810" rx="90" ry="112" fill="white" fill-opacity=".4"/>
+      </g>
+      <path d="M150 0H932" stroke="#7890a2" stroke-width="1.4" stroke-dasharray="6 5" marker-end="url(#axis)"/>
+      <text x="936" y="-10" font-size="23" font-style="italic">a</text>
+      <g fill="none" stroke="#c44b15" stroke-width="5">
+        <use xlink:href="#turn" transform="translate(282 0) scale(-1 1)"/>
+        <use xlink:href="#turn" transform="translate(546 0) scale(-1 1)"/>
+        <use xlink:href="#turn" transform="translate(810 0) scale(-1 1)" clip-path="url(#upper)"/>
+      </g>
+      <use xlink:href="#front" transform="translate(150 0)" clip-path="url(#upper)"/>
+      <use xlink:href="#front" x="414"/>
+      <use xlink:href="#front" x="678"/>
+      <g fill="#006da8">
+        <use xlink:href="#direction" transform="translate(324 0) rotate(-69.44)"/>
+        <use xlink:href="#direction" transform="translate(588 0) rotate(-69.44)"/>
+      </g>
+      <g fill="#c44b15">
+        <use xlink:href="#direction" transform="translate(372 0) rotate(69.44)"/>
+        <use xlink:href="#direction" transform="translate(636 0) rotate(69.44)"/>
+      </g>
+      <path d="M216 -141V-120 M480 -141V-120 M744 -141V-120" stroke="#7890a2" stroke-width="1.4"/>
+      <use xlink:href="#stationary" x="216" y="-112"/>
+      <use xlink:href="#stationary" x="480" y="-112"/>
+      <use xlink:href="#stationary" x="744" y="-112"/>
+      <use xlink:href="#stationary" x="348" y="112"/>
+      <use xlink:href="#stationary" x="612" y="112"/>
+    </g>
+    <g font-size="21" text-anchor="middle">
+      <text x="216" y="29">(&#960;/2, 1, 0)</text>
+      <text x="480" y="29">(5&#960;/2, 1, 0)</text>
+      <text x="744" y="29">(9&#960;/2, 1, 0)</text>
+    </g>
+    <path d="M32 319H928 M659 342V590" stroke="#dce4eb" stroke-width="1.5"/>
+    <g font-size="21">
+      <text x="72" y="361"><tspan font-style="italic">u</tspan> = sin <tspan font-style="italic">a</tspan></text>
+      <path d="M236 354h31" stroke="#006da8" stroke-width="4"/>
+      <text x="277" y="361"><tspan font-style="italic">m</tspan> &gt; 0</text>
+      <path d="M377 354h31" stroke="#c44b15" stroke-width="4"/>
+      <text x="418" y="361"><tspan font-style="italic">m</tspan> &lt; 0</text>
+      <use xlink:href="#stationary" x="536" y="354"/>
+      <text x="554" y="361"><tspan font-style="italic">m</tspan> = 0</text>
+      <text x="810" y="354" text-anchor="middle"><tspan font-style="italic">u</tspan>&#178; + <tspan font-style="italic">m</tspan>&#178; = 1</text>
+    </g>
+    <g transform="translate(72 482)">
+      <rect y="-86" width="540" height="172" fill="none" stroke="#c9d1da"/>
+      <path d="M0 -68H540 M0 68H540 M108 -86V86 M216 -86V86 M324 -86V86 M432 -86V86" stroke="#dce4eb"/>
+      <path d="M0 -86V86 M0 0H540" stroke="#9ba7b5" stroke-width="1.3"/>
+      <g fill="none" stroke-width="4">
+        <g stroke="#006da8">
+          <use xlink:href="#wave" clip-path="url(#upper)"/>
+          <use xlink:href="#wave" x="216"/>
+          <use xlink:href="#wave" x="432"/>
+        </g>
+        <g stroke="#c44b15">
+          <use xlink:href="#wave" transform="translate(108 0) scale(-1 1)"/>
+          <use xlink:href="#wave" transform="translate(324 0) scale(-1 1)"/>
+          <use xlink:href="#wave" transform="translate(540 0) scale(-1 1)" clip-path="url(#upper)"/>
+        </g>
+      </g>
+      <use xlink:href="#stationary" x="54" y="-68"/>
+      <use xlink:href="#stationary" x="162" y="68"/>
+      <use xlink:href="#stationary" x="270" y="-68"/>
+      <use xlink:href="#stationary" x="378" y="68"/>
+      <use xlink:href="#stationary" x="486" y="-68"/>
+      <g font-size="18" text-anchor="middle">
+        <text y="112">0</text>
+        <text x="108" y="112">&#960;</text>
+        <text x="216" y="112">2&#960;</text>
+        <text x="324" y="112">3&#960;</text>
+        <text x="432" y="112">4&#960;</text>
+        <text x="540" y="112">5&#960;</text>
+        <text x="-17" y="-62">1</text>
+        <text x="-17" y="74">&#8722;1</text>
+        <text x="557" y="6" font-style="italic">a</text>
+      </g>
+    </g>
+    <g transform="translate(810 482)">
+      <g stroke="#526579" stroke-width="1.4" marker-end="url(#axis)">
+        <path d="M-112 0H115"/>
+        <path d="M0 106V-105"/>
+      </g>
+      <path d="M-81 0A81 81 0 0 1 81 0" fill="none" stroke="#006da8" stroke-width="4"/>
+      <path d="M81 0A81 81 0 0 1 -81 0" fill="none" stroke="#c44b15" stroke-width="4"/>
+      <use xlink:href="#direction" y="-81" fill="#006da8"/>
+      <use xlink:href="#direction" transform="translate(0 81) rotate(180)" fill="#c44b15"/>
+      <use xlink:href="#stationary" x="-81"/>
+      <use xlink:href="#stationary" x="81"/>
+      <g font-size="19" text-anchor="middle">
+        <text x="-94" y="22">&#8722;1</text>
+        <text x="92" y="22">1</text>
+        <text x="15" y="-97" font-style="italic">m</text>
+        <text x="122" y="-9" font-style="italic">u</text>
+      </g>
+    </g>
+  </g>
+</svg>

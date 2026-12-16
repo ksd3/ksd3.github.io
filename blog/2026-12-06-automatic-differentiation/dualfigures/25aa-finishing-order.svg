@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="484" viewBox="0 0 800 484" role="img" aria-labelledby="title desc">
+  <title id="title">Reversing the order of return</title>
+  <desc id="desc">The six arrows all point left when we arrange the vertices in order of finishing. Reversing the list makes every arrow point right.</desc>
+  <rect x="0" y="0" width="800" height="484" rx="0" stroke="none" stroke-width="1.5" fill="#ffffff"/>
+  <text x="400" y="41.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#172d41">Order of return</text>
+  <path d="M689 141L621.72 141" fill="none" stroke="#b4431f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M616 141L627 145.84L624.58 141L627 136.16Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M579 116 C531 42 269 42 221 116" fill="none" stroke="#b4431f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M221 116L231.96 108.806L226.094 108.147L223.101 103.059Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M563 141L495.72 141" fill="none" stroke="#b4431f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M490 141L501 145.84L498.58 141L501 136.16Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M185 141L117.72 141" fill="none" stroke="#b4431f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M112 141L123 145.84L120.58 141L123 136.16Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M437 141L369.72 141" fill="none" stroke="#b4431f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M364 141L375 145.84L372.58 141L375 136.16Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M327 166 C279 240 143 240 95 166" fill="none" stroke="#b4431f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M95 166L97.1006 178.941L100.094 173.853L105.96 173.194Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="85" cy="141" r="25" fill="#ffefe5" stroke="#b4431f" stroke-width="2.0"/>
+  <text x="85" y="149.99" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="29" fill="#b4431f" font-weight="bold" font-style="italic">y</text>
+  <circle cx="211" cy="141" r="25" fill="#ffefe5" stroke="#b4431f" stroke-width="2.0"/>
+  <text x="211" y="149.99" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="29" fill="#b4431f" font-weight="bold" font-style="italic">a</text>
+  <circle cx="337" cy="141" r="25" fill="#ffefe5" stroke="#b4431f" stroke-width="2.0"/>
+  <text x="337" y="149.99" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="29" fill="#b4431f" font-weight="bold" font-style="italic">c</text>
+  <circle cx="463" cy="141" r="25" fill="#ffefe5" stroke="#b4431f" stroke-width="2.0"/>
+  <text x="463" y="149.99" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="29" fill="#b4431f" font-weight="bold" font-style="italic">b</text>
+  <circle cx="589" cy="141" r="25" fill="#ffefe5" stroke="#b4431f" stroke-width="2.0"/>
+  <text x="589" y="149.99" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="29" fill="#b4431f" font-weight="bold" font-style="italic">u</text>
+  <circle cx="715" cy="141" r="25" fill="#ffefe5" stroke="#b4431f" stroke-width="2.0"/>
+  <text x="715" y="149.99" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="29" fill="#b4431f" font-weight="bold" font-style="italic">x</text>
+  <text x="400" y="274.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#172d41">An order of evaluation</text>
+  <path d="M111 374L178.28 374" fill="none" stroke="#065e89" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M184 374L173 369.16L175.42 374L173 378.84Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M221 349 C269 275 531 275 579 349" fill="none" stroke="#065e89" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M579 349L576.899 336.059L573.906 341.147L568.04 341.806Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M237 374L304.28 374" fill="none" stroke="#065e89" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M310 374L299 369.16L301.42 374L299 378.84Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M615 374L682.28 374" fill="none" stroke="#065e89" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M688 374L677 369.16L679.42 374L677 378.84Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M363 374L430.28 374" fill="none" stroke="#065e89" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M436 374L425 369.16L427.42 374L425 378.84Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M473 399 C521 473 657 473 705 399" fill="none" stroke="#065e89" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M705 399L694.04 406.194L699.906 406.853L702.899 411.941Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="85" cy="374" r="25" fill="#e5f3fa" stroke="#065e89" stroke-width="2.0"/>
+  <text x="85" y="382.99" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="29" fill="#065e89" font-weight="bold" font-style="italic">x</text>
+  <circle cx="211" cy="374" r="25" fill="#e5f3fa" stroke="#065e89" stroke-width="2.0"/>
+  <text x="211" y="382.99" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="29" fill="#065e89" font-weight="bold" font-style="italic">u</text>
+  <circle cx="337" cy="374" r="25" fill="#e5f3fa" stroke="#065e89" stroke-width="2.0"/>
+  <text x="337" y="382.99" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="29" fill="#065e89" font-weight="bold" font-style="italic">b</text>
+  <circle cx="463" cy="374" r="25" fill="#e5f3fa" stroke="#065e89" stroke-width="2.0"/>
+  <text x="463" y="382.99" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="29" fill="#065e89" font-weight="bold" font-style="italic">c</text>
+  <circle cx="589" cy="374" r="25" fill="#e5f3fa" stroke="#065e89" stroke-width="2.0"/>
+  <text x="589" y="382.99" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="29" fill="#065e89" font-weight="bold" font-style="italic">a</text>
+  <circle cx="715" cy="374" r="25" fill="#e5f3fa" stroke="#065e89" stroke-width="2.0"/>
+  <text x="715" y="382.99" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="29" fill="#065e89" font-weight="bold" font-style="italic">y</text>
+  <path d="M32 245L768 245" fill="none" stroke="#d5e0e7" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

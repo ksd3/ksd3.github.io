@@ -1,0 +1,152 @@
+<style>
+/* Keep long formulae and comparison tables inside the text column. */
+main math { max-width: 100%; overflow-x: auto; }
+pre.jacobian-output code { white-space: pre-wrap; }
+/* Let brackets and braces stretch to the height of the matrix or cases. */
+#preliminaries-derivatives-and-gradients-of-functions mo[stretchy="true"] {
+  font-family: "Cambria Math", "Latin Modern Math", "STIX Two Math", "DejaVu Math TeX Gyre", math;
+}
+main .draw-boxes menclose[notation="box"] {
+  border: 1px solid currentColor;
+  padding: 0.16em 0.28em;
+}
+@media (max-width: 800px) {
+  main table { display: block; overflow-x: auto; }
+}
+#coefficient-boxes { scroll-margin-top: 7rem; }
+
+/* Give the smaller headings a rule the width of the text. */
+main section > h3 { font-size: 1.35rem; }
+main section > h4 { font-size: 1.2rem; }
+main section > :is(h3, h4, h5, h6) {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.3em;
+}
+
+/* Quarto uses the section heading in the sidebar and the summary opens it. */
+section.interlude { scroll-margin-top: 15vh; }
+section.interlude > .interlude { display: none; }
+/* The next section's anchor padding overlaps the preceding controls. */
+.lecture-interlude summary, .close-interlude {
+  position: relative;
+  z-index: 1;
+}
+.lecture-interlude > summary {
+  margin-top: 1.5rem;
+  padding-block: 0.7rem;
+  border-block: 1px solid var(--border-color);
+  color: var(--link-color);
+  cursor: pointer;
+}
+.lecture-interlude[open] > summary { margin-bottom: 1.5rem; }
+.lecture-interlude summary:hover,
+.close-interlude:hover { color: var(--link-hover); }
+.lecture-interlude details > summary {
+  color: var(--link-color);
+  cursor: pointer;
+  margin-block: 1rem;
+}
+h1.alternate-title {
+  font-size: clamp(1.3rem, 7vw, 2rem);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.close-interlude {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link-color);
+  font: inherit;
+  text-decoration: underline;
+}
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const heading = document.querySelector("h1.title");
+  const original = heading.textContent;
+  const tab = document.title;
+  const interludes = [...document.querySelectorAll("details.lecture-interlude")];
+  const titles = [original, ...JSON.parse(document.getElementById("interlude-titles").textContent)];
+
+  function updateTitle() {
+    // Each interlude owns one bit, in article order, regardless of click order.
+    let mask = 0;
+    interludes.forEach((interlude, i) => {
+      if (interlude.open) mask |= 1 << i;
+    });
+    const title = titles[mask];
+    if (heading.textContent === title) return;
+    heading.classList.toggle("alternate-title", mask !== 0);
+    heading.textContent = title;
+    document.title = tab.replace(original, () => title);
+  }
+
+  for (const interlude of interludes) {
+    const summary = interlude.querySelector("summary");
+    const parent = interlude.closest("section");
+    const toc = document.getElementById("toc-" + parent.id);
+    const closedLabel = toc?.textContent;
+    const topics = document.createElement("ul");
+    const sections = interlude.querySelectorAll(":scope > div > section");
+    for (const section of sections) {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = "#" + section.id;
+      link.textContent = section.querySelector("h3, h4").textContent;
+      item.append(link);
+      topics.append(item);
+    }
+    toc?.setAttribute("aria-controls", interlude.id);
+    toc?.addEventListener("click", () => { interlude.open = true; });
+
+    // Reveal topics in the sidebar only as we reach them in the text.
+    function syncTopics() {
+      if (!interlude.open) return;
+      sections.forEach((section, i) => {
+        topics.children[i].hidden = section.getBoundingClientRect().top >= window.innerHeight;
+      });
+    }
+
+    function syncInterlude() {
+      updateTitle();
+      if (toc) {
+        toc.setAttribute("aria-expanded", interlude.open);
+        toc.textContent = interlude.open ? parent.dataset.openLabel : closedLabel;
+        if (interlude.open) toc.after(topics);
+        else topics.remove();
+      }
+      // Some browsers render MathML's menclose as just its contents.
+      const box = interlude.querySelector('menclose[notation="box"]');
+      if (interlude.open && box && box.clientWidth === box.firstElementChild.clientWidth) {
+        interlude.classList.add("draw-boxes");
+      }
+      syncTopics();
+    }
+    interlude.addEventListener("toggle", syncInterlude);
+    window.addEventListener("scroll", syncTopics, { passive: true });
+    window.addEventListener("resize", syncTopics);
+    syncInterlude();
+
+    const close = interlude.querySelector(".close-interlude");
+    close.hidden = false;
+    close.addEventListener("click", () => {
+      interlude.open = false;
+      summary.focus({ preventScroll: true });
+      summary.scrollIntoView({ block: "center", behavior: "instant" });
+    });
+  }
+
+  // A bookmark may point to a subsection, an equation or a nested example.
+  function revealTarget() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target) return;
+    for (let node = target; node; node = node.parentElement) {
+      if (node.matches("details")) node.open = true;
+    }
+  }
+  window.addEventListener("hashchange", revealTarget);
+  revealTarget();
+});
+</script>

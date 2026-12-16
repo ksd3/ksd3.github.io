@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="394" viewBox="0 0 800 394" role="img" aria-labelledby="title desc">
+  <title id="title">One derivative, two linear maps</title>
+  <desc id="desc">For G at (2,3,4), the derivative carries (1,−1,2) to (1,14). The covector taking twice the first component minus the second pulls back to (−30,−20,−1). Either pairing gives −12.</desc>
+  <rect x="0" y="0" width="800" height="394" rx="0" stroke="none" stroke-width="1.5" fill="#ffffff"/>
+  <text x="180" y="38.37" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="27" fill="#172d41">At the input</text>
+  <path d="M31 58L329 58" fill="none" stroke="#d5e0e7" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="620" y="38.37" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="27" fill="#172d41">At the output</text>
+  <path d="M471 58L769 58" fill="none" stroke="#d5e0e7" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="53.5" y="80" width="253" height="88" rx="8" stroke="#065e89" stroke-width="1.7" fill="#e5f3fa"/>
+  <text x="180" y="113.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#065e89" font-style="italic">v</text>
+  <text x="180" y="149.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#065e89">(1, −1, 2)</text>
+  <rect x="493.5" y="80" width="253" height="88" rx="8" stroke="#065e89" stroke-width="1.7" fill="#e5f3fa"/>
+  <text x="620" y="113.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#065e89" font-style="italic">Av</text>
+  <text x="620" y="149.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#065e89">(1, 14)</text>
+  <rect x="53.5" y="221" width="253" height="88" rx="8" stroke="#b4431f" stroke-width="1.7" fill="#ffefe5"/>
+  <text x="180" y="254.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#b4431f" font-style="italic">A*β</text>
+  <text x="180" y="290.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#b4431f">(−30, −20, −1)</text>
+  <rect x="493.5" y="221" width="253" height="88" rx="8" stroke="#b4431f" stroke-width="1.7" fill="#ffefe5"/>
+  <text x="620" y="254.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#b4431f" font-style="italic">β</text>
+  <text x="620" y="290.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#b4431f">(2, −1)</text>
+  <path d="M309 124L485.5 124" fill="none" stroke="#065e89" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M491 124L480 119.16L482.42 124L480 128.84Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="400" y="108.37" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="27" fill="#065e89" font-style="italic">A</text>
+  <path d="M491 265L314.5 265" fill="none" stroke="#b4431f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M309 265L320 269.84L317.58 265L320 260.16Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="400" y="249.37" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="27" fill="#b4431f" font-style="italic">A*</text>
+  <path d="M180 169L180 183" fill="none" stroke="#b5c9d3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="180" cy="194" r="4" fill="#006e65" stroke="none" stroke-width="1.5"/>
+  <path d="M180 205L180 220" fill="none" stroke="#b5c9d3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M620 169L620 183" fill="none" stroke="#b5c9d3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="620" cy="194" r="4" fill="#006e65" stroke="none" stroke-width="1.5"/>
+  <path d="M620 205L620 220" fill="none" stroke="#b5c9d3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="400" y="199.82" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="22" fill="#006e65">Pair each column</text>
+  <path d="M28 327L772 327" fill="none" stroke="#d5e0e7" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="180" y="368.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#006e65">−30 + 20 − 2 = −12</text>
+  <text x="620" y="368.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#006e65">2 × 1 − 14 = −12</text>
+</svg>

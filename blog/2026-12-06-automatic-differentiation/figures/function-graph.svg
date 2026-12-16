@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="350" viewBox="0 0 960 350"
+     role="img" aria-labelledby="title desc">
+  <title id="title">A function whose inputs are polynomials</title>
+  <desc id="desc">On the left, f and g have the same dashed tangent at zero, while h is a descending line.
+    On the right, a grid has one column per polynomial. Both f and g give the pair (1,1).
+    The row for (1,0) is empty. Only h gives (1,-1).</desc>
+  <rect width="960" height="350" fill="white"/>
+  <g font-family="Liberation Serif, Times New Roman, serif" fill="#192531">
+    <g font-size="21">
+      <path d="M72 21h32" stroke="#006da8" stroke-width="3.5"/>
+      <path d="M148 21h32" stroke="#c44b15" stroke-width="3.5"/>
+      <path d="M224 21h32" stroke="#7048a3" stroke-width="3.5"/>
+      <path d="M305 21h32" stroke="#192531" stroke-width="2.3" stroke-dasharray="7 5"/>
+      <g font-style="italic">
+        <text x="113" y="27">f</text>
+        <text x="189" y="27">g</text>
+        <text x="265" y="27">h</text>
+      </g>
+      <text x="346" y="27"><tspan font-style="italic">y</tspan> = 1 + <tspan font-style="italic">x</tspan></text>
+      <text x="744" y="27" text-anchor="middle">Graph of <tspan font-style="italic">F</tspan></text>
+    </g>
+    <g transform="translate(256 167)" font-size="18">
+      <rect x="-192" y="-120" width="384" height="260" fill="none" stroke="#c9d1da"/>
+      <path d="M-128 -120V140 M128 -120V140 M-192 -80H192 M-192 0H192" stroke="#e5e9ef"/>
+      <path d="M0 -120V140 M-192 80H192" stroke="#9ba7b5"/>
+      <g text-anchor="end">
+        <text x="-202" y="-74">2</text>
+        <text x="-202" y="6">1</text>
+        <text x="-202" y="86">0</text>
+      </g>
+      <g text-anchor="middle">
+        <text x="-128" y="164">&#8722;0.5</text>
+        <text x="0" y="164">0</text>
+        <text x="128" y="164">0.5</text>
+      </g>
+      <text x="184" y="164" font-style="italic">x</text>
+      <text x="-211" y="-110" font-style="italic">y</text>
+      <g fill="none">
+        <path d="M-192 15Q0 45 192 -105" stroke="#006da8" stroke-width="3.5"/>
+        <path d="M-192 105Q0 -45 192 -15" stroke="#c44b15" stroke-width="3.5"/>
+        <path d="M-192 -60L192 60" stroke="#7048a3" stroke-width="3.5"/>
+        <path d="M-192 60L192 -60" stroke="#192531" stroke-width="2.3" stroke-dasharray="7 5"/>
+      </g>
+      <circle r="4.5"/>
+    </g>
+    <g transform="translate(744 177)">
+      <rect x="-192" y="-130" width="384" height="260" fill="none" stroke="#c9d1da"/>
+      <path d="M-128 -130V130 M0 -130V130 M128 -130V130 M-192 -86H192 M-192 0H192 M-192 86H192"
+            fill="none" stroke="#c9d1da" stroke-dasharray="4 4"/>
+      <g text-anchor="end" font-size="20">
+        <text x="-204" y="-80">(1, 1)</text>
+        <text x="-204" y="6">(1, 0)</text>
+        <text x="-204" y="92">(1, &#8722;1)</text>
+      </g>
+      <g text-anchor="middle" font-style="italic" font-size="22">
+        <text x="-128" y="155">f</text>
+        <text x="0" y="155">g</text>
+        <text x="128" y="155">h</text>
+      </g>
+      <circle cx="-128" cy="-86" r="8" fill="#006da8"/>
+      <circle cx="0" cy="-86" r="8" fill="#c44b15"/>
+      <circle cx="128" cy="86" r="8" fill="#7048a3"/>
+    </g>
+  </g>
+</svg>

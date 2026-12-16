@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="332" viewBox="0 0 800 332" role="img" aria-labelledby="title desc">
+  <title id="title">Two ways of differentiating the product z = uv</title>
+  <desc id="desc">For a product, the forward calculation combines two changes into one. Going backwards, the number arriving at the product is multiplied by the other factor on each branch.</desc>
+  <rect x="0" y="0" width="800" height="332" rx="0" stroke="none" stroke-width="1.5" fill="#ffffff"/>
+  <text x="205" y="38.68" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="28" fill="#065e89">Forwards</text>
+  <path d="M26.5 58L383.5 58" fill="none" stroke="#d5e0e7" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="595" y="38.68" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="28" fill="#b4431f">Backwards</text>
+  <path d="M416.5 58L773.5 58" fill="none" stroke="#d5e0e7" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M400 80L400 304" fill="none" stroke="#d5e0e7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="35" y="94" width="80" height="54" rx="9" stroke="#065e89" stroke-width="1.9" fill="#e5f3fa"/>
+  <text x="75" y="129.68" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="28" fill="#065e89">u</text>
+  <circle cx="75" cy="106.5" r="2.35" fill="#065e89" stroke="none" stroke-width="1.5"/>
+  <path d="M115 121L210.242 176.241" fill="none" stroke="#065e89" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M215 179L207.913 169.294L207.578 174.695L203.056 177.668Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="181" y="124.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#065e89">× v</text>
+  <rect x="419.5" y="94" width="137" height="54" rx="9" stroke="#b4431f" stroke-width="1.9" fill="#ffefe5"/>
+  <text x="488" y="128.13" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#b4431f"></text>
+  <text x="449" y="128.13" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#b4431f">u</text>
+  <path d="M442.5 109L455.5 109" fill="none" stroke="#b4431f" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="501" y="128.13" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#b4431f">+= gv</text>
+  <path d="M675 179L563.919 123.46" fill="none" stroke="#b4431f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M559 121L566.674 130.248L566.674 124.837L571.003 121.59Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="609" y="124.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#b4431f">× v</text>
+  <rect x="35" y="211" width="80" height="54" rx="9" stroke="#065e89" stroke-width="1.9" fill="#e5f3fa"/>
+  <text x="75" y="246.68" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="28" fill="#065e89">v</text>
+  <circle cx="75" cy="223.5" r="2.35" fill="#065e89" stroke="none" stroke-width="1.5"/>
+  <path d="M115 238L210.263 181.795" fill="none" stroke="#065e89" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M215 179L203.067 180.421L207.61 183.36L207.985 188.758Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="181" y="249.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#065e89">× u</text>
+  <rect x="419.5" y="211" width="137" height="54" rx="9" stroke="#b4431f" stroke-width="1.9" fill="#ffefe5"/>
+  <text x="488" y="245.13" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#b4431f"></text>
+  <text x="449" y="245.13" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#b4431f">v</text>
+  <path d="M442.5 226L455.5 226" fill="none" stroke="#b4431f" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="501" y="245.13" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#b4431f">+= gu</text>
+  <path d="M675 179L563.902 235.507" fill="none" stroke="#b4431f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M559 238L570.999 237.327L566.648 234.11L566.61 228.699Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="609" y="249.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#b4431f">× u</text>
+  <circle cx="233" cy="179" r="19" fill="#e5f3fa" stroke="#065e89" stroke-width="2"/>
+  <text x="233" y="187.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#065e89">+</text>
+  <path d="M253 179L294.5 179" fill="none" stroke="#065e89" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M300 179L289 174.16L291.42 179L289 183.84Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="303" y="152" width="80" height="54" rx="9" stroke="#065e89" stroke-width="1.9" fill="#e5f3fa"/>
+  <text x="343" y="187.68" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="28" fill="#065e89">z</text>
+  <circle cx="343" cy="164" r="2.35" fill="#065e89" stroke="none" stroke-width="1.5"/>
+  <rect x="678" y="152" width="86" height="54" rx="9" stroke="#b4431f" stroke-width="1.9" fill="#ffefe5"/>
+  <text x="721" y="187.99" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="29" fill="#b4431f">g</text>
+  <text x="205" y="303.13" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#172d41">Two changes give us one.</text>
+  <text x="595" y="303.13" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#172d41">One weight gives us two terms.</text>
+</svg>

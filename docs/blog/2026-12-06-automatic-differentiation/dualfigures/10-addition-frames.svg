@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="412" viewBox="0 0 800 412" role="img" aria-labelledby="title desc">
+  <title id="title">The three Python frames in c = a+b</title>
+  <desc id="desc">The module holds the operands a and b. In dualadd the names self and other refer to those operands. In __init__ the local self points to the new sum, with real 3 and dual 5. The assignment to c still has to take place.</desc>
+  <rect x="0" y="0" width="800" height="412" rx="0" stroke="none" stroke-width="1.5" fill="#ffffff"/>
+  <text x="400" y="28" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="28" fill="#b4431f">3 + 5ε</text>
+  <rect x="315" y="40" width="170" height="51" rx="4" stroke="#b4431f" stroke-width="1.7" fill="#ffefe5"/>
+  <text x="400" y="73" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#b4431f" font-weight="bold">Dual(3, 5)</text>
+  <text x="97" y="272" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="28" fill="#065e89">1 + 2ε</text>
+  <rect x="12" y="284" width="170" height="51" rx="4" stroke="#065e89" stroke-width="1.7" fill="#e5f3fa"/>
+  <text x="97" y="317" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#065e89" font-weight="bold">Dual(1, 2)</text>
+  <text x="703" y="272" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="28" fill="#065e89">2 + 3ε</text>
+  <rect x="618" y="284" width="170" height="51" rx="4" stroke="#065e89" stroke-width="1.7" fill="#e5f3fa"/>
+  <text x="703" y="317" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#065e89" font-weight="bold">Dual(2, 3)</text>
+  <rect x="231" y="131" width="338" height="94" rx="0" stroke="none" stroke-width="1.5" fill="#065e89"/>
+  <text x="400" y="162" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#ffffff">self</text>
+  <text x="292" y="162" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="19" fill="#ffffff">real=3</text>
+  <text x="508" y="162" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="19" fill="#ffffff">dual=5</text>
+  <text x="400" y="201" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="23" fill="#ffffff" font-weight="bold">__init__</text>
+  <rect x="231" y="232" width="338" height="74" rx="0" stroke="#b5c9d3" stroke-width="1.4" fill="#f1f5f7"/>
+  <text x="400" y="276" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#172d41" font-weight="bold">dualadd</text>
+  <text x="289" y="276" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#065e89">self</text>
+  <text x="511" y="276" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#065e89">other</text>
+  <circle cx="245" cy="269" r="3.9" fill="#065e89" stroke="none" stroke-width="1.5"/>
+  <path d="M245 269 C223 269 215 297 187 297" fill="none" stroke="#065e89" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M187 297L195 300.52L193.24 297L195 293.48Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="555" cy="269" r="3.9" fill="#065e89" stroke="none" stroke-width="1.5"/>
+  <path d="M555 269 C577 269 585 297 613 297" fill="none" stroke="#065e89" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M613 297L605 293.48L606.76 297L605 300.52Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="231" y="314" width="338" height="74" rx="0" stroke="#b5c9d3" stroke-width="1.4" fill="#f1f5f7"/>
+  <text x="400" y="358" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#172d41" font-weight="bold">&lt;module&gt;</text>
+  <text x="289" y="358" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#065e89">a</text>
+  <text x="511" y="358" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#065e89">b</text>
+  <circle cx="245" cy="351" r="3.9" fill="#065e89" stroke="none" stroke-width="1.5"/>
+  <path d="M245 351 C223 351 215 322 187 322" fill="none" stroke="#065e89" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M187 322L195 325.52L193.24 322L195 318.48Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="555" cy="351" r="3.9" fill="#065e89" stroke="none" stroke-width="1.5"/>
+  <path d="M555 351 C577 351 585 322 613 322" fill="none" stroke="#065e89" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M613 322L605 318.48L606.76 322L605 325.52Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="400" cy="131" r="4" fill="#b4431f" stroke="#ffffff" stroke-width="1.5"/>
+  <path d="M400 128L400 101" fill="none" stroke="#b4431f" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M400 96L395.6 106L400 103.8L404.4 106Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

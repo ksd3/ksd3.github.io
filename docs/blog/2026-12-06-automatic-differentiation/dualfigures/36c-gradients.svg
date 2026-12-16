@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="490" viewBox="0 0 800 490" role="img" aria-labelledby="title desc">
+  <title id="title">Changing the unit of effort changes the direction of steepest increase</title>
+  <desc id="desc">The straight lines of constant pencil velocity have the same slope in both drawings. The highest line touching the unit circle meets it in the direction (−1,1). For the ellipse the direction is (−1,4).</desc>
+  <rect x="0" y="0" width="800" height="490" rx="0" stroke="none" stroke-width="1.5" fill="#ffffff"/>
+  <text x="205" y="38.37" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="27" fill="#172d41">Equal effort</text>
+  <path d="M28.5 58L381.5 58" fill="none" stroke="#d5e0e7" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="595" y="38.37" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="27" fill="#172d41">Twice the effort on the left</text>
+  <path d="M418.5 58L771.5 58" fill="none" stroke="#d5e0e7" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="205" cy="234" rx="121.0" ry="121" fill="#e5f3fa" />
+  <path d="M306.64 374.36L345.36 335.64" fill="none" stroke="#b5c9d3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  <path d="M246.14 374.36L345.36 275.14" fill="none" stroke="#b5c9d3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  <path d="M185.64 374.36L345.36 214.64" fill="none" stroke="#b5c9d3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  <path d="M125.14 374.36L345.36 154.14" fill="none" stroke="#b5c9d3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  <path d="M64.64 374.36L345.36 93.64" fill="none" stroke="#b5c9d3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M64.64 313.86L284.86 93.64" fill="none" stroke="#b5c9d3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  <path d="M64.64 253.36L224.36 93.64" fill="none" stroke="#b5c9d3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  <path d="M64.64 192.86L163.86 93.64" fill="none" stroke="#b5c9d3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  <path d="M64.64 132.36L103.36 93.64" fill="none" stroke="#b5c9d3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  <path d="M53.75 234L356.59 234" fill="none" stroke="#4c6374" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M361.09 234L352.09 230.04L354.07 234L352.09 237.96Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M205 385.25L205 82.41" fill="none" stroke="#4c6374" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M205 77.91L201.04 86.91L205 84.93L208.96 86.91Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M84 229L84 239" fill="none" stroke="#4c6374" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M200 113L210 113" fill="none" stroke="#4c6374" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M326 229L326 239" fill="none" stroke="#4c6374" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M200 355L210 355" fill="none" stroke="#4c6374" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="368.35" y="257.13" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#172d41" font-style="italic">h</text>
+  <text x="377.35" y="262.27" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="17" fill="#172d41" font-style="italic">a</text>
+  <text x="223" y="87.46" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#172d41" font-style="italic">h</text>
+  <text x="232" y="92.6" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="17" fill="#172d41" font-style="italic">c</text>
+  <ellipse cx="205" cy="234" rx="121.0" ry="121" fill="none" stroke="#065e89" stroke-width="2.5"/>
+  <path d="M64.64 203.24L174.24 93.64" fill="none" stroke="#b4431f" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M205 234L124.39 153.39" fill="none" stroke="#006e65" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M119.44 148.44L124.984 162.695L127.162 156.162L133.695 153.984Z" fill="#006e65" stroke="#006e65" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="205" cy="234" r="3.4" fill="#006e65" stroke="none" stroke-width="1.5"/>
+  <circle cx="119.44" cy="148.44" r="4" fill="#b4431f" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="205" y="414.75" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="25" fill="#006e65">Direction (−1, 1)</text>
+  <ellipse cx="595" cy="234" rx="60.5" ry="121" fill="#e5f3fa" />
+  <path d="M696.64 374.36L735.36 335.64" fill="none" stroke="#b5c9d3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  <path d="M636.14 374.36L735.36 275.14" fill="none" stroke="#b5c9d3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  <path d="M575.64 374.36L735.36 214.64" fill="none" stroke="#b5c9d3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  <path d="M515.14 374.36L735.36 154.14" fill="none" stroke="#b5c9d3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  <path d="M454.64 374.36L735.36 93.64" fill="none" stroke="#b5c9d3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M454.64 313.86L674.86 93.64" fill="none" stroke="#b5c9d3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  <path d="M454.64 253.36L614.36 93.64" fill="none" stroke="#b5c9d3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  <path d="M454.64 192.86L553.86 93.64" fill="none" stroke="#b5c9d3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  <path d="M454.64 132.36L493.36 93.64" fill="none" stroke="#b5c9d3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  <path d="M443.75 234L746.59 234" fill="none" stroke="#4c6374" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M751.09 234L742.09 230.04L744.07 234L742.09 237.96Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M595 385.25L595 82.41" fill="none" stroke="#4c6374" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M595 77.91L591.04 86.91L595 84.93L598.96 86.91Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M474 229L474 239" fill="none" stroke="#4c6374" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M590 113L600 113" fill="none" stroke="#4c6374" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M716 229L716 239" fill="none" stroke="#4c6374" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M590 355L600 355" fill="none" stroke="#4c6374" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="758.35" y="257.13" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#172d41" font-style="italic">h</text>
+  <text x="767.35" y="262.27" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="17" fill="#172d41" font-style="italic">a</text>
+  <text x="613" y="87.46" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#172d41" font-style="italic">h</text>
+  <text x="622" y="92.6" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="17" fill="#172d41" font-style="italic">c</text>
+  <ellipse cx="595" cy="234" rx="60.5" ry="121" fill="none" stroke="#065e89" stroke-width="2.5"/>
+  <path d="M454.64 239.078L600.078 93.64" fill="none" stroke="#b4431f" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M595 234L569.641 132.565" fill="none" stroke="#006e65" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M567.944 125.774L565.363 140.85L570.592 136.368L577.315 137.862Z" fill="#006e65" stroke="#006e65" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="595" cy="234" r="3.4" fill="#006e65" stroke="none" stroke-width="1.5"/>
+  <circle cx="567.944" cy="125.774" r="4" fill="#b4431f" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="595" y="414.75" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="25" fill="#006e65">Direction (−1, 4)</text>
+  <path d="M27 438L773 438" fill="none" stroke="#d5e0e7" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M72 466L109 466" fill="none" stroke="#065e89" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="122" y="471.51" text-anchor="start" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#065e89">Unit effort</text>
+  <path d="M289 466L325 466" fill="none" stroke="#b5c9d3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <text x="335" y="471.51" text-anchor="start" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#4c6374">Equal rates</text>
+  <path d="M505 466L542 466" fill="none" stroke="#b4431f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="553" y="471.51" text-anchor="start" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#b4431f">Largest attainable rate</text>
+</svg>

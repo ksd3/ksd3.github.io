@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="425" viewBox="0 0 800 425" role="img" aria-labelledby="title desc">
+  <title id="title">Working backwards from y</title>
+  <desc id="desc">Following incoming arrows from y, we first ask for a, then u, then x. On returning we can supply x, u and a. The request for b finds that u is already available.</desc>
+  <rect x="0" y="0" width="800" height="425" rx="0" stroke="none" stroke-width="1.5" fill="#ffffff"/>
+  <text x="400" y="39.37" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="27" fill="#172d41">Which numbers do we need for y?</text>
+  <path d="M28 57L772 57" fill="none" stroke="#d5e0e7" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M603 173L698.28 173" fill="none" stroke="#065e89" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M704 173L693 168.16L695.42 173L693 177.84Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M345.183 113.467L545.308 164.861" fill="none" stroke="#065e89" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M550.849 166.284L541.398 158.86L542.538 164.15L538.99 168.236Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M452.746 228.411L547.117 186.326" fill="none" stroke="#b4431f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  <path d="M552.341 183.997L540.323 184.056L544.505 187.491L544.266 192.897Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M92.158 166.437L288.34 115.259" fill="none" stroke="#065e89" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M293.874 113.815L282.009 111.909L285.572 115.981L284.452 121.275Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M232 239L396.28 239" fill="none" stroke="#065e89" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M402 239L391 234.16L393.42 239L391 243.84Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M90.4869 184.152L176.443 224.966" fill="none" stroke="#065e89" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M181.61 227.419L173.749 218.329L173.859 223.739L169.597 227.073Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="731" cy="173" r="25" fill="#e1f3ee" stroke="#006e65" stroke-width="2.0"/>
+  <text x="731" y="181.99" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="29" fill="#006e65" font-weight="bold" font-style="italic">x</text>
+  <circle cx="577" cy="173" r="25" fill="#ffefe5" stroke="#b4431f" stroke-width="2.0"/>
+  <text x="577" y="181.99" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="29" fill="#b4431f" font-weight="bold" font-style="italic">u</text>
+  <circle cx="320" cy="107" r="25" fill="#e5f3fa" stroke="#065e89" stroke-width="2.0"/>
+  <text x="320" y="115.99" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="29" fill="#065e89" font-weight="bold" font-style="italic">a</text>
+  <circle cx="429" cy="239" r="25" fill="#e5f3fa" stroke="#065e89" stroke-width="2.0"/>
+  <text x="429" y="247.99" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="29" fill="#065e89" font-weight="bold" font-style="italic">b</text>
+  <circle cx="206" cy="239" r="25" fill="#e5f3fa" stroke="#065e89" stroke-width="2.0"/>
+  <text x="206" y="247.99" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="29" fill="#065e89" font-weight="bold" font-style="italic">c</text>
+  <circle cx="67" cy="173" r="25" fill="#e5f3fa" stroke="#065e89" stroke-width="2.0"/>
+  <text x="67" y="181.99" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="29" fill="#065e89" font-weight="bold" font-style="italic">y</text>
+  <text x="565" y="273.82" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="22" fill="#b4431f">Already supplied</text>
+  <path d="M28 301L772 301" fill="none" stroke="#d5e0e7" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="120" y="344.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#4c6374">Asked for</text>
+  <rect x="229.5" y="320" width="43" height="34" rx="5" stroke="none" stroke-width="0" fill="#e5f3fa"/>
+  <text x="251" y="344.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#065e89" font-weight="bold">y</text>
+  <rect x="320.5" y="320" width="43" height="34" rx="5" stroke="none" stroke-width="0" fill="#e5f3fa"/>
+  <text x="342" y="344.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#065e89" font-weight="bold">a</text>
+  <path d="M276 337L312.75 337" fill="none" stroke="#b5c9d3" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M317 337L308.5 333.26L310.37 337L308.5 340.74Z" fill="#b5c9d3" stroke="#b5c9d3" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="411.5" y="320" width="43" height="34" rx="5" stroke="none" stroke-width="0" fill="#e5f3fa"/>
+  <text x="433" y="344.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#065e89" font-weight="bold">u</text>
+  <path d="M367 337L403.75 337" fill="none" stroke="#b5c9d3" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M408 337L399.5 333.26L401.37 337L399.5 340.74Z" fill="#b5c9d3" stroke="#b5c9d3" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="502.5" y="320" width="43" height="34" rx="5" stroke="none" stroke-width="0" fill="#e5f3fa"/>
+  <text x="524" y="344.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#065e89" font-weight="bold">x</text>
+  <path d="M458 337L494.75 337" fill="none" stroke="#b5c9d3" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M499 337L490.5 333.26L492.37 337L490.5 340.74Z" fill="#b5c9d3" stroke="#b5c9d3" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="593.5" y="320" width="43" height="34" rx="5" stroke="none" stroke-width="0" fill="#e5f3fa"/>
+  <text x="615" y="344.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#065e89" font-weight="bold">c</text>
+  <path d="M549 337L585.75 337" fill="none" stroke="#b5c9d3" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M590 337L581.5 333.26L583.37 337L581.5 340.74Z" fill="#b5c9d3" stroke="#b5c9d3" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="684.5" y="320" width="43" height="34" rx="5" stroke="none" stroke-width="0" fill="#e5f3fa"/>
+  <text x="706" y="344.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#065e89" font-weight="bold">b</text>
+  <path d="M640 337L676.75 337" fill="none" stroke="#b5c9d3" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M681 337L672.5 333.26L674.37 337L672.5 340.74Z" fill="#b5c9d3" stroke="#b5c9d3" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="120" y="398.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#4c6374">Supplied</text>
+  <rect x="229.5" y="374" width="43" height="34" rx="5" stroke="none" stroke-width="0" fill="#e1f3ee"/>
+  <text x="251" y="398.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#006e65" font-weight="bold">x</text>
+  <rect x="320.5" y="374" width="43" height="34" rx="5" stroke="none" stroke-width="0" fill="#e1f3ee"/>
+  <text x="342" y="398.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#006e65" font-weight="bold">u</text>
+  <path d="M276 391L312.75 391" fill="none" stroke="#b5c9d3" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M317 391L308.5 387.26L310.37 391L308.5 394.74Z" fill="#b5c9d3" stroke="#b5c9d3" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="411.5" y="374" width="43" height="34" rx="5" stroke="none" stroke-width="0" fill="#e1f3ee"/>
+  <text x="433" y="398.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#006e65" font-weight="bold">a</text>
+  <path d="M367 391L403.75 391" fill="none" stroke="#b5c9d3" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M408 391L399.5 387.26L401.37 391L399.5 394.74Z" fill="#b5c9d3" stroke="#b5c9d3" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="502.5" y="374" width="43" height="34" rx="5" stroke="none" stroke-width="0" fill="#e1f3ee"/>
+  <text x="524" y="398.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#006e65" font-weight="bold">b</text>
+  <path d="M458 391L494.75 391" fill="none" stroke="#b5c9d3" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M499 391L490.5 387.26L492.37 391L490.5 394.74Z" fill="#b5c9d3" stroke="#b5c9d3" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="593.5" y="374" width="43" height="34" rx="5" stroke="none" stroke-width="0" fill="#e1f3ee"/>
+  <text x="615" y="398.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#006e65" font-weight="bold">c</text>
+  <path d="M549 391L585.75 391" fill="none" stroke="#b5c9d3" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M590 391L581.5 387.26L583.37 391L581.5 394.74Z" fill="#b5c9d3" stroke="#b5c9d3" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="684.5" y="374" width="43" height="34" rx="5" stroke="none" stroke-width="0" fill="#e1f3ee"/>
+  <text x="706" y="398.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#006e65" font-weight="bold">y</text>
+  <path d="M640 391L676.75 391" fill="none" stroke="#b5c9d3" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M681 391L672.5 387.26L674.37 391L672.5 394.74Z" fill="#b5c9d3" stroke="#b5c9d3" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

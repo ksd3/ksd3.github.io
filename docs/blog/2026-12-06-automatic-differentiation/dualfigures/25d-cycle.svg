@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="412" viewBox="0 0 800 412" role="img" aria-labelledby="title desc">
+  <title id="title">What happens when we draw one more arrow?</title>
+  <desc id="desc">Adding the arrow from y to b leaves b waiting for y, c waiting for b and y waiting for c. After x, u and a have been removed the queue is empty.</desc>
+  <rect x="0" y="0" width="800" height="412" rx="0" stroke="none" stroke-width="1.5" fill="#ffffff"/>
+  <text x="400" y="39.37" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="27" fill="#172d41">Adding the arrow from y to b</text>
+  <path d="M28 57L772 57" fill="none" stroke="#d5e0e7" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M89 182L177.28 182" fill="none" stroke="#b5c9d3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M183 182L172 177.16L174.42 182L172 186.84Z" fill="#b5c9d3" stroke="#b5c9d3" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M234.758 174.061L415.843 115.991" fill="none" stroke="#b5c9d3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M421.29 114.245L409.337 112.995L413.119 116.865L412.293 122.212Z" fill="#b5c9d3" stroke="#b5c9d3" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M234.332 191.162L341.379 231.47" fill="none" stroke="#b5c9d3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M346.732 233.485L338.143 225.08L338.702 230.462L334.732 234.139Z" fill="#b5c9d3" stroke="#b5c9d3" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M472.11 112.743L698.4 173.514" fill="none" stroke="#b5c9d3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M703.924 174.997L694.556 167.47L695.638 172.772L692.045 176.819Z" fill="#b5c9d3" stroke="#b5c9d3" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M398 243L530.28 243" fill="none" stroke="#b4431f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M536 243L525 238.16L527.42 243L525 247.84Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M587.422 234.079L699.266 193.226" fill="none" stroke="#b4431f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M704.639 191.264L692.646 190.491L696.58 194.207L695.967 199.584Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="63" cy="182" r="25" fill="#f1f5f7" stroke="#4c6374" stroke-width="2.0"/>
+  <text x="63" y="190.99" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="29" fill="#4c6374" font-weight="bold" font-style="italic">x</text>
+  <circle cx="210" cy="182" r="25" fill="#f1f5f7" stroke="#4c6374" stroke-width="2.0"/>
+  <text x="210" y="190.99" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="29" fill="#4c6374" font-weight="bold" font-style="italic">u</text>
+  <circle cx="447" cy="106" r="25" fill="#f1f5f7" stroke="#4c6374" stroke-width="2.0"/>
+  <text x="447" y="114.99" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="29" fill="#4c6374" font-weight="bold" font-style="italic">a</text>
+  <circle cx="372" cy="243" r="25" fill="#ffefe5" stroke="#b4431f" stroke-width="2.0"/>
+  <text x="372" y="251.99" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="29" fill="#b4431f" font-weight="bold" font-style="italic">b</text>
+  <circle cx="563" cy="243" r="25" fill="#ffefe5" stroke="#b4431f" stroke-width="2.0"/>
+  <text x="563" y="251.99" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="29" fill="#b4431f" font-weight="bold" font-style="italic">c</text>
+  <circle cx="730" cy="182" r="25" fill="#ffefe5" stroke="#b4431f" stroke-width="2.0"/>
+  <text x="730" y="190.99" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="29" fill="#b4431f" font-weight="bold" font-style="italic">y</text>
+  <path d="M715 204 C663 346 428 363 385 267" fill="none" stroke="#b4431f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M385 267L385.087 280.11L388.826 275.542L394.724 275.793Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="137" y="271.51" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#4c6374">Already supplied</text>
+  <path d="M30 350L770 350" fill="none" stroke="#d5e0e7" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="400" y="389.75" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="25" fill="#b4431f">b needs y, y needs c, and c needs b.</text>
+</svg>

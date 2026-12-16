@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Comparing the two coordinates of a first jet</title>
+  <desc id="desc">The upper plot compares a cubed with 3a minus 2. The lower compares their
+    slopes, 3a squared and 3. At -2 only the values agree, at -1 only the slopes agree,
+    and at 1 both coordinates agree. Dark dots mark agreement.</desc>
+  <defs>
+    <clipPath id="values"><rect x="-432" y="-60" width="720" height="204"/></clipPath>
+    <g id="shared">
+      <circle r="8.5" fill="white"/>
+      <circle r="6.5" fill="#192531"/>
+    </g>
+    <g id="key" font-size="20">
+      <path d="M17 0h26" stroke="#006da8" stroke-width="3.5"/>
+      <path d="M17 39h26" stroke="#c44b15" stroke-width="3" stroke-dasharray="6 4"/>
+    </g>
+  </defs>
+  <rect width="960" height="540" fill="white"/>
+  <g font-family="Liberation Serif, Times New Roman, serif" fill="#192531">
+    <g text-anchor="middle" font-size="21">
+      <text x="280" y="30">Same value</text>
+      <text x="460" y="30">Same slope</text>
+      <text x="820" y="30">Same first jet</text>
+    </g>
+    <path d="M280 52V492 M460 52V492 M820 52V492" stroke="#eff3f8" stroke-width="26"/>
+    <g fill="none">
+      <path d="M208 52H928V256H208Z M208 276H928V492H208Z" stroke="#c9d1da"/>
+      <path d="M208 64H928 M208 160H928 M208 208H928 M208 312H928 M208 348H928
+               M208 384H928 M208 420H928 M208 456H928" stroke="#e2e9ef"/>
+      <path d="M208 112H928 M640 52V256 M640 276V492 M208 492H928" stroke="#9ba7b5"/>
+      <path d="M280 52V492 M460 52V492 M820 52V492" stroke="#90a1b4" stroke-width="1.4" stroke-dasharray="4 5"/>
+    </g>
+    <g font-size="22" text-anchor="middle">
+      <text x="85" y="110">Value</text>
+      <text x="85" y="340">Slope</text>
+    </g>
+    <g font-size="20">
+      <use xlink:href="#key" y="144"/>
+      <text x="51" y="150"><tspan font-style="italic">p</tspan>(<tspan font-style="italic">a</tspan>) = <tspan font-style="italic">a</tspan>&#179;</text>
+      <text x="51" y="189">&#8467;(<tspan font-style="italic">a</tspan>) = 3<tspan font-style="italic">a</tspan> &#8722; 2</text>
+      <use xlink:href="#key" y="374"/>
+      <text x="51" y="380"><tspan font-style="italic">p</tspan>&#8242;(<tspan font-style="italic">a</tspan>) = 3<tspan font-style="italic">a</tspan>&#178;</text>
+      <text x="51" y="419">&#8467;&#8242;(<tspan font-style="italic">a</tspan>) = 3</text>
+    </g>
+    <g font-size="17" fill="#394858">
+      <g text-anchor="end">
+        <text x="195" y="70">4</text>
+        <text x="195" y="118">0</text>
+        <text x="195" y="166">&#8722;4</text>
+        <text x="195" y="214">&#8722;8</text>
+        <text x="195" y="318">15</text>
+        <text x="195" y="354">12</text>
+        <text x="195" y="390">9</text>
+        <text x="195" y="426">6</text>
+        <text x="195" y="462">3</text>
+        <text x="195" y="498">0</text>
+      </g>
+      <g text-anchor="middle" font-size="20">
+        <text x="280" y="519">&#8722;2</text>
+        <text x="460" y="519">&#8722;1</text>
+        <text x="640" y="519">0</text>
+        <text x="820" y="519">1</text>
+      </g>
+      <text x="916" y="519" font-style="italic" font-size="20">a</text>
+    </g>
+    <!-- Both panels use the same scale (180a, -12y). -->
+    <g transform="translate(640 112)">
+      <g clip-path="url(#values)" fill="none">
+        <path d="M-432 165.888C-144 -165.888 144 165.888 432 -165.888" stroke="#006da8" stroke-width="3.5"/>
+        <path d="M-432 110.4L288 -33.6" stroke="#c44b15" stroke-width="3" stroke-dasharray="6 4"/>
+      </g>
+      <use xlink:href="#shared" x="-360" y="96"/>
+      <use xlink:href="#shared" x="180" y="-12"/>
+      <circle cx="-180" cy="12" r="6.5" fill="#006da8" stroke="white" stroke-width="1.5"/>
+      <circle cx="-180" cy="60" r="6.5" fill="#c44b15" stroke="white" stroke-width="1.5"/>
+    </g>
+    <g transform="translate(640 492)">
+      <path d="M-432 -207.36Q-72 138.24 288 -92.16" fill="none" stroke="#006da8" stroke-width="3.5"/>
+      <path d="M-432 -36H288" stroke="#c44b15" stroke-width="3" stroke-dasharray="6 4"/>
+      <circle cx="-360" cy="-144" r="6.5" fill="#006da8" stroke="white" stroke-width="1.5"/>
+      <circle cx="-360" cy="-36" r="6.5" fill="#c44b15" stroke="white" stroke-width="1.5"/>
+      <use xlink:href="#shared" x="-180" y="-36"/>
+      <use xlink:href="#shared" x="180" y="-36"/>
+    </g>
+  </g>
+</svg>

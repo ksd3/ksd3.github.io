@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
+  <title id="title">Equal heights and opposite vertical velocities</title>
+  <desc id="desc">Two points at pi over four and three pi over four on the unit circle move
+    counterclockwise at unit angular speed. Their heights agree at time zero, but the blue
+    point rises while the orange point falls. The dashed lines show the two tangent slopes.</desc>
+  <defs>
+    <marker id="axis" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L10 5 0 10 2.5 5Z" fill="#526579"/>
+    </marker>
+    <path id="velocity" d="M0 0H123" stroke-width="3.4"/>
+    <path id="tip" d="M127.279 0L110 -7 114 0 110 7Z"/>
+    <!-- (480t/pi, -90 sqrt(2) sin(pi/4 + t)), at intervals of pi/8. -->
+    <path id="height" d="M-240 90
+      C-220 78.219 -200 64.1002 -180 48.7076
+      C-160 33.3151 -140 16.6608 -120 0
+      C-100 -16.6608 -80 -33.3151 -60 -48.7076
+      C-40 -64.1002 -20 -78.219 0 -90
+      C20 -101.781 40 -111.2149 60 -117.5907
+      C80 -123.9665 100 -127.2792 120 -127.2792
+      C140 -127.2792 160 -123.9665 180 -117.5907
+      C200 -111.2149 220 -101.781 240 -90"/>
+  </defs>
+  <rect width="960" height="420" fill="white"/>
+  <g font-family="Liberation Serif, Times New Roman, serif" fill="#192531">
+    <g transform="translate(208 218)">
+      <circle r="127.2792" fill="#f5f9fc" stroke="#849cae" stroke-width="2"/>
+      <path d="M90 -90V-180H0Z" fill="#e4f2fa"/>
+      <path d="M-90 -90V0H-180Z" fill="#fae7db"/>
+      <path d="M-90 -90L0 0 90 -90" fill="none" stroke="#526579" stroke-width="1.8"/>
+      <g stroke="#526579" stroke-width="1.5" marker-end="url(#axis)">
+        <path d="M-189 0H175"/>
+        <path d="M0 151V-199"/>
+      </g>
+      <path d="M-90 -90H208" stroke="#849cae" stroke-width="1.4" stroke-dasharray="5 4"/>
+      <path d="M90 -90V-180H0" stroke="#006da8" stroke-width="1.7" stroke-dasharray="5 4" fill="none"/>
+      <path d="M-90 -90V0" stroke="#c44b15" stroke-width="1.7" stroke-dasharray="5 4"/>
+      <path d="M82 -82L74 -90 82 -98 M-82 -82L-90 -74 -98 -82" stroke="#526579" stroke-width="1.3" fill="none"/>
+      <g transform="translate(90 -90) rotate(-135)">
+        <use xlink:href="#velocity" stroke="#006da8"/>
+        <use xlink:href="#tip" fill="#006da8"/>
+      </g>
+      <g transform="translate(-90 -90) rotate(135)">
+        <use xlink:href="#velocity" stroke="#c44b15"/>
+        <use xlink:href="#tip" fill="#c44b15"/>
+      </g>
+      <circle r="3.5" fill="#526579"/>
+      <circle cx="90" cy="-90" r="7" fill="#006da8" stroke="white" stroke-width="1.8"/>
+      <circle cx="-90" cy="-90" r="7" fill="#c44b15" stroke="white" stroke-width="1.8"/>
+      <g font-size="22" font-style="italic">
+        <text x="101" y="-99" fill="#006da8">A</text>
+        <text x="-116" y="-99" fill="#c44b15">B</text>
+        <text x="181" y="-8">x</text>
+        <text x="12" y="-194">y</text>
+        <text x="-16" y="-99">s</text>
+      </g>
+      <g font-size="20">
+        <text x="100" y="-130" fill="#006da8">+<tspan font-style="italic">s</tspan></text>
+        <text x="-79" y="-37" fill="#c44b15">&#8722;<tspan font-style="italic">s</tspan></text>
+        <text x="0" y="178" text-anchor="middle"><tspan font-style="italic">t</tspan> = 0</text>
+      </g>
+    </g>
+    <g font-size="21">
+      <path d="M476 31h32" stroke="#006da8" stroke-width="3.5"/>
+      <text x="518" y="37">sin(&#960;/4 + <tspan font-style="italic">t</tspan>)</text>
+      <path d="M710 31h32" stroke="#c44b15" stroke-width="3.5"/>
+      <text x="752" y="37">sin(3&#960;/4 + <tspan font-style="italic">t</tspan>)</text>
+    </g>
+    <g transform="translate(686 218)">
+      <rect x="-240" y="-154" width="480" height="308" fill="none" stroke="#c9d1da"/>
+      <path d="M-240 -127.279H240 M-240 127.279H240 M-120 -154V154 M120 -154V154" stroke="#e2e9ef"/>
+      <path d="M-240 0H240 M0 -154V154" stroke="#9ba7b5" stroke-width="1.4"/>
+      <path d="M-240 -90H240" stroke="#849cae" stroke-width="1.4" stroke-dasharray="5 4"/>
+      <g font-size="18" fill="#394858">
+        <g text-anchor="end">
+          <text x="-252" y="-121">1</text>
+          <text x="-252" y="-84" font-style="italic">s</text>
+          <text x="-252" y="6">0</text>
+          <text x="-252" y="133">&#8722;1</text>
+        </g>
+        <g text-anchor="middle">
+          <text x="-240" y="179">&#8722;&#960;/2</text>
+          <text x="-120" y="179">&#8722;&#960;/4</text>
+          <text y="179">0</text>
+          <text x="120" y="179">&#960;/4</text>
+          <text x="240" y="179">&#960;/2</text>
+        </g>
+        <text x="250" y="6" font-style="italic">t</text>
+      </g>
+      <g fill="none" stroke-width="3.5">
+        <use xlink:href="#height" stroke="#006da8"/>
+        <use xlink:href="#height" transform="scale(-1 1)" stroke="#c44b15"/>
+      </g>
+      <g stroke-dasharray="5 4" stroke-width="2">
+        <path d="M-96 -33.4513L96 -146.5487" stroke="#006da8"/>
+        <path d="M-96 -146.5487L96 -33.4513" stroke="#c44b15"/>
+      </g>
+      <circle cy="-90" r="6" stroke="white" stroke-width="1.6"/>
+    </g>
+  </g>
+</svg>

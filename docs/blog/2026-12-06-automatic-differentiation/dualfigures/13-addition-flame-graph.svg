@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="328" viewBox="0 0 800 328" role="img" aria-labelledby="title desc">
+  <title id="title">A flame graph of a+b</title>
+  <desc id="desc">Of 5,937 samples from the timeit loop, 1,421 end in __init__, 2,902 in dualadd and 1,614 in inner. The frame for dualadd spans both the first and second groups, or 4,323 samples.</desc>
+  <rect x="0" y="0" width="800" height="328" rx="0" stroke="none" stroke-width="1.5" fill="#ffffff"/>
+  <!-- py-spy 0.4.4, Python 3.10.12, requested 997 samples/s. 50,000,000 repetitions of a+b. Python stacks from timeit.inner upwards. -->
+  <!-- inner 1614 -->
+  <!-- inner;dualadd 2902 -->
+  <!-- inner;dualadd;__init__ 1421 -->
+  <text x="17" y="33" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="24" fill="#172d41" font-weight="bold">a+b</text>
+  <text x="783" y="33" text-anchor="end" font-family="Lato, Helvetica, Arial, sans-serif" font-size="23" fill="#4c6374">5,937 samples</text>
+  <path d="M17 47L783 47" fill="none" stroke="#d5e0e7" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <g><title>__init__ in 1,421 of 5,937 samples (23.9%)</title>
+  <rect x="17" y="115" width="183.339" height="63" rx="0" stroke="#a33917" stroke-width="1.3" fill="#b4431f"/>
+  <text x="108.67" y="154.5" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="25" fill="#ffffff" font-weight="bold">__init__</text>
+  </g>
+  <path d="M19 108 q0 -7.0 9 -7.0 H98.66969850092639 q10 0 10 -7.0 q0 7.0 10 7.0 H189.33939700185277 q9 0 9 7.0" fill="none" stroke="#4c6374" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="108.67" y="86" text-anchor="middle" font-family="Lato, Helvetica, Arial, sans-serif" font-size="24" fill="#b4431f" font-weight="bold">1,421</text>
+  <g><title>dualadd in 4,323 of 5,937 samples (72.8%)</title>
+  <rect x="17" y="181" width="557.759" height="63" rx="0" stroke="#d86f2c" stroke-width="1.3" fill="#ffb166"/>
+  <text x="295.88" y="220.5" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="25" fill="#452811" font-weight="bold">dualadd</text>
+  </g>
+  <path d="M202.33939700185277 174 q0 -7.0 9 -7.0 H377.54943574195715 q10 0 10 -7.0 q0 7.0 10 7.0 H563.7594744820616 q9 0 9 7.0" fill="none" stroke="#4c6374" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="387.549" y="152" text-anchor="middle" font-family="Lato, Helvetica, Arial, sans-serif" font-size="24" fill="#172d41" font-weight="bold">2,902</text>
+  <g><title>inner in 5,937 of 5,937 samples (100.0%)</title>
+  <rect x="17" y="247" width="766" height="63" rx="0" stroke="#da9b4e" stroke-width="1.3" fill="#ffebc7"/>
+  <text x="400" y="286.5" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="25" fill="#172d41" font-weight="bold">inner</text>
+  </g>
+  <path d="M576.7594744820616 240 q0 -7.0 9 -7.0 H668.8797372410309 q10 0 10 -7.0 q0 7.0 10 7.0 H772.0 q9 0 9 7.0" fill="none" stroke="#4c6374" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="678.88" y="218" text-anchor="middle" font-family="Lato, Helvetica, Arial, sans-serif" font-size="24" fill="#172d41" font-weight="bold">1,614</text>
+</svg>

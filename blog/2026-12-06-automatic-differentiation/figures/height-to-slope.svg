@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="414" viewBox="0 0 960 414"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Multiplication by x turns height into slope</title>
+  <desc id="desc">Left: two parallel lines cross the vertical axis at 1 and minus 1.
+    Right: multiplication by x gives two parabolas through the origin. Their dashed
+    tangents at the origin have slopes 1 and minus 1, respectively.</desc>
+  <rect width="960" height="414" fill="white"/>
+  <g font-family="Liberation Serif, Times New Roman, serif" fill="#192531">
+    <g font-size="22">
+      <path d="M116 23h34 M599 23h34" stroke="#006da8" stroke-width="3.5"/>
+      <path d="M286 23h34 M769 23h34" stroke="#c44b15" stroke-width="3.5"/>
+      <text x="160" y="30"><tspan font-style="italic">x</tspan> + 1</text>
+      <text x="330" y="30"><tspan font-style="italic">x</tspan> &#8722; 1</text>
+      <text x="643" y="30"><tspan font-style="italic">x</tspan>&#178; + <tspan font-style="italic">x</tspan></text>
+      <text x="813" y="30"><tspan font-style="italic">x</tspan>&#178; &#8722; <tspan font-style="italic">x</tspan></text>
+    </g>
+    <g fill="none">
+      <path d="M52 50H452V370H52Z M538 50H938V370H538Z" stroke="#c9d1da"/>
+      <path d="M92 50V370 M412 50V370 M52 82H452 M52 146H452 M52 274H452 M52 338H452
+               M578 50V370 M898 50V370 M538 66H938 M538 130H938 M538 194H938 M538 322H938"
+            stroke="#e5e9ef"/>
+      <path d="M252 50V370 M52 210H452 M738 50V370 M538 258H938" stroke="#9ba7b5"/>
+      <path d="M467 210H505 M497 203L505 210 497 217" stroke="#526579" stroke-width="2"/>
+    </g>
+    <text x="486" y="195" fill="#394858" text-anchor="middle" font-size="21">&#215; <tspan font-style="italic">x</tspan></text>
+    <g font-size="18" fill="#394858">
+      <g text-anchor="end">
+        <text x="40" y="88">2</text>
+        <text x="40" y="152">1</text>
+        <text x="40" y="216">0</text>
+        <text x="40" y="280">&#8722;1</text>
+        <text x="40" y="344">&#8722;2</text>
+        <text x="526" y="72">3</text>
+        <text x="526" y="136">2</text>
+        <text x="526" y="200">1</text>
+        <text x="526" y="264">0</text>
+        <text x="526" y="328">&#8722;1</text>
+      </g>
+      <g text-anchor="middle">
+        <text x="92" y="396">&#8722;1</text>
+        <text x="252" y="396">0</text>
+        <text x="412" y="396">1</text>
+        <text x="578" y="396">&#8722;1</text>
+        <text x="738" y="396">0</text>
+        <text x="898" y="396">1</text>
+      </g>
+      <g font-style="italic">
+        <text x="31" y="42">y</text>
+        <text x="444" y="396">x</text>
+        <text x="517" y="42">y</text>
+        <text x="930" y="396">x</text>
+      </g>
+    </g>
+    <!-- Both coordinate systems use 160 pixels per unit of x and 64 per unit of y. -->
+    <g transform="translate(252 210)">
+      <path d="M-200 16L200 -144" stroke="#006da8" stroke-width="3.5"/>
+      <path d="M-200 144L200 -16" stroke="#c44b15" stroke-width="3.5"/>
+      <circle cy="-64" r="7" fill="#006da8" stroke="white" stroke-width="1.8"/>
+      <circle cy="64" r="7" fill="#c44b15" stroke="white" stroke-width="1.8"/>
+    </g>
+    <g transform="translate(738 258)">
+      <g fill="none" stroke-width="2.2" stroke-dasharray="7 5">
+        <path d="M-200 80L200 -80" stroke="#006da8"/>
+        <path d="M-200 -80L200 80" stroke="#c44b15"/>
+      </g>
+      <g fill="none" stroke-width="3.5">
+        <path d="M-200 -20Q0 100 200 -180" stroke="#006da8"/>
+        <path d="M-200 -180Q0 100 200 -20" stroke="#c44b15"/>
+      </g>
+      <circle r="5" fill="#192531" stroke="white" stroke-width="1.5"/>
+      <g font-size="21" font-style="italic">
+        <text x="-162" y="94" fill="#006da8">y = x</text>
+        <text x="108" y="94" fill="#c44b15">y = &#8722;x</text>
+      </g>
+    </g>
+  </g>
+</svg>

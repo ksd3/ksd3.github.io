@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="960" height="310" viewBox="0 0 960 310" role="img" aria-labelledby="title desc">
+  <title id="title">Kuratowski's construction of the ordered pairs of zeros and ones</title>
+  <desc id="desc">Arrows point upward from an element to a set containing it.
+    The singleton {0} belongs to (0,0) and (0,1). The singleton {1} belongs to
+    (1,0) and (1,1). The set {0,1} belongs to both (0,1) and (1,0).</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5"
+            orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L10 5 0 10 2.5 5Z" fill="#526579"/>
+    </marker>
+    <g id="branches" fill="none" stroke="#526579" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M-18 -21L-75 -87"/>
+      <path d="M18 -21L75 -87"/>
+    </g>
+    <rect id="node" x="-54" y="-25" width="108" height="50" rx="8"/>
+  </defs>
+  <rect width="960" height="310" fill="white"/>
+  <g font-family="Liberation Serif, Times New Roman, serif" fill="#192531">
+    <g font-size="21" font-style="italic" fill="#394858">
+      <text x="30" y="46">Ordered pairs</text>
+      <text x="30" y="162">Inner sets</text>
+      <text x="30" y="278">Entries</text>
+    </g>
+    <use xlink:href="#branches" x="440" y="271"/>
+    <use xlink:href="#branches" x="640" y="271"/>
+    <use xlink:href="#branches" x="340" y="155"/>
+    <use xlink:href="#branches" x="540" y="155"/>
+    <use xlink:href="#branches" x="740" y="155"/>
+    <g stroke-width="1.8" stroke="#9ba7b5" fill="white">
+      <circle cx="440" cy="271" r="24"/>
+      <circle cx="640" cy="271" r="24"/>
+      <use xlink:href="#node" x="340" y="155" fill="#e9f5fb" stroke="#006da8"/>
+      <use xlink:href="#node" x="540" y="155"/>
+      <use xlink:href="#node" x="740" y="155" fill="#fff1e9" stroke="#c44b15"/>
+      <use xlink:href="#node" x="240" y="39"/>
+      <use xlink:href="#node" x="440" y="39"/>
+      <use xlink:href="#node" x="640" y="39"/>
+      <use xlink:href="#node" x="840" y="39"/>
+    </g>
+    <g font-size="27" text-anchor="middle">
+      <text x="240" y="47">(<tspan fill="#006da8">0</tspan>, 0)</text>
+      <text x="440" y="47">(<tspan fill="#006da8">0</tspan>, 1)</text>
+      <text x="640" y="47">(<tspan fill="#c44b15">1</tspan>, 0)</text>
+      <text x="840" y="47">(<tspan fill="#c44b15">1</tspan>, 1)</text>
+      <text x="340" y="163" fill="#006da8">{0}</text>
+      <text x="540" y="163">{0, 1}</text>
+      <text x="740" y="163" fill="#c44b15">{1}</text>
+      <text x="440" y="280">0</text>
+      <text x="640" y="280">1</text>
+    </g>
+  </g>
+</svg>

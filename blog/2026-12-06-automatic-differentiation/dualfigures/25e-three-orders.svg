@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="350" viewBox="0 0 800 350" role="img" aria-labelledby="title desc">
+  <title id="title">Three places for a</title>
+  <desc id="desc">Once x and u are in place, we can insert a before b, between b and c, or after c. These are the only three topological orderings.</desc>
+  <rect x="0" y="0" width="800" height="350" rx="0" stroke="none" stroke-width="1.5" fill="#ffffff"/>
+  <text x="400" y="40.68" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="28" fill="#172d41">Where can we put a?</text>
+  <path d="M27 61L773 61" fill="none" stroke="#d5e0e7" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="56.5" y="90.5" width="71" height="51" rx="5" stroke="none" stroke-width="0" fill="#f1f5f7"/>
+  <text x="92" y="125.61" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="31" fill="#4c6374" font-weight="bold">x</text>
+  <rect x="157.5" y="90.5" width="71" height="51" rx="5" stroke="none" stroke-width="0" fill="#f1f5f7"/>
+  <text x="193" y="125.61" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="31" fill="#4c6374" font-weight="bold">u</text>
+  <rect x="309.5" y="90.5" width="71" height="51" rx="5" stroke="none" stroke-width="0" fill="#ffefe5"/>
+  <text x="345" y="125.61" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="31" fill="#b4431f" font-weight="bold">a</text>
+  <rect x="410.5" y="90.5" width="71" height="51" rx="5" stroke="none" stroke-width="0" fill="#e5f3fa"/>
+  <text x="446" y="125.61" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="31" fill="#065e89" font-weight="bold">b</text>
+  <rect x="511.5" y="90.5" width="71" height="51" rx="5" stroke="none" stroke-width="0" fill="#e5f3fa"/>
+  <text x="547" y="125.61" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="31" fill="#065e89" font-weight="bold">c</text>
+  <rect x="669.5" y="90.5" width="71" height="51" rx="5" stroke="none" stroke-width="0" fill="#f1f5f7"/>
+  <text x="705" y="125.61" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="31" fill="#4c6374" font-weight="bold">y</text>
+  <path d="M235 116L303 116" fill="none" stroke="#d5e0e7" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+  <path d="M589 116L663 116" fill="none" stroke="#d5e0e7" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+  <rect x="56.5" y="173.5" width="71" height="51" rx="5" stroke="none" stroke-width="0" fill="#f1f5f7"/>
+  <text x="92" y="208.61" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="31" fill="#4c6374" font-weight="bold">x</text>
+  <rect x="157.5" y="173.5" width="71" height="51" rx="5" stroke="none" stroke-width="0" fill="#f1f5f7"/>
+  <text x="193" y="208.61" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="31" fill="#4c6374" font-weight="bold">u</text>
+  <rect x="309.5" y="173.5" width="71" height="51" rx="5" stroke="none" stroke-width="0" fill="#e5f3fa"/>
+  <text x="345" y="208.61" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="31" fill="#065e89" font-weight="bold">b</text>
+  <rect x="410.5" y="173.5" width="71" height="51" rx="5" stroke="none" stroke-width="0" fill="#ffefe5"/>
+  <text x="446" y="208.61" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="31" fill="#b4431f" font-weight="bold">a</text>
+  <rect x="511.5" y="173.5" width="71" height="51" rx="5" stroke="none" stroke-width="0" fill="#e5f3fa"/>
+  <text x="547" y="208.61" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="31" fill="#065e89" font-weight="bold">c</text>
+  <rect x="669.5" y="173.5" width="71" height="51" rx="5" stroke="none" stroke-width="0" fill="#f1f5f7"/>
+  <text x="705" y="208.61" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="31" fill="#4c6374" font-weight="bold">y</text>
+  <path d="M235 199L303 199" fill="none" stroke="#d5e0e7" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+  <path d="M589 199L663 199" fill="none" stroke="#d5e0e7" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+  <rect x="56.5" y="256.5" width="71" height="51" rx="5" stroke="none" stroke-width="0" fill="#f1f5f7"/>
+  <text x="92" y="291.61" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="31" fill="#4c6374" font-weight="bold">x</text>
+  <rect x="157.5" y="256.5" width="71" height="51" rx="5" stroke="none" stroke-width="0" fill="#f1f5f7"/>
+  <text x="193" y="291.61" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="31" fill="#4c6374" font-weight="bold">u</text>
+  <rect x="309.5" y="256.5" width="71" height="51" rx="5" stroke="none" stroke-width="0" fill="#e5f3fa"/>
+  <text x="345" y="291.61" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="31" fill="#065e89" font-weight="bold">b</text>
+  <rect x="410.5" y="256.5" width="71" height="51" rx="5" stroke="none" stroke-width="0" fill="#e5f3fa"/>
+  <text x="446" y="291.61" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="31" fill="#065e89" font-weight="bold">c</text>
+  <rect x="511.5" y="256.5" width="71" height="51" rx="5" stroke="none" stroke-width="0" fill="#ffefe5"/>
+  <text x="547" y="291.61" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="31" fill="#b4431f" font-weight="bold">a</text>
+  <rect x="669.5" y="256.5" width="71" height="51" rx="5" stroke="none" stroke-width="0" fill="#f1f5f7"/>
+  <text x="705" y="291.61" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="31" fill="#4c6374" font-weight="bold">y</text>
+  <path d="M235 282L303 282" fill="none" stroke="#d5e0e7" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+  <path d="M589 282L663 282" fill="none" stroke="#d5e0e7" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+  <path d="M269 87L269 314" fill="none" stroke="#b5c9d3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>
+  <path d="M625 87L625 314" fill="none" stroke="#b5c9d3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>
+</svg>

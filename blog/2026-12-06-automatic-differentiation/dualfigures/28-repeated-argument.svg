@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="365" viewBox="0 0 800 365" role="img" aria-labelledby="title desc">
+  <title id="title">One product, two arguments</title>
+  <desc id="desc">The product p is calculated once and returned as the first output. Two argument positions in the instruction for s both refer to p. Adding z to s gives the second output.</desc>
+  <rect x="0" y="0" width="800" height="365" rx="0" stroke="none" stroke-width="1.5" fill="#ffffff"/>
+  <text x="224" y="39.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#172d41">Compute p once</text>
+  <text x="572" y="39.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#172d41">Supply p twice</text>
+  <path d="M24 58L777 58" fill="none" stroke="#d5e0e7" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="21" y="93.5" width="72" height="49" rx="9" stroke="#065e89" stroke-width="1.9" fill="#e5f3fa"/>
+  <text x="57" y="126.37" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="27" fill="#065e89">x</text>
+  <rect x="21" y="202.5" width="72" height="49" rx="9" stroke="#065e89" stroke-width="1.9" fill="#e5f3fa"/>
+  <text x="57" y="235.37" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="27" fill="#065e89">y</text>
+  <rect x="166" y="138.5" width="142" height="67" rx="9" stroke="#006e65" stroke-width="1.9" fill="#e1f3ee"/>
+  <text x="237" y="180.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#006e65">p = xy</text>
+  <rect x="385.5" y="103.5" width="157" height="137" rx="9" stroke="#4c6374" stroke-width="1.9" fill="#ffffff"/>
+  <text x="464" y="180.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#4c6374">×</text>
+  <rect x="632.5" y="138.5" width="151" height="67" rx="9" stroke="#006e65" stroke-width="1.9" fill="#e1f3ee"/>
+  <text x="708" y="180.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#006e65">q = s + z</text>
+  <rect x="667" y="279" width="82" height="48" rx="9" stroke="#065e89" stroke-width="1.9" fill="#e5f3fa"/>
+  <text x="708" y="311.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#065e89">z</text>
+  <path d="M95 118L159.272 156.19" fill="none" stroke="#065e89" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M164 159L157.016 149.22L156.624 154.617L152.071 157.542Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M95 227L159.302 187.86" fill="none" stroke="#065e89" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M164 185L152.087 186.585L156.671 189.461L157.12 194.854Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M309 161 C338 161 343 130 384 130" fill="none" stroke="#006e65" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M384 130L373 125.16L375.42 130L373 134.84Z" fill="#006e65" stroke="#006e65" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M309 183 C338 183 343 214 384 214" fill="none" stroke="#006e65" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M384 214L373 209.16L375.42 214L373 218.84Z" fill="#006e65" stroke="#006e65" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M545 172L624.5 172" fill="none" stroke="#4c6374" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M630 172L619 167.16L621.42 172L619 176.84Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="585" y="154.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#172d41" font-style="italic">s</text>
+  <path d="M708 276L708 213.5" fill="none" stroke="#065e89" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M708 208L703.16 219L708 216.58L712.84 219Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="406" y="113" width="116" height="34" rx="5" stroke="none" stroke-width="1.5" fill="#e1f3ee"/>
+  <text x="464" y="137.13" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="23" fill="#006e65">p</text>
+  <rect x="406" y="197" width="116" height="34" rx="5" stroke="none" stroke-width="1.5" fill="#e1f3ee"/>
+  <text x="464" y="221.13" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="23" fill="#006e65">p</text>
+  <text x="237" y="120.51" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#006e65">First output</text>
+  <text x="708" y="120.51" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#006e65">Second output</text>
+  <text x="239" y="310.51" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#4c6374">p = mul(x, y)</text>
+  <text x="470" y="310.51" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#4c6374">s = mul(p, p)</text>
+</svg>

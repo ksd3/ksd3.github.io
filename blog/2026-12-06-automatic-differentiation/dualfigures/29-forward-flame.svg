@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="458" viewBox="0 0 930 458" role="img" aria-labelledby="title desc">
+  <title id="title">A flame graph of the forward pass</title>
+  <desc id="desc">A flame graph of 5,348 samples from the timing loop. Of these, 5,129 include jvp and 3,880 include run. The four arithmetic functions above run account for six instructions.</desc>
+  <rect x="0" y="0" width="930" height="458" rx="0" stroke="none" stroke-width="1.5" fill="#ffffff"/>
+  <!-- Python 3.10.12, py-spy 0.4.4, requested rate 997 Hz. Two million repetitions in timeit. One sample outside inner excluded. -->
+  <!-- inner 219 -->
+  <!-- inner;jvp 734 -->
+  <!-- inner;jvp;&lt;listcomp&gt; 384 -->
+  <!-- inner;jvp;&lt;listcomp&gt;;__init__ 131 -->
+  <!-- inner;jvp;run 1833 -->
+  <!-- inner;jvp;run;&lt;listcomp&gt; 400 -->
+  <!-- inner;jvp;run;__add__ 182 -->
+  <!-- inner;jvp;run;__add__;__init__ 66 -->
+  <!-- inner;jvp;run;__mul__ 376 -->
+  <!-- inner;jvp;run;__mul__;__init__ 116 -->
+  <!-- inner;jvp;run;exp 182 -->
+  <!-- inner;jvp;run;exp;__init__ 60 -->
+  <!-- inner;jvp;run;sin 510 -->
+  <!-- inner;jvp;run;sin;__init__ 155 -->
+  <text x="22" y="38.44" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="24" fill="#172d41" font-weight="bold">F.jvp(point_F, v_F)</text>
+  <text x="909" y="38.13" text-anchor="end" font-family="Lato, Helvetica, Arial, sans-serif" font-size="23" fill="#4c6374">5,348 samples</text>
+  <path d="M22 58L907 58" fill="none" stroke="#d5e0e7" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="29" y="75" width="20" height="20" rx="3" stroke="#065e89" stroke-width="1.1" fill="#e5f3fa"/>
+  <text x="59" y="91.2" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#172d41">list = &lt;listcomp&gt;</text>
+  <rect x="344" y="75" width="20" height="20" rx="3" stroke="#b4431f" stroke-width="1.1" fill="#b4431f"/>
+  <text x="374" y="91.2" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#172d41">__init__</text>
+  <rect x="545" y="75" width="20" height="20" rx="3" stroke="#d86f2c" stroke-width="1.1" fill="#ffb166"/>
+  <text x="575" y="91.2" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#172d41">+ = __add__</text>
+  <rect x="739" y="75" width="20" height="20" rx="3" stroke="#d86f2c" stroke-width="1.1" fill="#ffb166"/>
+  <text x="769" y="91.2" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#172d41">× = __mul__</text>
+  <g><title>inner in 5,348 samples (100.0%)</title>
+  <rect x="20" y="385" width="890.3" height="54" rx="0" stroke="#da9b4e" stroke-width="1.1" fill="#ffebc7"/>
+  <text x="35" y="419.44" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="24" fill="#452811" font-weight="bold">inner</text>
+  <text x="895.3" y="418.82" text-anchor="end" font-family="Lato, Helvetica, Arial, sans-serif" font-size="22" fill="#452811">5,348</text>
+  </g>
+  <g><title>inner → jvp in 5,129 samples (95.9%)</title>
+  <rect x="20" y="327" width="853.773" height="54" rx="0" stroke="#da9038" stroke-width="1.1" fill="#ffdfab"/>
+  <text x="35" y="361.44" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="24" fill="#452811" font-weight="bold">jvp</text>
+  <text x="858.773" y="360.82" text-anchor="end" font-family="Lato, Helvetica, Arial, sans-serif" font-size="22" fill="#452811">5,129</text>
+  </g>
+  <g><title>inner → jvp → run in 3,880 samples (72.6%)</title>
+  <rect x="20" y="269" width="645.45" height="54" rx="0" stroke="#dc8838" stroke-width="1.1" fill="#fdc984"/>
+  <text x="35" y="303.44" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="24" fill="#452811" font-weight="bold">run</text>
+  <text x="650.45" y="302.82" text-anchor="end" font-family="Lato, Helvetica, Arial, sans-serif" font-size="22" fill="#452811">3,880</text>
+  </g>
+  <g><title>inner → jvp → run → sin in 665 samples (12.4%)</title>
+  <rect x="20" y="211" width="109.216" height="54" rx="0" stroke="#d86f2c" stroke-width="1.1" fill="#ffb166"/>
+  <text x="74.458" y="245.13" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="23" fill="#452811" font-weight="bold">sin</text>
+  </g>
+  <g><title>inner → jvp → run → sin → __init__ in 155 samples (2.9%)</title>
+  <rect x="20" y="153" width="24.153" height="54" rx="0" stroke="#9f3915" stroke-width="1.1" fill="#b4431f"/>
+  </g>
+  <g><title>inner → jvp → run → exp in 242 samples (4.5%)</title>
+  <rect x="130.916" y="211" width="38.664" height="54" rx="0" stroke="#d86f2c" stroke-width="1.1" fill="#ffb166"/>
+  <text x="150.098" y="243.89" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="19" fill="#452811" font-weight="bold">exp</text>
+  </g>
+  <g><title>inner → jvp → run → exp → __init__ in 60 samples (1.1%)</title>
+  <rect x="130.916" y="153" width="8.307" height="54" rx="0" stroke="#9f3915" stroke-width="1.1" fill="#b4431f"/>
+  </g>
+  <g><title>inner → jvp → run → __add__ in 248 samples (4.6%)</title>
+  <rect x="171.28" y="211" width="39.664" height="54" rx="0" stroke="#d86f2c" stroke-width="1.1" fill="#ffb166"/>
+  <text x="190.962" y="246.37" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="27" fill="#452811" font-weight="bold">+</text>
+  </g>
+  <g><title>inner → jvp → run → __add__ → __init__ in 66 samples (1.2%)</title>
+  <rect x="171.28" y="153" width="9.308" height="54" rx="0" stroke="#9f3915" stroke-width="1.1" fill="#b4431f"/>
+  </g>
+  <g><title>inner → jvp → run → __mul__ in 492 samples (9.2%)</title>
+  <rect x="212.644" y="211" width="80.361" height="54" rx="0" stroke="#d86f2c" stroke-width="1.1" fill="#ffb166"/>
+  <text x="252.675" y="246.37" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="27" fill="#452811" font-weight="bold">×</text>
+  </g>
+  <g><title>inner → jvp → run → __mul__ → __init__ in 116 samples (2.2%)</title>
+  <rect x="212.644" y="153" width="17.648" height="54" rx="0" stroke="#9f3915" stroke-width="1.1" fill="#b4431f"/>
+  </g>
+  <g><title>inner → jvp → run → &lt;listcomp&gt; in 400 samples (7.5%)</title>
+  <rect x="294.705" y="211" width="65.017" height="54" rx="0" stroke="#065e89" stroke-width="1.1" fill="#e5f3fa"/>
+  <text x="327.064" y="244.2" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#065e89" font-weight="bold">list</text>
+  </g>
+  <text x="327.064" y="139.13" text-anchor="middle" font-family="Lato, Helvetica, Arial, sans-serif" font-size="23" fill="#065e89" font-weight="bold">400</text>
+  <path d="M327.064 150L327.064 205" fill="none" stroke="#065e89" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M361.422 262 q0 -4 6 -4 H505.936 q6 0 6 -4 q0 4 6 4 H656.45 q6 0 6 4" fill="none" stroke="#4c6374" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="512.436" y="238.13" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#4c6374">1,833 in run itself</text>
+  <g><title>inner → jvp → &lt;listcomp&gt; in 515 samples (9.6%)</title>
+  <rect x="667.15" y="269" width="84.198" height="54" rx="0" stroke="#065e89" stroke-width="1.1" fill="#e5f3fa"/>
+  <text x="709.099" y="302.2" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#065e89" font-weight="bold">list</text>
+  </g>
+  <g><title>inner → jvp → &lt;listcomp&gt; → __init__ in 131 samples (2.4%)</title>
+  <rect x="667.15" y="211" width="20.15" height="54" rx="0" stroke="#9f3915" stroke-width="1.1" fill="#b4431f"/>
+  </g>
+  <text x="717.099" y="221.13" text-anchor="middle" font-family="Lato, Helvetica, Arial, sans-serif" font-size="23" fill="#065e89" font-weight="bold">515</text>
+  <path d="M717.099 232L717.099 263" fill="none" stroke="#065e89" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

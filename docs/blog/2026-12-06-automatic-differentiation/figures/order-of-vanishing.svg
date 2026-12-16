@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="960" height="410" viewBox="0 0 960 410" role="img" aria-labelledby="title desc">
+  <title id="title">Two intersections of a cubic with the same line</title>
+  <desc id="desc">The line 3x minus 2 crosses the cubic x cubed at negative two and is tangent
+    at one. Their difference crosses the axis at its simple root, negative two, and touches
+    the axis at its double root, one.</desc>
+  <defs>
+    <clipPath id="window"><rect x="-216" y="-138" width="396" height="324"/></clipPath>
+    <g id="ticks" text-anchor="middle" font-size="18">
+      <text x="-180">&#8722;2</text>
+      <text x="-90">&#8722;1</text>
+      <text>0</text>
+      <text x="90">1</text>
+      <text x="174" font-style="italic">x</text>
+    </g>
+  </defs>
+  <rect width="960" height="410" fill="white"/>
+  <g font-family="Liberation Serif, Times New Roman, serif" fill="#192531">
+    <g font-size="21">
+      <path d="M126 23h32" stroke="#192531" stroke-width="3.5"/>
+      <path d="M266 23h32" stroke="#c44b15" stroke-width="3" stroke-dasharray="7 4"/>
+      <path d="M619 23h32" stroke="#7048a3" stroke-width="3.5"/>
+      <text x="168" y="29"><tspan font-style="italic">x</tspan>&#179;</text>
+      <text x="308" y="29">3<tspan font-style="italic">x</tspan> &#8722; 2</text>
+      <text x="661" y="29"><tspan font-style="italic">w</tspan>(<tspan font-style="italic">x</tspan>) = (<tspan font-style="italic">x</tspan> &#8722; 1)&#178;(<tspan font-style="italic">x</tspan> + 2)</text>
+    </g>
+    <!-- The two plots share a horizontal scale of 90 pixels per unit. -->
+    <g transform="translate(270 188)" font-size="18">
+      <rect x="-216" y="-138" width="396" height="324" fill="none" stroke="#c9d1da"/>
+      <path d="M-180 -138V186 M-90 -138V186 M90 -138V186
+               M-216 -64H180 M-216 64H180 M-216 128H180" stroke="#e5e9ef"/>
+      <path d="M-216 0H180 M0 -138V186" stroke="#9ba7b5"/>
+      <path d="M-216 128H-180V186" fill="none" stroke="#78b3d2" stroke-dasharray="5 5" stroke-width="1.5"/>
+      <path d="M90 -16V186" stroke="#d89977" stroke-dasharray="5 5" stroke-width="1.5"/>
+      <g text-anchor="end">
+        <text x="-228" y="-58">4</text>
+        <text x="-228" y="6">0</text>
+        <text x="-228" y="70">&#8722;4</text>
+        <text x="-228" y="134">&#8722;8</text>
+      </g>
+      <text x="-236" y="-125" font-style="italic">y</text>
+      <use xlink:href="#ticks" y="211"/>
+      <path d="M-216 221.184C-72 -221.184 72 221.184 216 -221.184" clip-path="url(#window)"
+            fill="none" stroke="#192531" stroke-width="3.5"/>
+      <path d="M-216 147.2L180 -64" stroke="#c44b15" stroke-width="3" stroke-dasharray="7 4"/>
+      <circle cx="-180" cy="128" r="7" fill="#006da8" stroke="white" stroke-width="1.8"/>
+      <circle cx="90" cy="-16" r="7" fill="#c44b15" stroke="white" stroke-width="1.8"/>
+    </g>
+    <g transform="translate(762 212)" font-size="18">
+      <rect x="-216" y="-162" width="396" height="324" fill="none" stroke="#c9d1da"/>
+      <path d="M-180 -162V162 M-90 -162V162 M90 -162V162
+               M-216 -120H180 M-216 -60H180 M-216 60H180 M-216 120H180" stroke="#e5e9ef"/>
+      <path d="M-216 0H180 M0 -162V162" stroke="#9ba7b5"/>
+      <g text-anchor="end">
+        <text x="-228" y="-114">4</text>
+        <text x="-228" y="-54">2</text>
+        <text x="-228" y="6">0</text>
+        <text x="-228" y="66">&#8722;2</text>
+        <text x="-228" y="126">&#8722;4</text>
+      </g>
+      <use xlink:href="#ticks" y="187"/>
+      <path d="M-216 138.72C-84 -489.6 48 276 180 -120" fill="none" stroke="#7048a3" stroke-width="3.5"/>
+      <path d="M-174 9L-152 32" stroke="#006da8" stroke-width="1.5"/>
+      <path d="M90 10V32" stroke="#c44b15" stroke-width="1.5"/>
+      <circle cx="-180" r="7" fill="#006da8" stroke="white" stroke-width="1.8"/>
+      <circle cx="90" r="7" fill="#c44b15" stroke="white" stroke-width="1.8"/>
+      <g text-anchor="middle" font-size="19">
+        <text x="-137" y="50" fill="#006da8">Simple root</text>
+        <text x="90" y="50" fill="#c44b15">Double root</text>
+      </g>
+    </g>
+  </g>
+</svg>

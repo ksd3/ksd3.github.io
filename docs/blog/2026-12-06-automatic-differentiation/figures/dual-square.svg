@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="960" height="626" viewBox="0 0 960 626" role="img" aria-labelledby="title desc">
+  <title id="title">Squaring a dual sine and differentiating sine squared</title>
+  <desc id="desc">Squaring u + v epsilon sends the circle of intermediate values to the ellipse
+    with coordinates w = u squared and m = 2uv. Opposite points on the circle have the same
+    image. The graph of sine squared below has slopes plus or minus one at height one half.</desc>
+  <defs>
+    <marker id="axis" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L10 5 0 10 2.5 5Z" fill="#526579"/>
+    </marker>
+    <path id="direction" d="M-8 -6L9 0 -8 6 -5 0Z"/>
+    <circle id="point" r="7" stroke="white" stroke-width="1.8"/>
+    <!-- One rising half-period in the coordinates (400a/pi, -160 sin^2(a)). -->
+    <g id="rise">
+      <path d="M0 0
+        C11.1111 0 22.2222 -3.7367 33.3333 -10.718
+        C44.4444 -17.6993 55.5556 -27.908 66.6667 -40
+        C77.7778 -52.092 88.8889 -66.0374 100 -80
+        C111.1111 -93.9626 122.2222 -107.908 133.3333 -120
+        C144.4444 -132.092 155.5556 -142.3007 166.6667 -149.282
+        C177.7778 -156.2633 188.8889 -160 200 -160"
+        stroke="currentColor" stroke-width="4" fill="none"/>
+      <path d="M40 -4.6018L160 -155.3982" stroke="#192531" stroke-dasharray="6 5" stroke-width="1.8"/>
+      <use xlink:href="#point" x="100" y="-80" fill="currentColor"/>
+    </g>
+  </defs>
+  <rect width="960" height="626" fill="white"/>
+  <g font-family="Liberation Serif, Times New Roman, serif" fill="#192531">
+    <g font-size="23" text-anchor="middle">
+      <text x="242" y="29"><tspan font-style="italic">u</tspan>&#178; + <tspan font-style="italic">v</tspan>&#178; = 1</text>
+      <text x="732" y="29">(2<tspan font-style="italic">w</tspan> &#8722; 1)&#178; + <tspan font-style="italic">m</tspan>&#178; = 1</text>
+    </g>
+    <g transform="translate(242 174)">
+      <path d="M0 0V-108A108 108 0 0 1 108 0Z M0 0V108A108 108 0 0 1 -108 0Z" fill="#e8f4fb"/>
+      <path d="M0 0H108A108 108 0 0 1 0 108Z M0 0H-108A108 108 0 0 1 0 -108Z" fill="#fff0e8"/>
+      <g stroke="#526579" stroke-width="1.4" marker-end="url(#axis)">
+        <path d="M-142 0H146"/>
+        <path d="M0 136V-132"/>
+      </g>
+      <g stroke-width="1.5" stroke-dasharray="5 5">
+        <path d="M-76.368 76.368L76.368 -76.368" stroke="#78b3d2"/>
+        <path d="M-76.368 -76.368L76.368 76.368" stroke="#d89977"/>
+      </g>
+      <g fill="none" stroke-width="4">
+        <path d="M0 -108A108 108 0 0 1 108 0 M0 108A108 108 0 0 1 -108 0" stroke="#006da8"/>
+        <path d="M108 0A108 108 0 0 1 0 108 M-108 0A108 108 0 0 1 0 -108" stroke="#c44b15"/>
+      </g>
+      <g fill="#006da8">
+        <use xlink:href="#direction" transform="translate(41.33 -99.78) rotate(22.5)"/>
+        <use xlink:href="#direction" transform="translate(-41.33 99.78) rotate(202.5)"/>
+        <use xlink:href="#point" x="76.368" y="-76.368"/>
+        <use xlink:href="#point" x="-76.368" y="76.368"/>
+      </g>
+      <g fill="#c44b15">
+        <use xlink:href="#direction" transform="translate(99.78 41.33) rotate(112.5)"/>
+        <use xlink:href="#direction" transform="translate(-99.78 -41.33) rotate(292.5)"/>
+        <use xlink:href="#point" x="-76.368" y="-76.368"/>
+        <use xlink:href="#point" x="76.368" y="76.368"/>
+      </g>
+      <g font-size="20" font-style="italic">
+        <text x="145" y="-10">u</text>
+        <text x="13" y="-120">v</text>
+        <text x="90" y="-84" fill="#006da8">(s, s)</text>
+        <text x="90" y="97" fill="#c44b15">(s, &#8722;s)</text>
+        <text x="-90" y="97" text-anchor="end" fill="#006da8">(&#8722;s, &#8722;s)</text>
+        <text x="-90" y="-84" text-anchor="end" fill="#c44b15">(&#8722;s, s)</text>
+      </g>
+    </g>
+    <g transform="translate(480 174)" font-size="26" font-style="italic">
+      <text x="-47" y="7">z</text>
+      <path d="M-25 -7V7 M-25 0H27 M19 -7L27 0 19 7" fill="none" stroke="#526579" stroke-width="2"/>
+      <text x="38" y="7">z<tspan font-style="normal">&#178;</tspan></text>
+    </g>
+    <g transform="translate(732 174)">
+      <path d="M-54 0A54 108 0 0 1 54 0" stroke="#006da8" stroke-width="4" fill="#e8f4fb"/>
+      <path d="M54 0A54 108 0 0 1 -54 0" stroke="#c44b15" stroke-width="4" fill="#fff0e8"/>
+      <path d="M0 -108V108" stroke="#8fa3b3" stroke-dasharray="5 5"/>
+      <g stroke="#526579" stroke-width="1.4" marker-end="url(#axis)">
+        <path d="M-124 0H148"/>
+        <path d="M-54 136V-132"/>
+      </g>
+      <use xlink:href="#direction" transform="translate(-38.184 -76.368) rotate(-63.435)" fill="#006da8"/>
+      <use xlink:href="#direction" transform="translate(38.184 76.368) rotate(116.565)" fill="#c44b15"/>
+      <use xlink:href="#point" y="-108" fill="#006da8"/>
+      <use xlink:href="#point" y="108" fill="#c44b15"/>
+      <circle cx="-54" r="4.5"/>
+      <circle cx="54" r="4.5"/>
+      <g font-size="20">
+        <text x="145" y="-10" font-style="italic">w</text>
+        <text x="-79" y="-120" font-style="italic">m</text>
+        <text x="-74" y="22">0</text>
+        <text x="67" y="22">1</text>
+        <text x="23" y="-108" fill="#006da8">(1/2, 1)</text>
+        <text x="23" y="121" fill="#c44b15">(1/2, &#8722;1)</text>
+      </g>
+    </g>
+    <path d="M32 325H928" stroke="#dce4eb" stroke-width="1.5"/>
+    <g font-size="21">
+      <text x="80" y="361"><tspan font-style="italic">w</tspan> = sin&#178; <tspan font-style="italic">a</tspan></text>
+      <path d="M296 354h32" stroke="#006da8" stroke-width="4"/>
+      <text x="338" y="361"><tspan font-style="italic">m</tspan> &gt; 0</text>
+      <path d="M455 354h32" stroke="#c44b15" stroke-width="4"/>
+      <text x="497" y="361"><tspan font-style="italic">m</tspan> &lt; 0</text>
+      <path d="M630 354h32" stroke="#192531" stroke-dasharray="6 5" stroke-width="1.8"/>
+      <text x="672" y="361">Tangents at <tspan font-style="italic">m</tspan> = &#177;1</text>
+    </g>
+    <g transform="translate(80 560)">
+      <rect y="-178" width="800" height="196" fill="none" stroke="#c9d1da"/>
+      <path d="M0 -160H800 M200 -178V18 M400 -178V18 M600 -178V18" stroke="#e2e9ef"/>
+      <path d="M0 -80H800 M100 -80V18 M300 -80V18 M500 -80V18 M700 -80V18"
+            stroke="#97a9ba" stroke-width="1.3" stroke-dasharray="5 5"/>
+      <path d="M0 0H800" stroke="#9ba7b5"/>
+      <use xlink:href="#rise" color="#006da8"/>
+      <use xlink:href="#rise" transform="translate(400 0) scale(-1 1)" color="#c44b15"/>
+      <use xlink:href="#rise" x="400" color="#006da8"/>
+      <use xlink:href="#rise" transform="translate(800 0) scale(-1 1)" color="#c44b15"/>
+      <g text-anchor="end" font-size="18">
+        <text x="-12" y="-154">1</text>
+        <text x="-12" y="-74">1/2</text>
+        <text x="-12" y="6">0</text>
+      </g>
+      <g text-anchor="middle" font-size="18">
+        <text y="44">0</text>
+        <text x="100" y="44">&#960;/4</text>
+        <text x="200" y="44">&#960;/2</text>
+        <text x="300" y="44">3&#960;/4</text>
+        <text x="400" y="44">&#960;</text>
+        <text x="500" y="44">5&#960;/4</text>
+        <text x="600" y="44">3&#960;/2</text>
+        <text x="700" y="44">7&#960;/4</text>
+        <text x="800" y="44">2&#960;</text>
+        <text x="819" y="6" font-style="italic">a</text>
+      </g>
+    </g>
+  </g>
+</svg>

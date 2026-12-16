@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560" role="img" aria-labelledby="title desc">
+  <title id="title">The two derivatives at each pixel</title>
+  <desc id="desc">The derivative of X with respect to each pixel changes sign at column 400. The derivative of Y changes sign at row 500. The marked pixel is in row 100 and column 900.</desc>
+  <rect x="0" y="0" width="800" height="560" rx="0" stroke="none" stroke-width="1.5" fill="#ffffff"/>
+  <text x="205" y="38.37" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="27" fill="#172d41">Change in X</text>
+  <path d="M26 58L384 58" fill="none" stroke="#d5e0e7" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="595" y="38.37" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="27" fill="#172d41">Change in Y</text>
+  <path d="M416 58L774 58" fill="none" stroke="#d5e0e7" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <defs><linearGradient id="dX" x2="100%" y2="0%">
+  <stop offset="0" stop-color="#de8a61"/>
+  <stop offset="0.02" stop-color="#e29168"/>
+  <stop offset="0.04" stop-color="#e6986e"/>
+  <stop offset="0.06" stop-color="#eb9f75"/>
+  <stop offset="0.08" stop-color="#efa67b"/>
+  <stop offset="0.1" stop-color="#f3ad82"/>
+  <stop offset="0.12" stop-color="#f3b28a"/>
+  <stop offset="0.14" stop-color="#f3b792"/>
+  <stop offset="0.16" stop-color="#f4bc9a"/>
+  <stop offset="0.18" stop-color="#f4c1a2"/>
+  <stop offset="0.2" stop-color="#f4c6aa"/>
+  <stop offset="0.22" stop-color="#f4cbb2"/>
+  <stop offset="0.24" stop-color="#f4d0ba"/>
+  <stop offset="0.26" stop-color="#f5d5c1"/>
+  <stop offset="0.28" stop-color="#f5dac9"/>
+  <stop offset="0.3" stop-color="#f5dfd1"/>
+  <stop offset="0.32" stop-color="#f5e4d9"/>
+  <stop offset="0.34" stop-color="#f5e9e1"/>
+  <stop offset="0.36" stop-color="#f6eee9"/>
+  <stop offset="0.38" stop-color="#f6f3f1"/>
+  <stop offset="0.4" stop-color="#f6f8f9"/>
+  <stop offset="0.42" stop-color="#eef4f7"/>
+  <stop offset="0.44" stop-color="#e6f1f4"/>
+  <stop offset="0.46" stop-color="#deedf2"/>
+  <stop offset="0.48" stop-color="#d6eaf0"/>
+  <stop offset="0.501" stop-color="#cee6ee"/>
+  <stop offset="0.521" stop-color="#c6e3eb"/>
+  <stop offset="0.541" stop-color="#bedfe9"/>
+  <stop offset="0.561" stop-color="#b6dce7"/>
+  <stop offset="0.581" stop-color="#aed8e5"/>
+  <stop offset="0.601" stop-color="#a6d5e2"/>
+  <stop offset="0.621" stop-color="#9ed1e0"/>
+  <stop offset="0.641" stop-color="#96cede"/>
+  <stop offset="0.661" stop-color="#8ecadc"/>
+  <stop offset="0.681" stop-color="#86c7d9"/>
+  <stop offset="0.701" stop-color="#7ec3d7"/>
+  <stop offset="0.721" stop-color="#76bcd2"/>
+  <stop offset="0.741" stop-color="#6eb6cd"/>
+  <stop offset="0.761" stop-color="#66afc7"/>
+  <stop offset="0.781" stop-color="#5ea8c2"/>
+  <stop offset="0.801" stop-color="#56a1bd"/>
+  <stop offset="0.821" stop-color="#4e9bb8"/>
+  <stop offset="0.841" stop-color="#4694b3"/>
+  <stop offset="0.861" stop-color="#3e8dad"/>
+  <stop offset="0.881" stop-color="#3686a8"/>
+  <stop offset="0.901" stop-color="#2e80a3"/>
+  <stop offset="0.921" stop-color="#26799e"/>
+  <stop offset="0.941" stop-color="#1e7299"/>
+  <stop offset="0.961" stop-color="#166b93"/>
+  <stop offset="0.981" stop-color="#0e658e"/>
+  <stop offset="1" stop-color="#065e89"/>
+  </linearGradient></defs>
+  <rect x="64" y="91" width="300" height="300" rx="0" stroke="none" stroke-width="1.5" fill="url(#dX)"/>
+  <path d="M64.15 391L64.15 396" fill="none" stroke="#4c6374" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="64.15" y="417.2" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="20" fill="#4c6374">0</text>
+  <path d="M59 91.15L64 91.15" fill="none" stroke="#4c6374" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="53" y="97.35" text-anchor="end" font-family="Liberation Serif, Times New Roman, serif" font-size="20" fill="#4c6374">0</text>
+  <path d="M214.15 391L214.15 396" fill="none" stroke="#4c6374" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="214.15" y="417.2" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="20" fill="#4c6374">500</text>
+  <path d="M59 241.15L64 241.15" fill="none" stroke="#4c6374" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="53" y="247.35" text-anchor="end" font-family="Liberation Serif, Times New Roman, serif" font-size="20" fill="#4c6374">500</text>
+  <path d="M363.85 391L363.85 396" fill="none" stroke="#4c6374" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="363.85" y="417.2" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="20" fill="#4c6374">999</text>
+  <path d="M59 390.85L64 390.85" fill="none" stroke="#4c6374" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="53" y="397.05" text-anchor="end" font-family="Liberation Serif, Times New Roman, serif" font-size="20" fill="#4c6374">999</text>
+  <rect x="64" y="91" width="300" height="300" rx="0" stroke="#4c6374" stroke-width="1.35" fill="none"/>
+  <path d="M184.15 91L184.15 391" fill="none" stroke="#4c6374" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+  <rect x="160.15" y="100" width="48" height="30" rx="3" stroke="none" stroke-width="1.5" fill="#f6f8f9"/>
+  <text x="184.15" y="122.51" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#172d41">400</text>
+  <circle cx="334.15" cy="121.15" r="7.5" fill="#172d41" stroke="#ffffff" stroke-width="2.5"/>
+  <text x="209" y="457.44" text-anchor="end" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#172d41">At (900, 100)</text>
+  <text x="228" y="457.44" text-anchor="start" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#065e89" font-weight="bold">+0.125</text>
+  <defs><linearGradient id="dY" x2="0%" y2="100%">
+  <stop offset="0" stop-color="#c96640"/>
+  <stop offset="0.02" stop-color="#cd6d47"/>
+  <stop offset="0.04" stop-color="#d1744d"/>
+  <stop offset="0.06" stop-color="#d67c54"/>
+  <stop offset="0.08" stop-color="#da835a"/>
+  <stop offset="0.1" stop-color="#de8a61"/>
+  <stop offset="0.12" stop-color="#e29168"/>
+  <stop offset="0.14" stop-color="#e6986e"/>
+  <stop offset="0.16" stop-color="#eb9f75"/>
+  <stop offset="0.18" stop-color="#efa67b"/>
+  <stop offset="0.2" stop-color="#f3ad82"/>
+  <stop offset="0.22" stop-color="#f3b28a"/>
+  <stop offset="0.24" stop-color="#f3b792"/>
+  <stop offset="0.26" stop-color="#f4bc9a"/>
+  <stop offset="0.28" stop-color="#f4c1a2"/>
+  <stop offset="0.3" stop-color="#f4c6aa"/>
+  <stop offset="0.32" stop-color="#f4cbb2"/>
+  <stop offset="0.34" stop-color="#f4d0ba"/>
+  <stop offset="0.36" stop-color="#f5d5c1"/>
+  <stop offset="0.38" stop-color="#f5dac9"/>
+  <stop offset="0.4" stop-color="#f5dfd1"/>
+  <stop offset="0.42" stop-color="#f5e4d9"/>
+  <stop offset="0.44" stop-color="#f5e9e1"/>
+  <stop offset="0.46" stop-color="#f6eee9"/>
+  <stop offset="0.48" stop-color="#f6f3f1"/>
+  <stop offset="0.501" stop-color="#f6f8f9"/>
+  <stop offset="0.521" stop-color="#eef4f7"/>
+  <stop offset="0.541" stop-color="#e6f1f4"/>
+  <stop offset="0.561" stop-color="#deedf2"/>
+  <stop offset="0.581" stop-color="#d6eaf0"/>
+  <stop offset="0.601" stop-color="#cee6ee"/>
+  <stop offset="0.621" stop-color="#c6e3eb"/>
+  <stop offset="0.641" stop-color="#bedfe9"/>
+  <stop offset="0.661" stop-color="#b6dce7"/>
+  <stop offset="0.681" stop-color="#aed8e5"/>
+  <stop offset="0.701" stop-color="#a6d5e2"/>
+  <stop offset="0.721" stop-color="#9ed1e0"/>
+  <stop offset="0.741" stop-color="#96cede"/>
+  <stop offset="0.761" stop-color="#8ecadc"/>
+  <stop offset="0.781" stop-color="#86c7d9"/>
+  <stop offset="0.801" stop-color="#7ec3d7"/>
+  <stop offset="0.821" stop-color="#76bcd2"/>
+  <stop offset="0.841" stop-color="#6eb6cd"/>
+  <stop offset="0.861" stop-color="#66afc7"/>
+  <stop offset="0.881" stop-color="#5ea8c2"/>
+  <stop offset="0.901" stop-color="#56a1bd"/>
+  <stop offset="0.921" stop-color="#4e9bb8"/>
+  <stop offset="0.941" stop-color="#4694b3"/>
+  <stop offset="0.961" stop-color="#3e8dad"/>
+  <stop offset="0.981" stop-color="#3686a8"/>
+  <stop offset="1" stop-color="#2e80a3"/>
+  </linearGradient></defs>
+  <rect x="454" y="91" width="300" height="300" rx="0" stroke="none" stroke-width="1.5" fill="url(#dY)"/>
+  <path d="M454.15 391L454.15 396" fill="none" stroke="#4c6374" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="454.15" y="417.2" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="20" fill="#4c6374">0</text>
+  <path d="M449 91.15L454 91.15" fill="none" stroke="#4c6374" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="443" y="97.35" text-anchor="end" font-family="Liberation Serif, Times New Roman, serif" font-size="20" fill="#4c6374">0</text>
+  <path d="M604.15 391L604.15 396" fill="none" stroke="#4c6374" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="604.15" y="417.2" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="20" fill="#4c6374">500</text>
+  <path d="M449 241.15L454 241.15" fill="none" stroke="#4c6374" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="443" y="247.35" text-anchor="end" font-family="Liberation Serif, Times New Roman, serif" font-size="20" fill="#4c6374">500</text>
+  <path d="M753.85 391L753.85 396" fill="none" stroke="#4c6374" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="753.85" y="417.2" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="20" fill="#4c6374">999</text>
+  <path d="M449 390.85L454 390.85" fill="none" stroke="#4c6374" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="443" y="397.05" text-anchor="end" font-family="Liberation Serif, Times New Roman, serif" font-size="20" fill="#4c6374">999</text>
+  <rect x="454" y="91" width="300" height="300" rx="0" stroke="#4c6374" stroke-width="1.35" fill="none"/>
+  <path d="M454 241.15L754 241.15" fill="none" stroke="#4c6374" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+  <rect x="688" y="226.15" width="57" height="30" rx="3" stroke="none" stroke-width="1.5" fill="#f6f8f9"/>
+  <text x="716" y="247.66" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#172d41">500</text>
+  <circle cx="724.15" cy="121.15" r="7.5" fill="#172d41" stroke="#ffffff" stroke-width="2.5"/>
+  <text x="599" y="457.44" text-anchor="end" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#172d41">At (900, 100)</text>
+  <text x="618" y="457.44" text-anchor="start" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#b4431f" font-weight="bold">−0.100</text>
+  <defs><linearGradient id="scale" x2="100%" y2="0%">
+  <stop offset="0" stop-color="#b4431f"/>
+  <stop offset="0.05" stop-color="#c15833"/>
+  <stop offset="0.1" stop-color="#cd6d47"/>
+  <stop offset="0.15" stop-color="#da835a"/>
+  <stop offset="0.2" stop-color="#e6986e"/>
+  <stop offset="0.25" stop-color="#f3ad82"/>
+  <stop offset="0.3" stop-color="#f4bc9a"/>
+  <stop offset="0.35" stop-color="#f4cbb2"/>
+  <stop offset="0.4" stop-color="#f5dac9"/>
+  <stop offset="0.45" stop-color="#f5e9e1"/>
+  <stop offset="0.5" stop-color="#f6f8f9"/>
+  <stop offset="0.55" stop-color="#deedf2"/>
+  <stop offset="0.6" stop-color="#c6e3eb"/>
+  <stop offset="0.65" stop-color="#aed8e5"/>
+  <stop offset="0.7" stop-color="#96cede"/>
+  <stop offset="0.75" stop-color="#7ec3d7"/>
+  <stop offset="0.8" stop-color="#66afc7"/>
+  <stop offset="0.85" stop-color="#4e9bb8"/>
+  <stop offset="0.9" stop-color="#3686a8"/>
+  <stop offset="0.95" stop-color="#1e7299"/>
+  <stop offset="1" stop-color="#065e89"/>
+  </linearGradient></defs>
+  <rect x="109" y="484" width="582" height="13" rx="0" stroke="#b5c9d3" stroke-width="1" fill="url(#scale)"/>
+  <path d="M109 497L109 503" fill="none" stroke="#4c6374" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="109" y="524.51" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#4c6374">−0.15</text>
+  <path d="M254.5 497L254.5 503" fill="none" stroke="#4c6374" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="254.5" y="524.51" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#4c6374">−0.075</text>
+  <path d="M400 497L400 503" fill="none" stroke="#4c6374" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="400" y="524.51" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#4c6374">0</text>
+  <path d="M545.5 497L545.5 503" fill="none" stroke="#4c6374" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="545.5" y="524.51" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#4c6374">+0.075</text>
+  <path d="M691 497L691 503" fill="none" stroke="#4c6374" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="691" y="524.51" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#4c6374">+0.15</text>
+  <text x="400" y="551.51" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#4c6374">Pixels per unit of light</text>
+</svg>

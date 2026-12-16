@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="407" viewBox="0 0 800 407" role="img" aria-labelledby="title desc">
+  <title id="title">When does the name square become available?</title>
+  <desc id="desc">Both programs start by defining myfunc2. When square is defined before myfunc2 is called, the lookup succeeds and 49 is returned. Moving the call one statement earlier makes the lookup fail with NameError.</desc>
+  <rect x="0" y="0" width="800" height="407" rx="0" stroke="none" stroke-width="1.5" fill="#ffffff"/>
+  <text x="400" y="36" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="24" fill="#172d41" font-weight="bold">def myfunc2(x): …</text>
+  <path d="M400 54L400 66" fill="none" stroke="#4c6374" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M400 66L203 66" fill="none" stroke="#4c6374" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M203 66L203 91" fill="none" stroke="#4c6374" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M203 96L207.4 86L203 88.2L198.6 86Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="203" y="122" text-anchor="middle" font-family="Lato, Helvetica, Arial, sans-serif" font-size="22" fill="#065e89" font-weight="bold">Define square first</text>
+  <text x="203" y="164" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="22" fill="#172d41">def square(x): …</text>
+  <text x="203" y="202" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="22" fill="#172d41">result = myfunc2(2)</text>
+  <path d="M203 218L203 243" fill="none" stroke="#065e89" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M203 248L207.4 238L203 240.2L198.6 238Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="22" y="259" width="362" height="65" rx="0" stroke="none" stroke-width="1.5" fill="#e5f3fa"/>
+  <text x="203" y="285" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#065e89" font-weight="bold">square</text>
+  <text x="203" y="311" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#065e89" font-style="italic">in the global namespace</text>
+  <path d="M203 326L203 348" fill="none" stroke="#065e89" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M203 353L207.4 343L203 345.2L198.6 343Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="203" y="386" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="25" fill="#065e89" font-weight="bold">result = 49</text>
+  <path d="M400 66L597 66" fill="none" stroke="#4c6374" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M597 66L597 91" fill="none" stroke="#4c6374" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M597 96L601.4 86L597 88.2L592.6 86Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="597" y="122" text-anchor="middle" font-family="Lato, Helvetica, Arial, sans-serif" font-size="22" fill="#b4431f" font-weight="bold">Call myfunc2 first</text>
+  <text x="597" y="164" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="22" fill="#172d41">result = myfunc2(2)</text>
+  <text x="597" y="202" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="22" fill="#70808e">def square(x): …</text>
+  <path d="M477 195L717 195" fill="none" stroke="#74808b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M597 218L597 243" fill="none" stroke="#b4431f" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M597 248L601.4 238L597 240.2L592.6 238Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="416" y="259" width="362" height="65" rx="0" stroke="none" stroke-width="1.5" fill="#ffefe5"/>
+  <text x="597" y="285" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#b4431f" font-weight="bold">square</text>
+  <text x="597" y="311" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#b4431f" font-style="italic">still undefined</text>
+  <path d="M597 326L597 348" fill="none" stroke="#b4431f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M597 353L601.4 343L597 345.2L592.6 343Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="597" y="386" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="25" fill="#b4431f" font-weight="bold">NameError</text>
+  <path d="M400 103L400 393" fill="none" stroke="#d5e0e7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

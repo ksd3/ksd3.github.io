@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="960" height="372" viewBox="0 0 960 372" role="img" aria-labelledby="title desc">
+  <title id="title">Polynomial expressions and their coefficient words</title>
+  <desc id="desc">The tree for x times the sum of x and one has multiplication at its root.
+    The trees for x squared plus one and x squared plus x have addition at their roots.
+    The first and third yield coefficients 0, 1, 1. The middle tree yields 1, 0, 1.</desc>
+  <defs>
+    <g id="branches" stroke="#8ba3b6" stroke-width="2" fill="none">
+      <path d="M-88 218L-18 80 44 149 M0 218L44 149 88 218"/>
+    </g>
+    <g id="sum">
+      <circle r="18" fill="#192531"/>
+      <path d="M-8 0H8 M0 -8V8" stroke="white" stroke-width="2.4"/>
+    </g>
+    <g id="product">
+      <circle r="18" fill="#192531"/>
+      <circle r="3.2" fill="white"/>
+    </g>
+    <g id="variable">
+      <circle r="19" fill="#e8f4fb" stroke="#006da8" stroke-width="1.8"/>
+      <text y="7" font-style="italic" font-size="26" fill="#006da8">x</text>
+    </g>
+    <g id="constant">
+      <circle r="19" fill="#fff1e9" stroke="#c44b15" stroke-width="1.8"/>
+      <text y="8" font-size="24" fill="#c44b15">1</text>
+    </g>
+    <g id="word">
+      <g font-size="19" fill="#526579">
+        <text x="-58" y="281">1</text>
+        <text y="281" font-style="italic">x</text>
+        <text x="58" y="281"><tspan font-style="italic">x</tspan>&#178;</text>
+      </g>
+      <rect x="-87" y="294" width="174" height="48" fill="#f4f8fc" stroke="#8ba3b6" stroke-width="1.5"/>
+      <path d="M-29 294V342 M29 294V342" stroke="#8ba3b6" stroke-width="1.5"/>
+    </g>
+  </defs>
+  <rect width="960" height="372" fill="white"/>
+  <path d="M320 14V354 M640 14V354" stroke="#dce4eb" stroke-width="1.5"/>
+  <g font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#192531" text-anchor="middle">
+    <g transform="translate(160 0)">
+      <text y="32"><tspan font-style="italic">P</tspan> = (<tspan font-style="italic">x</tspan> &#183; (<tspan font-style="italic">x</tspan> + 1))</text>
+      <use xlink:href="#branches"/>
+      <use xlink:href="#product" x="-18" y="80"/>
+      <use xlink:href="#sum" x="44" y="149"/>
+      <use xlink:href="#variable" x="-88" y="218"/>
+      <use xlink:href="#variable" y="218"/>
+      <use xlink:href="#constant" x="88" y="218"/>
+      <use xlink:href="#word"/>
+      <text x="-58" y="326">0</text>
+      <text y="326">1</text>
+      <text x="58" y="326">1</text>
+    </g>
+    <g transform="translate(480 0)">
+      <text y="32"><tspan font-style="italic">Q</tspan> = ((<tspan font-style="italic">x</tspan> &#183; <tspan font-style="italic">x</tspan>) + 1)</text>
+      <use xlink:href="#branches" transform="scale(-1 1)"/>
+      <use xlink:href="#sum" x="18" y="80"/>
+      <use xlink:href="#product" x="-44" y="149"/>
+      <use xlink:href="#variable" x="-88" y="218"/>
+      <use xlink:href="#variable" y="218"/>
+      <use xlink:href="#constant" x="88" y="218"/>
+      <use xlink:href="#word"/>
+      <text x="-58" y="326">1</text>
+      <text y="326">0</text>
+      <text x="58" y="326">1</text>
+    </g>
+    <g transform="translate(800 0)">
+      <text y="32"><tspan font-style="italic">R</tspan> = ((<tspan font-style="italic">x</tspan> &#183; <tspan font-style="italic">x</tspan>) + <tspan font-style="italic">x</tspan>)</text>
+      <use xlink:href="#branches" transform="scale(-1 1)"/>
+      <use xlink:href="#sum" x="18" y="80"/>
+      <use xlink:href="#product" x="-44" y="149"/>
+      <use xlink:href="#variable" x="-88" y="218"/>
+      <use xlink:href="#variable" y="218"/>
+      <use xlink:href="#variable" x="88" y="218"/>
+      <use xlink:href="#word"/>
+      <text x="-58" y="326">0</text>
+      <text y="326">1</text>
+      <text x="58" y="326">1</text>
+    </g>
+  </g>
+</svg>

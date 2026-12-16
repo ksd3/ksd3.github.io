@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="960" height="612" viewBox="0 0 960 612" role="img" aria-labelledby="title desc">
+  <title id="title">First-order and second-order magnification of the two products</title>
+  <desc id="desc">For successively smaller delta, x equals delta times t. When the height
+    difference from one is divided by delta, both graphs flatten. When it is divided by
+    delta squared, the blue graph flattens and the orange graph approaches minus 2t squared.</desc>
+  <defs>
+    <g id="horizontal" font-size="17" text-anchor="middle" fill="#394858">
+      <text x="-120">&#8722;1</text>
+      <text>0</text>
+      <text x="120">1</text>
+    </g>
+    <g id="top">
+      <rect x="-120" y="-48" width="240" height="180" fill="#fcfdff" stroke="#c9d1da"/>
+      <path d="M-60 -48V132 M60 -48V132 M-120 96H120" stroke="#e2e9ef"/>
+      <path d="M0 -48V132 M-120 0H120" stroke="#9baebe" stroke-width="1.3"/>
+      <text x="106" y="-11" font-size="19" font-style="italic">t</text>
+      <use xlink:href="#horizontal" y="154"/>
+    </g>
+    <g id="bottom">
+      <rect x="-120" y="-48" width="240" height="240" fill="#fcfdff" stroke="#c9d1da"/>
+      <path d="M-60 -48V192 M60 -48V192 M-120 72H120 M-120 144H120" stroke="#e2e9ef"/>
+      <path d="M0 -48V192 M-120 0H120" stroke="#9baebe" stroke-width="1.3"/>
+      <text x="106" y="-11" font-size="19" font-style="italic">t</text>
+      <use xlink:href="#horizontal" y="215"/>
+    </g>
+    <path id="limit" d="M-120 144Q0 -144 120 144" fill="none" stroke="#192531" stroke-width="1.8" stroke-dasharray="5 5"/>
+    <circle id="point" r="4.5" fill="#192531" stroke="white" stroke-width="1.4"/>
+  </defs>
+  <rect width="960" height="612" fill="white"/>
+  <g font-family="Liberation Serif, Times New Roman, serif" fill="#192531">
+    <g font-size="21">
+      <path d="M112 23h33" stroke="#006da8" stroke-width="3.5"/>
+      <text x="155" y="29"><tspan font-style="italic">F</tspan>(<tspan font-style="italic">x</tspan>) = 1 &#8722; <tspan font-style="italic">x</tspan>&#179;</text>
+      <path d="M349 23h33" stroke="#c44b15" stroke-width="3.5"/>
+      <text x="392" y="29"><tspan font-style="italic">G</tspan>(<tspan font-style="italic">x</tspan>) = 1 &#8722; 2<tspan font-style="italic">x</tspan>&#178; + <tspan font-style="italic">x</tspan>&#179;</text>
+      <path d="M650 23h33" stroke="#192531" stroke-width="1.8" stroke-dasharray="5 5"/>
+      <text x="693" y="29">Limit: &#8722;2<tspan font-style="italic">t</tspan>&#178;</text>
+    </g>
+    <g text-anchor="middle" font-size="21">
+      <text x="294" y="73"><tspan font-style="italic">&#948;</tspan> = 1/2</text>
+      <text x="558" y="73"><tspan font-style="italic">&#948;</tspan> = 1/8</text>
+      <text x="822" y="73"><tspan font-style="italic">&#948;</tspan> = 1/32</text>
+      <text x="69" y="147">First order</text>
+      <text x="69" y="193"><tspan font-style="italic">y</tspan> &#8722; 1</text>
+      <path d="M41 201H97 M41 454H97" stroke="#192531" stroke-width="1.3"/>
+      <text x="69" y="224" font-style="italic">&#948;</text>
+      <text x="69" y="400">Second order</text>
+      <text x="69" y="446"><tspan font-style="italic">y</tspan> &#8722; 1</text>
+      <text x="69" y="477"><tspan font-style="italic">&#948;</tspan>&#178;</text>
+    </g>
+    <g text-anchor="end" font-size="17" fill="#394858">
+      <text x="162" y="144">0</text>
+      <text x="162" y="240">&#8722;1</text>
+      <text x="162" y="384">0</text>
+      <text x="162" y="456">&#8722;1</text>
+      <text x="162" y="528">&#8722;2</text>
+    </g>
+    <!-- Each panel uses 120 pixels per unit of t. The two vertical scales are 96 and 72. -->
+    <g transform="translate(294 138)">
+      <use xlink:href="#top"/>
+      <path d="M-120 -24C-40 24 40 -24 120 24" stroke="#006da8" stroke-width="3.5" fill="none"/>
+      <path d="M-120 120C-40 -56 40 -8 120 72" stroke="#c44b15" stroke-width="3.5" fill="none"/>
+      <use xlink:href="#point"/>
+    </g>
+    <g transform="translate(558 138)">
+      <use xlink:href="#top"/>
+      <path d="M-120 -1.5C-40 1.5 40 -1.5 120 1.5" stroke="#006da8" stroke-width="3.5" fill="none"/>
+      <path d="M-120 25.5C-40 -9.5 40 -6.5 120 22.5" stroke="#c44b15" stroke-width="3.5" fill="none"/>
+      <use xlink:href="#point"/>
+    </g>
+    <g transform="translate(822 138)">
+      <use xlink:href="#top"/>
+      <path d="M-120 -.09375C-40 .09375 40 -.09375 120 .09375" stroke="#006da8" stroke-width="3.5" fill="none"/>
+      <path d="M-120 6.09375C-40 -2.09375 40 -1.90625 120 5.90625" stroke="#c44b15" stroke-width="3.5" fill="none"/>
+      <use xlink:href="#point"/>
+    </g>
+    <g transform="translate(294 378)">
+      <use xlink:href="#bottom"/>
+      <path d="M-120 -36C-40 36 40 -36 120 36" stroke="#006da8" stroke-width="3.5" fill="none"/>
+      <path d="M-120 180C-40 -84 40 -12 120 108" stroke="#c44b15" stroke-width="3.5" fill="none"/>
+      <use xlink:href="#limit"/>
+      <use xlink:href="#point"/>
+    </g>
+    <g transform="translate(558 378)">
+      <use xlink:href="#bottom"/>
+      <path d="M-120 -9C-40 9 40 -9 120 9" stroke="#006da8" stroke-width="3.5" fill="none"/>
+      <path d="M-120 153C-40 -57 40 -39 120 135" stroke="#c44b15" stroke-width="3.5" fill="none"/>
+      <use xlink:href="#limit"/>
+      <use xlink:href="#point"/>
+    </g>
+    <g transform="translate(822 378)">
+      <use xlink:href="#bottom"/>
+      <path d="M-120 -2.25C-40 2.25 40 -2.25 120 2.25" stroke="#006da8" stroke-width="3.5" fill="none"/>
+      <path d="M-120 146.25C-40 -50.25 40 -45.75 120 141.75" stroke="#c44b15" stroke-width="3.5" fill="none"/>
+      <use xlink:href="#limit"/>
+      <use xlink:href="#point"/>
+    </g>
+  </g>
+</svg>

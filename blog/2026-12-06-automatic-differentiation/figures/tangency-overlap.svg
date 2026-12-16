@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="366" viewBox="0 0 960 366"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Tangency somewhere is not transitive</title>
+  <desc id="desc">The parabola q is tangent to the line p at negative one and to r at one.
+    The lines cross at (0,-1) and are not tangent to each other. Among p, q, and r,
+    only q belongs to both sets of curves sharing its tangents at these points.</desc>
+  <defs>
+    <clipPath id="plot"><rect x="-196" y="-170" width="392" height="272"/></clipPath>
+    <clipPath id="left-set"><circle cx="651" cy="187" r="130"/></clipPath>
+  </defs>
+  <rect width="960" height="366" fill="white"/>
+  <g font-family="Liberation Serif, Times New Roman, serif" fill="#192531">
+    <g font-size="21">
+      <path d="M83 23h35" stroke="#006da8" stroke-width="3"/>
+      <path d="M209 23h35" stroke="#192531" stroke-width="3.5"/>
+      <path d="M335 23h35" stroke="#c44b15" stroke-width="3"/>
+      <g font-style="italic">
+        <text x="127" y="29">p(x)</text>
+        <text x="253" y="29">q(x)</text>
+        <text x="379" y="29">r(x)</text>
+      </g>
+      <text x="729" y="29" text-anchor="middle">Same tangent as <tspan font-style="italic">q</tspan></text>
+    </g>
+    <!-- Graph coordinates are (112x, -68y) relative to the origin. -->
+    <g transform="translate(252 221)" font-size="18">
+      <rect x="-196" y="-170" width="392" height="272" fill="none" stroke="#c9d1da"/>
+      <path d="M-196 -136H196 M-196 -68H196 M-196 68H196 M-112 -170V102 M112 -170V102"
+            fill="none" stroke="#e5e9ef"/>
+      <path d="M-196 0H196 M0 -170V102" stroke="#9ba7b5"/>
+      <path d="M-112 0V-68H112V0" stroke="#8fa3b3" stroke-dasharray="5 5" fill="none"/>
+      <g text-anchor="end">
+        <text x="-207" y="-130">2</text>
+        <text x="-207" y="-62">1</text>
+        <text x="-207" y="6">0</text>
+        <text x="-207" y="74">&#8722;1</text>
+      </g>
+      <g text-anchor="middle">
+        <text x="-112" y="127">&#8722;1</text>
+        <text x="0" y="127">0</text>
+        <text x="112" y="127">1</text>
+      </g>
+      <text x="188" y="127" font-style="italic">x</text>
+      <text x="-217" y="-161" font-style="italic">y</text>
+      <g clip-path="url(#plot)" fill="none">
+        <path d="M-196 -170L28 102" stroke="#006da8" stroke-width="3"/>
+        <path d="M-28 102L196 -170" stroke="#c44b15" stroke-width="3"/>
+        <path d="M-196 -208.25Q0 208.25 196 -208.25" stroke="#192531" stroke-width="3.5"/>
+      </g>
+      <circle cx="-112" cy="-68" r="6.5" fill="#006da8" stroke="white" stroke-width="1.5"/>
+      <circle cx="112" cy="-68" r="6.5" fill="#c44b15" stroke="white" stroke-width="1.5"/>
+    </g>
+    <circle cx="651" cy="187" r="130" fill="#eaf5fb"/>
+    <circle cx="807" cy="187" r="130" fill="#fff2ea"/>
+    <circle cx="807" cy="187" r="130" fill="#efeff6" clip-path="url(#left-set)"/>
+    <g fill="none" stroke-width="2">
+      <circle cx="651" cy="187" r="130" stroke="#006da8"/>
+      <circle cx="807" cy="187" r="130" stroke="#c44b15"/>
+    </g>
+    <g text-anchor="middle" font-size="22">
+      <text x="626" y="111" fill="#006da8"><tspan font-style="italic">x</tspan> = &#8722;1</text>
+      <text x="832" y="111" fill="#c44b15"><tspan font-style="italic">x</tspan> = 1</text>
+      <g fill="none" stroke-linecap="round" stroke-width="3.5">
+        <path d="M566 151L632 217" stroke="#006da8"/>
+        <path d="M696 154Q729 260 762 154" stroke="#192531"/>
+        <path d="M826 217L892 151" stroke="#c44b15"/>
+      </g>
+      <g font-style="italic" font-size="26">
+        <text x="599" y="256" fill="#006da8">p</text>
+        <text x="729" y="256">q</text>
+        <text x="859" y="256" fill="#c44b15">r</text>
+      </g>
+    </g>
+  </g>
+</svg>

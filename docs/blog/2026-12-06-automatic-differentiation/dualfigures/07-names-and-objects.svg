@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="293" viewBox="0 0 800 293" role="img" aria-labelledby="title desc">
+  <title id="title">Reassigning a name leaves the function intact</title>
+  <desc id="desc">After f = square, both f and square refer to a single function. After f = 7, only the binding of f has changed. The name square still refers to the original function.</desc>
+  <rect x="0" y="0" width="800" height="293" rx="0" stroke="none" stroke-width="1.5" fill="#ffffff"/>
+  <path d="M400 20L400 271" fill="none" stroke="#d5e0e7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="200" y="42" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="25" fill="#172d41" font-weight="bold">f = square</text>
+  <path d="M27 61L373 61" fill="none" stroke="#d5e0e7" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="113" y="111" text-anchor="end" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#065e89">square</text>
+  <text x="113" y="198" text-anchor="end" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="23" fill="#b4431f">f</text>
+  <rect x="195" y="78" width="180" height="73" rx="4" stroke="#065e89" stroke-width="1.6" fill="#e5f3fa"/>
+  <text x="285" y="105" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#065e89" font-style="italic">function</text>
+  <text x="285" y="135" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="23" fill="#172d41">square</text>
+  <circle cx="128" cy="104" r="4.4" fill="#065e89" stroke="none" stroke-width="1.5"/>
+  <circle cx="128" cy="191" r="4.4" fill="#b4431f" stroke="none" stroke-width="1.5"/>
+  <path d="M128 104L185 104" fill="none" stroke="#065e89" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M190 104L180 99.6L182.2 104L180 108.4Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M128 191 C159 191 153 129 190 129" fill="none" stroke="#b4431f" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M190 129L180 124.6L182.2 129L180 133.4Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="200" y="258" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#4c6374">f is square</text>
+  <text x="600" y="42" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="25" fill="#172d41" font-weight="bold">f = 7</text>
+  <path d="M427 61L773 61" fill="none" stroke="#d5e0e7" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="513" y="111" text-anchor="end" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#065e89">square</text>
+  <text x="513" y="198" text-anchor="end" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="23" fill="#b4431f">f</text>
+  <rect x="595" y="78" width="180" height="73" rx="4" stroke="#065e89" stroke-width="1.6" fill="#e5f3fa"/>
+  <text x="685" y="105" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#065e89" font-style="italic">function</text>
+  <text x="685" y="135" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="23" fill="#172d41">square</text>
+  <circle cx="528" cy="104" r="4.4" fill="#065e89" stroke="none" stroke-width="1.5"/>
+  <circle cx="528" cy="191" r="4.4" fill="#b4431f" stroke="none" stroke-width="1.5"/>
+  <path d="M528 104L585 104" fill="none" stroke="#065e89" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M590 104L580 99.6L582.2 104L580 108.4Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="595" y="163" width="180" height="57" rx="4" stroke="#b4431f" stroke-width="1.6" fill="#ffefe5"/>
+  <text x="685" y="200" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#b4431f">integer  7</text>
+  <path d="M528 191L585 191" fill="none" stroke="#b4431f" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M590 191L580 186.6L582.2 191L580 195.4Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="600" y="258" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#4c6374">square(7) == 49</text>
+</svg>

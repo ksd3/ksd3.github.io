@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="438" viewBox="0 0 800 438" role="img" aria-labelledby="title desc">
+  <title id="title">Where did we get the second p?</title>
+  <desc id="desc">Copying p gives both argument places of the multiplication the value 6. On the way back each place contributes −6. The two copies contribute −12, to which we add 2 from the direct use of p.</desc>
+  <rect x="0" y="0" width="800" height="438" rx="0" stroke="none" stroke-width="1.5" fill="#ffffff"/>
+  <text x="400" y="37.99" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="29" fill="#172d41">Where did we get the second p?</text>
+  <path d="M27 58L773 58" fill="none" stroke="#d5e0e7" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="203" y="93.13" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#065e89">Copy</text>
+  <text x="580" y="93.13" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#065e89">Multiply</text>
+  <rect x="28" y="131" width="116" height="54" rx="9" stroke="#172d41" stroke-width="1.9" fill="#f1f5f7"/>
+  <text x="86" y="165.75" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="25" fill="#172d41">p = 6</text>
+  <rect x="647.5" y="131" width="125" height="54" rx="9" stroke="#172d41" stroke-width="1.9" fill="#f1f5f7"/>
+  <text x="710" y="165.75" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="25" fill="#172d41">s = 36</text>
+  <rect x="339.5" y="96.5" width="101" height="49" rx="9" stroke="#065e89" stroke-width="1.9" fill="#e5f3fa"/>
+  <text x="390" y="128.75" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="25" fill="#065e89">6</text>
+  <path d="M219 158 C251 158 263 121 337 121" fill="none" stroke="#065e89" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M337 121L326 116.16L328.42 121L326 125.84Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M441 121 C489 121 522 158 567 158" fill="none" stroke="#065e89" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M567 158L556 153.16L558.42 158L556 162.84Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="339.5" y="170.5" width="101" height="49" rx="9" stroke="#065e89" stroke-width="1.9" fill="#e5f3fa"/>
+  <text x="390" y="202.75" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="25" fill="#065e89">6</text>
+  <path d="M219 158 C251 158 263 195 337 195" fill="none" stroke="#065e89" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M337 195L326 190.16L328.42 195L326 199.84Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M441 195 C489 195 522 158 567 158" fill="none" stroke="#065e89" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M567 158L556 153.16L558.42 158L556 162.84Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M145 158L208.5 158" fill="none" stroke="#065e89" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M214 158L203 153.16L205.42 158L203 162.84Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="220" cy="158" r="5" fill="#065e89" stroke="none" stroke-width="1.5"/>
+  <circle cx="587" cy="158" r="19" fill="#e5f3fa" stroke="#065e89" stroke-width="2"/>
+  <text x="587" y="166.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#065e89">×</text>
+  <path d="M607 158L639.5 158" fill="none" stroke="#065e89" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M645 158L634 153.16L636.42 158L634 162.84Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M27 236L773 236" fill="none" stroke="#d5e0e7" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="28" y="281" width="116" height="54" rx="9" stroke="#b4431f" stroke-width="1.9" fill="#ffefe5"/>
+  <text x="86" y="316.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#b4431f">−12</text>
+  <rect x="647.5" y="281" width="125" height="54" rx="9" stroke="#b4431f" stroke-width="1.9" fill="#ffefe5"/>
+  <text x="710" y="316.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#b4431f">−1</text>
+  <rect x="339.5" y="246.5" width="101" height="49" rx="9" stroke="#b4431f" stroke-width="1.9" fill="#ffefe5"/>
+  <text x="390" y="278.75" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="25" fill="#b4431f">−6</text>
+  <path d="M338 271 C288 271 272 308 240 308" fill="none" stroke="#b4431f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M240 308L251 312.84L248.58 308L251 303.16Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M587 308 C534 308 511 271 443 271" fill="none" stroke="#b4431f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M443 271L454 275.84L451.58 271L454 266.16Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="513" y="267.51" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#b4431f">× 6</text>
+  <rect x="339.5" y="320.5" width="101" height="49" rx="9" stroke="#b4431f" stroke-width="1.9" fill="#ffefe5"/>
+  <text x="390" y="352.75" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="25" fill="#b4431f">−6</text>
+  <path d="M338 345 C288 345 272 308 240 308" fill="none" stroke="#b4431f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M240 308L251 312.84L248.58 308L251 303.16Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M587 308 C534 308 511 345 443 345" fill="none" stroke="#b4431f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M443 345L454 349.84L451.58 345L454 340.16Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="513" y="361.51" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#b4431f">× 6</text>
+  <path d="M647 308L597.5 308" fill="none" stroke="#b4431f" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M592 308L603 312.84L600.58 308L603 303.16Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="587" cy="308" r="5" fill="#b4431f" stroke="none" stroke-width="1.5"/>
+  <path d="M200 308L151.5 308" fill="none" stroke="#b4431f" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M146 308L157 312.84L154.58 308L157 303.16Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="220" cy="308" r="19" fill="#ffefe5" stroke="#b4431f" stroke-width="2"/>
+  <text x="220" y="316.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#b4431f">+</text>
+  <text x="220" y="357.82" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="22" fill="#b4431f">Add</text>
+  <text x="400" y="413.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#006e65">Including the direct contribution to p, we get  2 − 12 = −10.</text>
+</svg>

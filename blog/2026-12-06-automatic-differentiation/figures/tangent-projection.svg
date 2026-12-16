@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="960" height="460" viewBox="0 0 960 460" role="img" aria-labelledby="title desc">
+  <title id="title">Taking a tangent as a projection in coefficient space</title>
+  <desc id="desc">Blue and orange arrows project the points (1,1,1) and (1,1,-1) onto (1,1,0)
+    in the plane c = 0. The corresponding graphs show the two parabolas and their shared tangent.</desc>
+  <defs>
+    <linearGradient id="plane" x1="0" y1="0" x2="0.3" y2="1">
+      <stop stop-color="#f6fafd"/>
+      <stop offset="1" stop-color="#deebf4"/>
+    </linearGradient>
+    <marker id="axis" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L10 5 0 10 2.5 5Z" fill="#526579"/>
+    </marker>
+    <g id="plot-axes" fill="none" stroke="#ced9e2" stroke-width="1.3">
+      <path d="M-73 30H73 M0 -59V59"/>
+    </g>
+    <path id="tangent" d="M-70 30L70 -30" stroke="#192531"/>
+  </defs>
+  <rect width="960" height="460" fill="white"/>
+
+  <!-- (a,b,c) maps to (80 + 160a + 64b, 278 + 32a - 80b - 150c). -->
+  <path d="M35.2 287.6L188.8 95.6 572.8 172.4 419.2 364.4Z"
+        fill="url(#plane)" stroke="#90adbf" stroke-width="1.6" stroke-linejoin="round"/>
+  <g transform="matrix(160 32 64 -80 80 278)" fill="none">
+    <path d="M0 -.2V2.2 M.5 -.2V2.2 M1 -.2V2.2 M1.5 -.2V2.2 M2 -.2V2.2
+             M-.2 0H2.2 M-.2 .5H2.2 M-.2 1H2.2 M-.2 1.5H2.2 M-.2 2H2.2"
+          stroke="#c1d4e0" stroke-width=".009"/>
+  </g>
+  <g stroke="#526579" stroke-width="1.8" marker-end="url(#axis)">
+    <path d="M80 278L480 358"/>
+    <path d="M80 278L243.2 74"/>
+    <path d="M80 278V53"/>
+  </g>
+  <path d="M240 310L304 230 144 198" stroke="#59768c" stroke-width="1.8" stroke-dasharray="6 5" fill="none"/>
+  <g fill="#526579">
+    <circle cx="80" cy="278" r="3.5"/>
+    <circle cx="240" cy="310" r="3.5"/>
+    <circle cx="144" cy="198" r="3.5"/>
+    <circle cx="80" cy="128" r="3.5"/>
+  </g>
+  <g font-family="Liberation Serif, Times New Roman, serif" fill="#394858" font-size="20" text-anchor="middle">
+    <text x="65" y="316">0</text>
+    <text x="226" y="351">1</text>
+    <text x="106" y="182">1</text>
+    <text x="62" y="135">1</text>
+    <g font-style="italic" fill="#192531" font-size="25">
+      <text x="495" y="364">a</text>
+      <text x="247" y="60">b</text>
+      <text x="80" y="39">c</text>
+    </g>
+    <text transform="translate(408 274) rotate(11.31)" y="7" font-size="23" fill="#37596e">
+      <tspan font-style="italic">c</tspan> = 0</text>
+  </g>
+
+  <g stroke-width="1.5">
+    <path d="M304 80H566" stroke="#8fbdd6"/>
+    <path d="M304 230H566" stroke="white" stroke-width="4"/>
+    <path d="M304 230H566" stroke="#899ead"/>
+    <path d="M304 380H566" stroke="#e1a68b"/>
+    <path d="M304 21V80 M304 380V439" stroke="#8a9dab" stroke-dasharray="5 5"/>
+  </g>
+  <path d="M304 80V205" stroke="#006da8" stroke-width="3.5"/>
+  <path d="M304 216L296 200 304 204 312 200Z" fill="#006da8"/>
+  <path d="M304 380V341.36" stroke="#c44b15" stroke-width="3.5"/>
+  <path d="M304 255V341.36" stroke="#c44b15" stroke-width="3.5" stroke-dasharray="8 5"/>
+  <path d="M304 244L296 260 304 256 312 260Z" fill="#c44b15"/>
+  <g stroke="white" stroke-width="2.5">
+    <circle cx="304" cy="80" r="9" fill="#006da8"/>
+    <circle cx="304" cy="230" r="9" fill="#192531"/>
+    <circle cx="304" cy="380" r="9" fill="#c44b15"/>
+  </g>
+
+  <g font-family="Liberation Serif, Times New Roman, serif" font-size="25" text-anchor="middle">
+    <text x="675" y="72" fill="#006da8"><tspan font-style="italic">f</tspan>(<tspan font-style="italic">x</tspan>) = 1 + <tspan font-style="italic">x</tspan> + <tspan font-style="italic">x</tspan>&#178;</text>
+    <text x="675" y="222" fill="#192531">&#8467;<tspan font-size="16" dy="5">1,1</tspan><tspan dy="-5">(<tspan font-style="italic">x</tspan>) = 1 + <tspan font-style="italic">x</tspan></tspan></text>
+    <text x="675" y="372" fill="#c44b15"><tspan font-style="italic">g</tspan>(<tspan font-style="italic">x</tspan>) = 1 + <tspan font-style="italic">x</tspan> &#8722; <tspan font-style="italic">x</tspan>&#178;</text>
+    <g font-size="22" fill="#394858">
+      <text x="675" y="105">(1, 1, 1)</text>
+      <text x="675" y="255">(1, 1, 0)</text>
+      <text x="675" y="405">(1, 1, &#8722;1)</text>
+    </g>
+  </g>
+
+  <!-- Each inset uses (70x, 30(1-y)) about the point of contact. -->
+  <g transform="translate(868 80)">
+    <use xlink:href="#plot-axes"/>
+    <use xlink:href="#tangent" stroke-width="1.8" stroke-dasharray="5 4"/>
+    <path d="M-70 0Q0 30 70 -60" fill="none" stroke="#006da8" stroke-width="3.5"/>
+    <circle r="4" fill="#192531"/>
+  </g>
+  <g transform="translate(868 230)">
+    <use xlink:href="#plot-axes"/>
+    <use xlink:href="#tangent" stroke-width="3.5"/>
+    <circle r="4" fill="#192531"/>
+  </g>
+  <g transform="translate(868 380)">
+    <use xlink:href="#plot-axes"/>
+    <use xlink:href="#tangent" stroke-width="1.8" stroke-dasharray="5 4"/>
+    <path d="M-70 60Q0 -30 70 0" fill="none" stroke="#c44b15" stroke-width="3.5"/>
+    <circle r="4" fill="#192531"/>
+  </g>
+</svg>

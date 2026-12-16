@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="960" height="344" viewBox="0 0 960 344" role="img" aria-labelledby="title desc">
+  <title id="title">Common tangents before and after multiplication by 1 minus x</title>
+  <desc id="desc">Left: the parabolas 1 + x + x squared and 1 + x minus x squared
+    have tangent y = 1 + x at x = 0. Right: after multiplication by 1 minus x,
+    both graphs have tangent y = 1. The blue cubic crosses that tangent.</desc>
+  <defs>
+    <g id="axes">
+      <rect x="-192" y="-120" width="384" height="260" fill="none" stroke="#c9d1da"/>
+      <path d="M-128 -120V140 M128 -120V140 M-192 -80H192 M-192 0H192" stroke="#e5e9ef"/>
+      <path d="M0 -120V140 M-192 80H192" stroke="#9ba7b5"/>
+      <g fill="#394858" font-family="Liberation Serif, Times New Roman, serif" font-size="18">
+        <g text-anchor="end">
+          <text x="-202" y="-74">2</text>
+          <text x="-202" y="6">1</text>
+          <text x="-202" y="86">0</text>
+        </g>
+        <g text-anchor="middle">
+          <text x="-128" y="164">&#8722;0.5</text>
+          <text x="0" y="164">0</text>
+          <text x="128" y="164">0.5</text>
+        </g>
+        <text x="184" y="164" font-style="italic">x</text>
+        <text x="-211" y="-110" font-style="italic">y</text>
+      </g>
+    </g>
+  </defs>
+  <rect width="960" height="344" fill="white"/>
+  <g font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#192531">
+    <path d="M76 21h32 M550 21h32" stroke="#006da8" stroke-width="3.5"/>
+    <path d="M190 21h32 M688 21h32" stroke="#c44b15" stroke-width="3.5"/>
+    <path d="M298 21h32 M834 21h32" stroke="#192531" stroke-width="2.3" stroke-dasharray="7 5"/>
+    <g font-style="italic">
+      <text x="117" y="27">f(x)</text>
+      <text x="231" y="27">g(x)</text>
+      <text x="591" y="27">f(x)h(x)</text>
+      <text x="729" y="27">g(x)h(x)</text>
+    </g>
+    <text x="339" y="27"><tspan font-style="italic">y</tspan> = 1 + <tspan font-style="italic">x</tspan></text>
+    <text x="875" y="27"><tspan font-style="italic">y</tspan> = 1</text>
+  </g>
+  <!-- In each panel (x,y) maps to (256x,80(1-y)) relative to the point of contact. -->
+  <g transform="translate(256 164)" fill="none">
+    <use xlink:href="#axes"/>
+    <path d="M-192 15Q0 45 192 -105" stroke="#006da8" stroke-width="3.5"/>
+    <path d="M-192 105Q0 -45 192 -15" stroke="#c44b15" stroke-width="3.5"/>
+    <path d="M-192 60L192 -60" stroke="#192531" stroke-width="2.3" stroke-dasharray="7 5"/>
+    <circle r="4.5" fill="#192531"/>
+  </g>
+  <g transform="translate(736 164)" fill="none">
+    <use xlink:href="#axes"/>
+    <path d="M-192 -33.75C-64 33.75 64 -33.75 192 33.75" stroke="#006da8" stroke-width="3.5"/>
+    <path d="M-192 123.75C-64 -63.75 64 3.75 192 56.25" stroke="#c44b15" stroke-width="3.5"/>
+    <path d="M-192 0H192" stroke="#192531" stroke-width="2.3" stroke-dasharray="7 5"/>
+    <circle r="4.5" fill="#192531"/>
+  </g>
+</svg>

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="410" viewBox="0 0 960 410"
+     role="img" aria-labelledby="title desc">
+  <title id="title">The remainder line as the second root moves</title>
+  <desc id="desc">On the cubic x cubed, the secant through (1,1) and (2,8) has slope 7.
+    The tangent at (1,1) has slope 3. The slope of the remainder is the polynomial
+    s(b) = b squared + b + 1, which takes the value 3 at both b = -2 and b = 1.</desc>
+  <defs>
+    <clipPath id="cubic-window"><rect y="-268" width="396" height="324"/></clipPath>
+    <clipPath id="slope-window"><rect x="-204" y="-324" width="396" height="324"/></clipPath>
+  </defs>
+  <rect width="960" height="410" fill="white"/>
+  <g font-family="Liberation Serif, Times New Roman, serif" fill="#192531">
+    <g font-size="21">
+      <path d="M71 23h30 M653 23h30" stroke="#192531" stroke-width="3.5"/>
+      <path d="M170 23h30" stroke="#006da8" stroke-width="3"/>
+      <path d="M315 23h30" stroke="#c44b15" stroke-width="3" stroke-dasharray="7 4"/>
+      <text x="111" y="29"><tspan font-style="italic">x</tspan>&#179;</text>
+      <text x="210" y="29">7<tspan font-style="italic">x</tspan> &#8722; 6</text>
+      <text x="355" y="29">3<tspan font-style="italic">x</tspan> &#8722; 2</text>
+      <text x="693" y="29"><tspan font-style="italic">s</tspan>(<tspan font-style="italic">b</tspan>) = <tspan font-style="italic">b</tspan>&#178; + <tspan font-style="italic">b</tspan> + 1</text>
+    </g>
+    <!-- Left: (180x, -24y) relative to the origin. -->
+    <g transform="translate(54 318)" font-size="18">
+      <rect y="-268" width="396" height="324" fill="none" stroke="#c9d1da"/>
+      <path d="M90 -268V56 M180 -268V56 M270 -268V56 M360 -268V56
+               M0 -240H396 M0 -192H396 M0 -144H396 M0 -96H396 M0 -48H396"
+            fill="none" stroke="#e5e9ef"/>
+      <path d="M0 -268V56 M0 0H396" stroke="#9ba7b5"/>
+      <path d="M0 -192H360V56" fill="none" stroke="#78b3d2" stroke-dasharray="5 5" stroke-width="1.5"/>
+      <path d="M0 -24H180V56" fill="none" stroke="#d89977" stroke-dasharray="5 5" stroke-width="1.5"/>
+      <g text-anchor="end">
+        <text x="-12" y="-234">10</text>
+        <text x="-12" y="-186">8</text>
+        <text x="-12" y="-138">6</text>
+        <text x="-12" y="-90">4</text>
+        <text x="-12" y="-42">2</text>
+        <text x="-12" y="-18">1</text>
+        <text x="-12" y="6">0</text>
+        <text x="-12" y="54">&#8722;2</text>
+      </g>
+      <g text-anchor="middle">
+        <text x="90" y="81">0.5</text>
+        <text x="180" y="81">1</text>
+        <text x="270" y="81">1.5</text>
+        <text x="360" y="81">2</text>
+      </g>
+      <text x="-20" y="-260" font-style="italic">y</text>
+      <text x="390" y="81" font-style="italic">x</text>
+      <g clip-path="url(#cubic-window)" fill="none">
+        <path d="M0 0C132 0 264 0 396 -255.552" stroke="#192531" stroke-width="3.5"/>
+        <path d="M0 144L396 -225.6" stroke="#006da8" stroke-width="3"/>
+        <path d="M0 48L396 -110.4" stroke="#c44b15" stroke-width="3" stroke-dasharray="7 4"/>
+      </g>
+      <circle cx="180" cy="-24" r="7" fill="#c44b15" stroke="white" stroke-width="1.8"/>
+      <circle cx="360" cy="-192" r="7" fill="#006da8" stroke="white" stroke-width="1.8"/>
+    </g>
+    <!-- Right: (80b, -34s(b)) relative to the origin. -->
+    <g transform="translate(750 374)" font-size="18">
+      <rect x="-204" y="-324" width="396" height="324" fill="none" stroke="#c9d1da"/>
+      <path d="M-160 -324V0 M-80 -324V0 M80 -324V0 M160 -324V0
+               M-204 -34H192 M-204 -102H192 M-204 -170H192 M-204 -238H192 M-204 -306H192"
+            fill="none" stroke="#e5e9ef"/>
+      <path d="M0 -324V0 M-204 0H192" stroke="#9ba7b5"/>
+      <path d="M-204 -238H160V0" fill="none" stroke="#78b3d2" stroke-dasharray="5 5" stroke-width="1.5"/>
+      <path d="M-204 -102H80V0 M-160 -102V0" fill="none" stroke="#d89977" stroke-dasharray="5 5" stroke-width="1.5"/>
+      <g text-anchor="end">
+        <text x="-216" y="-300">9</text>
+        <text x="-216" y="-232">7</text>
+        <text x="-216" y="-164">5</text>
+        <text x="-216" y="-96">3</text>
+        <text x="-216" y="-28">1</text>
+        <text x="-216" y="6">0</text>
+      </g>
+      <g text-anchor="middle">
+        <text x="-160" y="25">&#8722;2</text>
+        <text x="-80" y="25">&#8722;1</text>
+        <text y="25">0</text>
+        <text x="80" y="25">1</text>
+        <text x="160" y="25">2</text>
+      </g>
+      <text x="186" y="25" font-style="italic">b</text>
+      <path d="M-280 -331.5Q-40 280.5 200 -331.5" clip-path="url(#slope-window)"
+            fill="none" stroke="#192531" stroke-width="3.5"/>
+      <circle cx="-160" cy="-102" r="5" stroke="white" stroke-width="1.5"/>
+      <circle cx="80" cy="-102" r="7" fill="#c44b15" stroke="white" stroke-width="1.8"/>
+      <circle cx="160" cy="-238" r="7" fill="#006da8" stroke="white" stroke-width="1.8"/>
+    </g>
+  </g>
+</svg>

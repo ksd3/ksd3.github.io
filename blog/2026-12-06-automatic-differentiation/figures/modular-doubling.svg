@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="960" height="342" viewBox="0 0 960 342" role="img" aria-labelledby="title desc">
+  <title id="title">Multiplication by two in three quotient rings</title>
+  <desc id="desc">Modulo five, doubling cycles through 1, 2, 4, 3. Modulo six, 2 and 4
+    cycle while 3 goes to zero. Modulo four, 1 and 3 go to 2, which goes to zero.
+    In each diagram zero maps to itself.</desc>
+  <defs>
+    <marker id="blue" markerWidth="12" markerHeight="12" refX="11" refY="6"
+            orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L12 6 0 12 3 6Z" fill="#006da8"/>
+    </marker>
+    <marker id="orange" markerWidth="12" markerHeight="12" refX="11" refY="6"
+            orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L12 6 0 12 3 6Z" fill="#c44b15"/>
+    </marker>
+    <marker id="gray" markerWidth="10" markerHeight="10" refX="9" refY="5"
+            orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L10 5 0 10 2.5 5Z" fill="#526579"/>
+    </marker>
+    <g id="zero">
+      <path d="M17 -16C68 -57 68 57 17 16" fill="none" stroke="#526579"
+            stroke-width="2" marker-end="url(#gray)"/>
+      <circle r="22" fill="#192531"/>
+      <text y="8" fill="white">0</text>
+    </g>
+    <circle id="residue" r="21" fill="#f4f7fa" stroke="#8196a8" stroke-width="1.8"/>
+    <g id="two">
+      <circle r="21" fill="#e8f4fb" stroke="#006da8" stroke-width="2"/>
+      <text y="8" fill="#006da8">2</text>
+    </g>
+  </defs>
+  <rect width="960" height="342" fill="white"/>
+  <path d="M320 15V326 M640 15V326" stroke="#dce4eb" stroke-width="1.5"/>
+  <g font-family="Liberation Serif, Times New Roman, serif" font-size="24" text-anchor="middle" fill="#192531">
+    <g transform="translate(160 0)">
+      <text y="33">&#8484;/5&#8484;</text>
+      <g fill="none" stroke="#006da8" stroke-width="2.5" marker-end="url(#blue)">
+        <path d="M-51 86H51"/>
+        <path d="M76 111V261"/>
+        <path d="M51 286H-51"/>
+        <path d="M-76 261V111"/>
+      </g>
+      <use xlink:href="#residue" x="-76" y="86"/>
+      <use xlink:href="#two" x="76" y="86"/>
+      <use xlink:href="#residue" x="76" y="286"/>
+      <use xlink:href="#residue" x="-76" y="286"/>
+      <text x="-76" y="94">1</text>
+      <text x="76" y="294">4</text>
+      <text x="-76" y="294">3</text>
+      <use xlink:href="#zero" y="186"/>
+    </g>
+    <g transform="translate(480 0)">
+      <text y="33">&#8484;/6&#8484;</text>
+      <g fill="none" stroke="#006da8" stroke-width="2.5" marker-end="url(#blue)">
+        <path d="M-70 111V161"/>
+        <path d="M70 111V161"/>
+        <path d="M-49 173Q0 135 49 173"/>
+        <path d="M49 199Q0 237 -49 199"/>
+      </g>
+      <path d="M-45 286H44" stroke="#c44b15" stroke-width="2.5" marker-end="url(#orange)"/>
+      <use xlink:href="#residue" x="-70" y="86"/>
+      <use xlink:href="#residue" x="70" y="86"/>
+      <use xlink:href="#two" x="-70" y="186"/>
+      <use xlink:href="#residue" x="70" y="186"/>
+      <use xlink:href="#residue" x="-70" y="286"/>
+      <text x="-70" y="94">1</text>
+      <text x="70" y="94">5</text>
+      <text x="70" y="194">4</text>
+      <text x="-70" y="294">3</text>
+      <use xlink:href="#zero" x="70" y="286"/>
+    </g>
+    <g transform="translate(800 0)">
+      <text y="33">&#8484;/4&#8484;</text>
+      <g fill="none" stroke="#006da8" stroke-width="2.5" marker-end="url(#blue)">
+        <path d="M-62 106L-16 166"/>
+        <path d="M62 106L16 166"/>
+      </g>
+      <path d="M0 211V260" stroke="#c44b15" stroke-width="2.5" marker-end="url(#orange)"/>
+      <use xlink:href="#residue" x="-78" y="86"/>
+      <use xlink:href="#residue" x="78" y="86"/>
+      <text x="-78" y="94">1</text>
+      <text x="78" y="94">3</text>
+      <use xlink:href="#two" y="186"/>
+      <use xlink:href="#zero" y="286"/>
+    </g>
+  </g>
+</svg>

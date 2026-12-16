@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="374" viewBox="0 0 800 374" role="img" aria-labelledby="title desc">
+  <title id="title">How the contributions from the two paths add up</title>
+  <desc id="desc">The moment contributes one quarter to b and two quarters to c. The total contributes minus one quarter to every reading. Adding down the columns gives all three derivatives.</desc>
+  <rect x="0" y="0" width="800" height="374" rx="0" stroke="none" stroke-width="1.5" fill="#ffffff"/>
+  <text x="400" y="37.99" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="29" fill="#172d41">The back of each slip</text>
+  <path d="M27 58L773 58" fill="none" stroke="#d5e0e7" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="273" y="77" width="124" height="271" rx="7" stroke="none" stroke-width="1.5" fill="#f1f5f7"/>
+  <text x="335" y="111.68" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="28" fill="#172d41" font-style="italic">a</text>
+  <path d="M285 127L385 127" fill="none" stroke="#d5e0e7" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="443" y="77" width="124" height="271" rx="7" stroke="none" stroke-width="1.5" fill="#e1f3ee"/>
+  <text x="505" y="111.68" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="28" fill="#172d41" font-style="italic">b</text>
+  <path d="M455 127L555 127" fill="none" stroke="#d5e0e7" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="613" y="77" width="124" height="271" rx="7" stroke="none" stroke-width="1.5" fill="#f1f5f7"/>
+  <text x="675" y="111.68" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="28" fill="#172d41" font-style="italic">c</text>
+  <path d="M625 127L725 127" fill="none" stroke="#d5e0e7" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="27" y="167.44" text-anchor="start" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#172d41">Through M</text>
+  <text x="201" y="167.13" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#065e89">× ¼</text>
+  <text x="335" y="168.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#065e89">0</text>
+  <text x="505" y="168.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#065e89">+¼</text>
+  <text x="675" y="168.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#065e89">+¼ + ¼</text>
+  <text x="27" y="231.44" text-anchor="start" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#172d41">Through S</text>
+  <text x="201" y="231.13" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#b4431f">× (−¼)</text>
+  <text x="335" y="232.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#b4431f">−¼</text>
+  <text x="505" y="232.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#b4431f">−¼</text>
+  <text x="675" y="232.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#b4431f">−¼</text>
+  <path d="M27 263L773 263" fill="none" stroke="#b5c9d3" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="27" y="313.06" text-anchor="start" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#172d41" font-weight="bold">Sum</text>
+  <text x="335" y="314.61" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="31" fill="#006e65" font-weight="bold">−¼</text>
+  <text x="505" y="314.61" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="31" fill="#006e65" font-weight="bold">0</text>
+  <text x="675" y="314.61" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="31" fill="#006e65" font-weight="bold">+¼</text>
+</svg>

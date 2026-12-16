@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="391" viewBox="0 0 800 391" role="img" aria-labelledby="title desc">
+  <title id="title">Two lookups with different results</title>
+  <desc id="desc">After assigning a.__add__ on the individual object, explicit attribute lookup finds the lambda and returns 42. The operator a+b looks up the method on the class and calls Dual.dualadd, producing Dual(3, 5).</desc>
+  <rect x="0" y="0" width="800" height="391" rx="0" stroke="none" stroke-width="1.5" fill="#ffffff"/>
+  <text x="400" y="38" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="23" fill="#172d41">a.__add__ = lambda other: 42</text>
+  <path d="M37 61L763 61" fill="none" stroke="#d5e0e7" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M400 82L400 368" fill="none" stroke="#d5e0e7" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="201" y="107" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="25" fill="#172d41" font-weight="bold">a.__add__(b)</text>
+  <path d="M201 121L201 143" fill="none" stroke="#b4431f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M201 148L205.4 138L201 140.2L196.6 138Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="24" y="153" width="354" height="82" rx="0" stroke="none" stroke-width="1.5" fill="#ffefe5"/>
+  <text x="201" y="181" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="22" fill="#b4431f" font-style="italic">Attribute of the instance</text>
+  <text x="201" y="216" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#b4431f">a.__dict__[&quot;__add__&quot;]</text>
+  <path d="M201 239L201 259" fill="none" stroke="#b4431f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M201 264L205.4 254L201 256.2L196.6 254Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="201" y="293" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#172d41">lambda other: 42</text>
+  <path d="M201 306L201 326" fill="none" stroke="#b4431f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M201 331L205.4 321L201 323.2L196.6 321Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="201" y="367" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="25" fill="#b4431f" font-weight="bold">42</text>
+  <text x="599" y="107" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="25" fill="#172d41" font-weight="bold">a+b</text>
+  <path d="M599 121L599 143" fill="none" stroke="#065e89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M599 148L603.4 138L599 140.2L594.6 138Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="422" y="153" width="354" height="82" rx="0" stroke="none" stroke-width="1.5" fill="#e5f3fa"/>
+  <text x="599" y="181" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="22" fill="#065e89" font-style="italic">Method on the class</text>
+  <text x="599" y="216" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="20" fill="#065e89">Dual.__add__</text>
+  <path d="M599 239L599 259" fill="none" stroke="#065e89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M599 264L603.4 254L599 256.2L594.6 254Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="599" y="293" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#172d41">Dual.dualadd(a, b)</text>
+  <path d="M599 306L599 326" fill="none" stroke="#065e89" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M599 331L603.4 321L599 323.2L594.6 321Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="599" y="367" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="25" fill="#065e89" font-weight="bold">Dual(3, 5)</text>
+</svg>

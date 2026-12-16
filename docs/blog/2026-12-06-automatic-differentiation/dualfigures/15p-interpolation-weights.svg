@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480" role="img" aria-labelledby="title desc">
+  <title id="title">Moving time and moving the readings</title>
+  <desc id="desc">At 7/4 the line has risen by 9/4, three quarters of its total rise of 3. The two sample weights are 1/4 and 3/4 and the slope is 3.</desc>
+  <rect x="0" y="0" width="800" height="480" rx="0" stroke="none" stroke-width="1.5" fill="#ffffff"/>
+  <text x="400" y="35" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="29" fill="#172d41">L(a, b, w) = (1 − w) a + w b</text>
+  <path d="M25 53L775 53" fill="none" stroke="#d5e0e7" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <defs><clipPath id="p82_111"><rect x="82" y="111" width="281" height="232"/></clipPath></defs>
+  <text x="222.5" y="89" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#172d41">Varying the time</text>
+  <path d="M94.7727 111L94.7727 343" fill="none" stroke="#e4ebef" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M94.7727 343L94.7727 348" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="94.7727" y="371" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#4c6374">1</text>
+  <path d="M286.364 111L286.364 343" fill="none" stroke="#e4ebef" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M286.364 343L286.364 348" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="286.364" y="371" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#4c6374">7/4</text>
+  <path d="M350.227 111L350.227 343" fill="none" stroke="#e4ebef" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M350.227 343L350.227 348" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="350.227" y="371" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#4c6374">2</text>
+  <path d="M82 327.022L363 327.022" fill="none" stroke="#e4ebef" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M77 327.022L82 327.022" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="72" y="333.102" text-anchor="end" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#4c6374">1</text>
+  <path d="M82 263.11L363 263.11" fill="none" stroke="#e4ebef" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M77 263.11L82 263.11" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="72" y="269.19" text-anchor="end" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#4c6374">2</text>
+  <path d="M82 183.22L363 183.22" fill="none" stroke="#e4ebef" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M77 183.22L82 183.22" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="72" y="189.3" text-anchor="end" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#4c6374">13/4</text>
+  <path d="M82 135.287L363 135.287" fill="none" stroke="#e4ebef" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M77 135.287L82 135.287" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="72" y="141.367" text-anchor="end" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#4c6374">4</text>
+  <path d="M82 343L363 343" fill="none" stroke="#b5c9d3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M82 111L82 343" fill="none" stroke="#b5c9d3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M94.77 327.02L286.36 327.02L286.36 183.22Z" fill="#ffefe5" stroke="#ffefe5" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+  <g clip-path="url(#p82_111)">
+  <path d="M94.77 327.02L350.23 135.29" fill="none" stroke="#065e89" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M94.7727 183.22L286.364 183.22" fill="none" stroke="#065e89" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+  <path d="M94.7727 327.022L281.364 327.022" fill="none" stroke="#b4431f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M286.364 327.022L276.364 322.622L278.564 327.022L276.364 331.422Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M286.364 327.022L286.364 188.22" fill="none" stroke="#b4431f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M286.364 183.22L281.964 193.22L286.364 191.02L290.764 193.22Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="94.7727" cy="327.022" r="5.3" fill="#065e89" stroke="#ffffff" stroke-width="1.7"/>
+  <circle cx="286.364" cy="183.22" r="5.3" fill="#065e89" stroke="#ffffff" stroke-width="1.7"/>
+  <circle cx="350.227" cy="135.287" r="5.3" fill="#065e89" stroke="#ffffff" stroke-width="1.7"/>
+  <text x="190.568" y="316.796" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#b4431f" font-weight="bold">3/4</text>
+  <text x="296.582" y="256.719" text-anchor="start" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#b4431f" font-weight="bold">9/4</text>
+  <text x="222" y="420" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="25" fill="#b4431f">Slope = (9/4) ÷ (3/4) = 3</text>
+  <text x="222" y="459" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#065e89">L = 1 + 9/4 = 13/4</text>
+  <defs><clipPath id="p463_111"><rect x="463" y="111" width="291" height="232"/></clipPath></defs>
+  <text x="608.5" y="89" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#172d41">Varying the readings</text>
+  <path d="M476.227 111L476.227 343" fill="none" stroke="#e4ebef" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M476.227 343L476.227 348" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="476.227" y="371" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#4c6374">0</text>
+  <path d="M542.364 111L542.364 343" fill="none" stroke="#e4ebef" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M542.364 343L542.364 348" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="542.364" y="371" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#4c6374">¼</text>
+  <path d="M608.5 111L608.5 343" fill="none" stroke="#e4ebef" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M608.5 343L608.5 348" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="608.5" y="371" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#4c6374">½</text>
+  <path d="M674.636 111L674.636 343" fill="none" stroke="#e4ebef" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M674.636 343L674.636 348" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="674.636" y="371" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#4c6374">¾</text>
+  <path d="M740.773 111L740.773 343" fill="none" stroke="#e4ebef" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M740.773 343L740.773 348" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="740.773" y="371" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#4c6374">1</text>
+  <path d="M463 323.667L754 323.667" fill="none" stroke="#e4ebef" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M458 323.667L463 323.667" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="453" y="329.747" text-anchor="end" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#4c6374">0</text>
+  <path d="M463 275.333L754 275.333" fill="none" stroke="#e4ebef" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M458 275.333L463 275.333" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="453" y="281.413" text-anchor="end" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#4c6374">¼</text>
+  <path d="M463 178.667L754 178.667" fill="none" stroke="#e4ebef" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M458 178.667L463 178.667" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="453" y="184.747" text-anchor="end" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#4c6374">¾</text>
+  <path d="M463 130.333L754 130.333" fill="none" stroke="#e4ebef" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M458 130.333L463 130.333" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="453" y="136.413" text-anchor="end" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#4c6374">1</text>
+  <path d="M463 343L754 343" fill="none" stroke="#b5c9d3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M463 111L463 343" fill="none" stroke="#b5c9d3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M463 323.667L754 323.667" fill="none" stroke="#a1b5c3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M476.227 111L476.227 343" fill="none" stroke="#a1b5c3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M674.636 323.667L674.636 130.333" fill="none" stroke="#4c6374" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/>
+  <g clip-path="url(#p463_111)">
+  <path d="M476.23 130.33L740.77 323.67" fill="none" stroke="#065e89" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g clip-path="url(#p463_111)">
+  <path d="M476.23 323.67L740.77 130.33" fill="none" stroke="#006e65" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M476.227 275.333L674.636 275.333" fill="none" stroke="#065e89" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+  <circle cx="674.636" cy="275.333" r="5.3" fill="#065e89" stroke="#ffffff" stroke-width="1.7"/>
+  <path d="M476.227 178.667L674.636 178.667" fill="none" stroke="#006e65" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+  <circle cx="674.636" cy="178.667" r="5.3" fill="#006e65" stroke="#ffffff" stroke-width="1.7"/>
+  <text x="574.109" y="154.5" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#065e89" font-weight="bold">1 − w</text>
+  <text x="556.914" y="244.4" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#006e65" font-weight="bold">w</text>
+  <text x="527" y="420" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="25" fill="#065e89">a × 1/4</text>
+  <text x="609" y="420" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#172d41">+</text>
+  <text x="690" y="420" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="25" fill="#006e65">b × 3/4</text>
+  <text x="609" y="459" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#172d41">L = 1/4 + 12/4 = 13/4</text>
+</svg>

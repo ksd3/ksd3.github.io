@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="418" viewBox="0 0 800 418" role="img" aria-labelledby="title desc">
+  <title id="title">From x to y in one pass</title>
+  <desc id="desc">A forward traversal at π/6. Each vertex carries its value in blue and its derivative with respect to x in orange. The two contributions to the derivative at y are 1.427835 and 0.935831.</desc>
+  <rect x="0" y="0" width="800" height="418" rx="0" stroke="none" stroke-width="1.5" fill="#ffffff"/>
+  <rect x="35" y="23" width="14" height="14" rx="3" stroke="none" stroke-width="1.5" fill="#065e89"/>
+  <text x="60" y="36.51" text-anchor="start" font-family="Lato, Helvetica, Arial, sans-serif" font-size="21" fill="#065e89">Value</text>
+  <rect x="213" y="23" width="14" height="14" rx="3" stroke="none" stroke-width="1.5" fill="#b4431f"/>
+  <text x="238" y="36.51" text-anchor="start" font-family="Lato, Helvetica, Arial, sans-serif" font-size="21" fill="#b4431f">Coefficient of ε</text>
+  <text x="766" y="37.75" text-anchor="end" font-family="Liberation Serif, Times New Roman, serif" font-size="25" fill="#172d41">x = π/6,   ẋ = 1</text>
+  <path d="M23 59L777 59" fill="none" stroke="#d5e0e7" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M140 237L165.5 237" fill="none" stroke="#4c6374" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M171 237L160 232.16L162.42 237L160 241.84Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M247 181 C259 126 322 131 396 131" fill="none" stroke="#4c6374" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M396 131L385 126.16L387.42 131L385 135.84Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M248 293 C255 324 275 342 323 342" fill="none" stroke="#4c6374" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M323 342L312 337.16L314.42 342L312 346.84Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M458 342L486.5 342" fill="none" stroke="#4c6374" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M492 342L481 337.16L483.42 342L481 346.84Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M532 131 C593 131 685 126 701 181" fill="none" stroke="#4c6374" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M701 181L702.575 169.086L698.603 172.762L693.28 171.79Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M628 342 C669 342 694 329 704 294" fill="none" stroke="#4c6374" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M704 294L696.324 303.247L701.643 302.25L705.632 305.906Z" fill="#4c6374" stroke="#4c6374" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="7" y="182" width="132" height="110" rx="11" stroke="#b5c9d3" stroke-width="1.7" fill="#ffffff"/>
+  <text x="73" y="209.13" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#172d41">x</text>
+  <rect x="10" y="222" width="126" height="32" rx="4" stroke="none" stroke-width="1.5" fill="#e5f3fa"/>
+  <rect x="10" y="256" width="126" height="32" rx="6" stroke="none" stroke-width="1.5" fill="#ffefe5"/>
+  <text x="73" y="244.51" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#065e89">0.523599</text>
+  <text x="73" y="278.51" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#b4431f">1.000000</text>
+  <rect x="173" y="182" width="132" height="110" rx="11" stroke="#b5c9d3" stroke-width="1.7" fill="#ffffff"/>
+  <text x="239" y="209.13" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#172d41">u = sin x</text>
+  <rect x="176" y="222" width="126" height="32" rx="4" stroke="none" stroke-width="1.5" fill="#e5f3fa"/>
+  <rect x="176" y="256" width="126" height="32" rx="6" stroke="none" stroke-width="1.5" fill="#ffefe5"/>
+  <text x="239" y="244.51" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#065e89">0.500000</text>
+  <text x="239" y="278.51" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#b4431f">0.866025</text>
+  <rect x="398" y="76" width="132" height="110" rx="11" stroke="#b5c9d3" stroke-width="1.7" fill="#ffffff"/>
+  <text x="464" y="103.13" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#172d41">a = exp u</text>
+  <rect x="401" y="116" width="126" height="32" rx="4" stroke="none" stroke-width="1.5" fill="#e5f3fa"/>
+  <rect x="401" y="150" width="126" height="32" rx="6" stroke="none" stroke-width="1.5" fill="#ffefe5"/>
+  <text x="464" y="138.51" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#065e89">1.648721</text>
+  <text x="464" y="172.51" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#b4431f">1.427835</text>
+  <rect x="325" y="287" width="132" height="110" rx="11" stroke="#b5c9d3" stroke-width="1.7" fill="#ffffff"/>
+  <text x="391" y="314.13" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#172d41">b = 2u</text>
+  <rect x="328" y="327" width="126" height="32" rx="4" stroke="none" stroke-width="1.5" fill="#e5f3fa"/>
+  <rect x="328" y="361" width="126" height="32" rx="6" stroke="none" stroke-width="1.5" fill="#ffefe5"/>
+  <text x="391" y="349.51" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#065e89">1.000000</text>
+  <text x="391" y="383.51" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#b4431f">1.732051</text>
+  <rect x="494" y="287" width="132" height="110" rx="11" stroke="#b5c9d3" stroke-width="1.7" fill="#ffffff"/>
+  <text x="560" y="314.13" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#172d41">c = sin b</text>
+  <rect x="497" y="327" width="126" height="32" rx="4" stroke="none" stroke-width="1.5" fill="#e5f3fa"/>
+  <rect x="497" y="361" width="126" height="32" rx="6" stroke="none" stroke-width="1.5" fill="#ffefe5"/>
+  <text x="560" y="349.51" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#065e89">0.841471</text>
+  <text x="560" y="383.51" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#b4431f">0.935831</text>
+  <rect x="653" y="182" width="132" height="110" rx="11" stroke="#b5c9d3" stroke-width="1.7" fill="#ffffff"/>
+  <text x="719" y="209.13" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="23" fill="#172d41">y = a + c</text>
+  <rect x="656" y="222" width="126" height="32" rx="4" stroke="none" stroke-width="1.5" fill="#e5f3fa"/>
+  <rect x="656" y="256" width="126" height="32" rx="6" stroke="none" stroke-width="1.5" fill="#ffefe5"/>
+  <text x="719" y="244.51" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#065e89">2.490192</text>
+  <text x="719" y="278.51" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="21" fill="#b4431f">2.363666</text>
+</svg>

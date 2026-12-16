@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="466" viewBox="0 0 800 466" role="img" aria-labelledby="title desc">
+  <title id="title">Solving for a period of seven</title>
+  <desc id="desc">Newton corrections to the release angle. The tangent at 60° predicts an angle of about 75.7°. Repeating the calculation gives 73.6°.</desc>
+  <rect x="0" y="0" width="800" height="466" rx="0" stroke="none" stroke-width="1.5" fill="#ffffff"/>
+  <text x="200" y="38.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#172d41">First correction</text>
+  <text x="600" y="38.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#172d41">Error in the period</text>
+  <path d="M24 57L384 57" fill="none" stroke="#d5e0e7" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M416 57L776 57" fill="none" stroke="#d5e0e7" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <defs><clipPath id="panel62_115"><rect x="62" y="115" width="309" height="240"/></clipPath></defs>
+  <path d="M103.2 355L103.2 115" fill="none" stroke="#e6edf1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M103.2 355L103.2 360" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="103.2" y="378.94" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="19" fill="#4c6374">60°</text>
+  <path d="M171.867 355L171.867 115" fill="none" stroke="#e6edf1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M171.867 355L171.867 360" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="171.867" y="378.94" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="19" fill="#4c6374">65°</text>
+  <path d="M240.533 355L240.533 115" fill="none" stroke="#e6edf1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M240.533 355L240.533 360" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="240.533" y="378.94" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="19" fill="#4c6374">70°</text>
+  <path d="M309.2 355L309.2 115" fill="none" stroke="#e6edf1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M309.2 355L309.2 360" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="309.2" y="378.94" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="19" fill="#4c6374">75°</text>
+  <path d="M62 323.302L371 323.302" fill="none" stroke="#e6edf1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M56 323.302L62 323.302" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="51" y="329.192" text-anchor="end" font-family="Liberation Serif, Times New Roman, serif" font-size="19" fill="#4c6374">6.7</text>
+  <path d="M62 278.019L371 278.019" fill="none" stroke="#e6edf1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M56 278.019L62 278.019" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="51" y="283.909" text-anchor="end" font-family="Liberation Serif, Times New Roman, serif" font-size="19" fill="#4c6374">6.8</text>
+  <path d="M62 232.736L371 232.736" fill="none" stroke="#e6edf1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M56 232.736L62 232.736" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="51" y="238.626" text-anchor="end" font-family="Liberation Serif, Times New Roman, serif" font-size="19" fill="#4c6374">6.9</text>
+  <path d="M62 187.453L371 187.453" fill="none" stroke="#e6edf1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M56 187.453L62 187.453" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="51" y="193.343" text-anchor="end" font-family="Liberation Serif, Times New Roman, serif" font-size="19" fill="#4c6374">7</text>
+  <path d="M62 142.17L371 142.17" fill="none" stroke="#e6edf1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M56 142.17L62 142.17" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="51" y="148.06" text-anchor="end" font-family="Liberation Serif, Times New Roman, serif" font-size="19" fill="#4c6374">7.1</text>
+  <path d="M62 115L62 355" fill="none" stroke="#b5c9d3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M62 355L371 355" fill="none" stroke="#b5c9d3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g clip-path="url(#panel62_115)">
+  <path d="M62 325.376 L64.06 324.331 L66.12 323.283 L68.18 322.232 L70.24 321.178 L72.3 320.119 L74.36 319.058 L76.42 317.993 L78.48 316.924 L80.54 315.852 L82.6 314.777 L84.66 313.698 L86.72 312.616 L88.78 311.53 L90.84 310.44 L92.9 309.347 L94.96 308.251 L97.02 307.151 L99.08 306.047 L101.14 304.94 L103.2 303.83 L105.26 302.716 L107.32 301.598 L109.38 300.477 L111.44 299.352 L113.5 298.223 L115.56 297.091 L117.62 295.956 L119.68 294.817 L121.74 293.674 L123.8 292.527 L125.86 291.377 L127.92 290.224 L129.98 289.066 L132.04 287.905 L134.1 286.741 L136.16 285.573 L138.22 284.401 L140.28 283.225 L142.34 282.046 L144.4 280.863 L146.46 279.676 L148.52 278.486 L150.58 277.292 L152.64 276.094 L154.7 274.893 L156.76 273.688 L158.82 272.479 L160.88 271.266 L162.94 270.05 L165 268.83 L167.06 267.606 L169.12 266.378 L171.18 265.146 L173.24 263.911 L175.3 262.672 L177.36 261.429 L179.42 260.183 L181.48 258.932 L183.54 257.678 L185.6 256.42 L187.66 255.158 L189.72 253.892 L191.78 252.622 L193.84 251.348 L195.9 250.071 L197.96 248.789 L200.02 247.504 L202.08 246.215 L204.14 244.922 L206.2 243.625 L208.26 242.324 L210.32 241.019 L212.38 239.71 L214.44 238.398 L216.5 237.081 L218.56 235.76 L220.62 234.436 L222.68 233.107 L224.74 231.774 L226.8 230.438 L228.86 229.097 L230.92 227.752 L232.98 226.404 L235.04 225.051 L237.1 223.694 L239.16 222.333 L241.22 220.969 L243.28 219.6 L245.34 218.226 L247.4 216.849 L249.46 215.468 L251.52 214.083 L253.58 212.693 L255.64 211.3 L257.7 209.902 L259.76 208.5 L261.82 207.094 L263.88 205.684 L265.94 204.269 L268 202.851 L270.06 201.428 L272.12 200.001 L274.18 198.57 L276.24 197.134 L278.3 195.694 L280.36 194.25 L282.42 192.802 L284.48 191.35 L286.54 189.893 L288.6 188.432 L290.66 186.967 L292.72 185.497 L294.78 184.023 L296.84 182.545 L298.9 181.062 L300.96 179.576 L303.02 178.084 L305.08 176.589 L307.14 175.089 L309.2 173.584 L311.26 172.075 L313.32 170.562 L315.38 169.044 L317.44 167.522 L319.5 165.996 L321.56 164.465 L323.62 162.929 L325.68 161.39 L327.74 159.845 L329.8 158.296 L331.86 156.743 L333.92 155.185 L335.98 153.623 L338.04 152.056 L340.1 150.484 L342.16 148.908 L344.22 147.327 L346.28 145.742 L348.34 144.152 L350.4 142.558 L352.46 140.959 L354.52 139.355 L356.58 137.747 L358.64 136.134 L360.7 134.516 L362.76 132.894 L364.82 131.267 L366.88 129.635 L368.94 127.998 L371 126.357" fill="none" stroke="#065e89" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M62 187.453L371 187.453" fill="none" stroke="#4c6374" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+  <g clip-path="url(#panel62_115)">
+  <path d="M103.2 303.83 L318.719 187.453" fill="none" stroke="#b4431f" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <circle cx="103.2" cy="303.83" r="5.8" fill="#065e89" stroke="#ffffff" stroke-width="1.6"/>
+  <circle cx="318.719" cy="187.453" r="5.1" fill="#b4431f" stroke="#ffffff" stroke-width="1.6"/>
+  <circle cx="289.977" cy="187.453" r="4.5" fill="#065e89" stroke="#ffffff" stroke-width="1.6"/>
+  <text x="263.88" y="298.424" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="22" fill="#b4431f">75.69°</text>
+  <path d="M318.719 273.491L318.719 196.509" fill="none" stroke="#b4431f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+  <text x="215.813" y="160.763" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="22" fill="#065e89">73.60°</text>
+  <path d="M255.64 156.208L287.913 180.66" fill="none" stroke="#065e89" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+  <path d="M52 82L84 82" fill="none" stroke="#065e89" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="94" y="88.51" text-anchor="start" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#065e89">Period</text>
+  <path d="M208 82L240 82" fill="none" stroke="#b4431f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="250" y="88.51" text-anchor="start" font-family="Liberation Serif, Times New Roman, serif" font-size="21" fill="#b4431f">Tangent</text>
+  <text x="214" y="421.82" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="22" fill="#4c6374">Release angle</text>
+  <defs><clipPath id="panel496_115"><rect x="496" y="115" width="269" height="240"/></clipPath></defs>
+  <path d="M505.45 355L505.45 115" fill="none" stroke="#e6edf1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M505.45 355L505.45 360" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="505.45" y="378.94" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="19" fill="#4c6374">0</text>
+  <path d="M568.447 355L568.447 115" fill="none" stroke="#e6edf1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M568.447 355L568.447 360" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="568.447" y="378.94" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="19" fill="#4c6374">1</text>
+  <path d="M631.445 355L631.445 115" fill="none" stroke="#e6edf1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M631.445 355L631.445 360" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="631.445" y="378.94" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="19" fill="#4c6374">2</text>
+  <path d="M694.443 355L694.443 115" fill="none" stroke="#e6edf1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M694.443 355L694.443 360" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="694.443" y="378.94" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="19" fill="#4c6374">3</text>
+  <path d="M757.44 355L757.44 115" fill="none" stroke="#e6edf1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M757.44 355L757.44 360" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="757.44" y="378.94" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="19" fill="#4c6374">4</text>
+  <path d="M496 122.423L765 122.423" fill="none" stroke="#e6edf1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M490 122.423L496 122.423" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="485" y="128.313" text-anchor="end" font-family="Liberation Serif, Times New Roman, serif" font-size="19" fill="#4c6374">1</text>
+  <path d="M496 171.907L765 171.907" fill="none" stroke="#e6edf1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M490 171.907L496 171.907" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="485" y="177.797" text-anchor="end" font-family="Liberation Serif, Times New Roman, serif" font-size="19" fill="#4c6374">10⁻³</text>
+  <path d="M496 221.392L765 221.392" fill="none" stroke="#e6edf1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M490 221.392L496 221.392" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="485" y="227.282" text-anchor="end" font-family="Liberation Serif, Times New Roman, serif" font-size="19" fill="#4c6374">10⁻⁶</text>
+  <path d="M496 270.876L765 270.876" fill="none" stroke="#e6edf1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M490 270.876L496 270.876" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="485" y="276.766" text-anchor="end" font-family="Liberation Serif, Times New Roman, serif" font-size="19" fill="#4c6374">10⁻⁹</text>
+  <path d="M496 320.361L765 320.361" fill="none" stroke="#e6edf1" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M490 320.361L496 320.361" fill="none" stroke="#b5c9d3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="485" y="326.251" text-anchor="end" font-family="Liberation Serif, Times New Roman, serif" font-size="19" fill="#4c6374">10⁻¹²</text>
+  <path d="M496 115L496 355" fill="none" stroke="#b5c9d3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M496 355L765 355" fill="none" stroke="#b5c9d3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g clip-path="url(#panel496_115)">
+  <path d="M505.45 132.156 L568.447 144.464 L631.445 172.599 L694.443 228.455 L757.44 340.26" fill="none" stroke="#065e89" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <circle cx="505.45" cy="132.156" r="5" fill="#065e89" stroke="#ffffff" stroke-width="1.6"/>
+  <circle cx="568.447" cy="144.464" r="5" fill="#065e89" stroke="#ffffff" stroke-width="1.6"/>
+  <circle cx="631.445" cy="172.599" r="5" fill="#065e89" stroke="#ffffff" stroke-width="1.6"/>
+  <circle cx="694.443" cy="228.455" r="5" fill="#065e89" stroke="#ffffff" stroke-width="1.6"/>
+  <circle cx="757.44" cy="340.26" r="5" fill="#065e89" stroke="#ffffff" stroke-width="1.6"/>
+  <g clip-path="url(#panel496_115)">
+  <path d="M505.45 132.156 L568.447 144.464 L631.445 172.597 L694.443 225.035 L757.44 231.972" fill="none" stroke="#b4431f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  </g>
+  <circle cx="505.45" cy="132.156" r="7" fill="none" stroke="#b4431f" stroke-width="2"/>
+  <circle cx="568.447" cy="144.464" r="7" fill="none" stroke="#b4431f" stroke-width="2"/>
+  <circle cx="631.445" cy="172.597" r="7" fill="none" stroke="#b4431f" stroke-width="2"/>
+  <circle cx="694.443" cy="225.035" r="7" fill="none" stroke="#b4431f" stroke-width="2"/>
+  <circle cx="757.44" cy="231.972" r="7" fill="none" stroke="#b4431f" stroke-width="2"/>
+  <path d="M431 82L463 82" fill="none" stroke="#065e89" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="473" y="88.2" text-anchor="start" font-family="Liberation Serif, Times New Roman, serif" font-size="20" fill="#065e89">h = 0.001</text>
+  <path d="M604 82L636 82" fill="none" stroke="#b4431f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 5"/>
+  <text x="646" y="88.2" text-anchor="start" font-family="Liberation Serif, Times New Roman, serif" font-size="20" fill="#b4431f">h = 0.0001</text>
+  <text x="623" y="421.82" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="22" fill="#4c6374">Corrections made</text>
+</svg>

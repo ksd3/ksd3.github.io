@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="366" viewBox="0 0 960 366"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Evaluating a polynomial and its tangent at one</title>
+  <desc id="desc">At x = 1 the parabolas f and g have heights three and one, while their
+    common tangent has height two. As the quadratic coefficient c varies, the height of
+    the curve changes as 2 + c, but the height of the tangent stays at two.</desc>
+  <rect width="960" height="366" fill="white"/>
+  <g font-family="Liberation Serif, Times New Roman, serif" fill="#192531">
+    <g font-size="21">
+      <path d="M76 23h32" stroke="#006da8" stroke-width="3.5"/>
+      <path d="M197 23h32" stroke="#c44b15" stroke-width="3.5"/>
+      <path d="M318 23h32 M766 23h32" stroke="#192531" stroke-width="2.3" stroke-dasharray="7 5"/>
+      <path d="M561 23h32" stroke="#7048a3" stroke-width="3.5"/>
+      <text x="118" y="29" font-style="italic">f(x)</text>
+      <text x="239" y="29" font-style="italic">g(x)</text>
+      <text x="360" y="29">1 + <tspan font-style="italic">x</tspan></text>
+      <text x="604" y="29">Curve: 2 + <tspan font-style="italic">c</tspan></text>
+      <text x="809" y="29">Tangent: 2</text>
+    </g>
+    <g fill="none">
+      <path d="M56 50H448V322H56Z M544 50H936V322H544Z" stroke="#c9d1da"/>
+      <path d="M56 118H448 M56 186H448 M56 254H448 M280 50V322
+               M544 118H936 M544 186H936 M544 254H936" stroke="#e5e9ef"/>
+      <path d="M168 50V322 M740 50V322 M56 322H448 M544 322H936" stroke="#9ba7b5"/>
+      <path d="M392 50V322 M600 254V322 M880 118V322" stroke="#8196a8" stroke-width="1.5" stroke-dasharray="5 5"/>
+    </g>
+    <g font-size="18" fill="#394858">
+      <g text-anchor="end">
+        <text x="44" y="124">3</text>
+        <text x="44" y="192">2</text>
+        <text x="44" y="260">1</text>
+        <text x="44" y="328">0</text>
+        <text x="532" y="124">3</text>
+        <text x="532" y="192">2</text>
+        <text x="532" y="260">1</text>
+        <text x="532" y="328">0</text>
+      </g>
+      <g text-anchor="middle">
+        <text x="168" y="348">0</text>
+        <text x="280" y="348">0.5</text>
+        <text x="392" y="348">1</text>
+        <text x="600" y="348">&#8722;1</text>
+        <text x="740" y="348">0</text>
+        <text x="880" y="348">1</text>
+      </g>
+      <text x="35" y="63" font-style="italic">y</text>
+      <text x="440" y="348" font-style="italic">x</text>
+      <text x="928" y="348" font-style="italic">c</text>
+    </g>
+    <!-- Both panels use 68 pixels per unit of height; the horizontal scales are 224 and 140. -->
+    <g transform="translate(168 322)" fill="none">
+      <path d="M-112 -51Q84 -51 280 -259.25" stroke="#006da8" stroke-width="3.5"/>
+      <path d="M-112 -17Q84 -136 280 -46.75" stroke="#c44b15" stroke-width="3.5"/>
+      <path d="M-112 -34L280 -153" stroke="#192531" stroke-width="2.3" stroke-dasharray="7 5"/>
+      <circle cy="-68" r="4.5" fill="#192531"/>
+    </g>
+    <g transform="translate(740 322)">
+      <path d="M-196 -40.8L196 -231.2" stroke="#7048a3" stroke-width="3.5"/>
+      <path d="M-196 -136H196" stroke="#192531" stroke-width="2.3" stroke-dasharray="7 5"/>
+    </g>
+    <g stroke="white" stroke-width="1.8">
+      <circle cx="392" cy="118" r="7" fill="#006da8"/>
+      <circle cx="392" cy="186" r="7" fill="#192531"/>
+      <circle cx="392" cy="254" r="7" fill="#c44b15"/>
+      <circle cx="880" cy="118" r="7" fill="#006da8"/>
+      <circle cx="740" cy="186" r="7" fill="#192531"/>
+      <circle cx="600" cy="254" r="7" fill="#c44b15"/>
+    </g>
+  </g>
+</svg>

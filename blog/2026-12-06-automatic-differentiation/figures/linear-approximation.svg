@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="448" viewBox="0 0 820 448"
+     role="img" aria-labelledby="title desc">
+  <title id="title">The parabola y = x² and its linear approximation at x = 1/2</title>
+  <desc id="desc">The dashed line y = x − 1/4 touches the blue parabola at (1/2, 1/4).
+    The right panel enlarges the outlined rectangle fourfold in each direction.
+    At horizontal distances 1 and 1/4 from the point of contact, the orange vertical
+    gaps between the line and the curve are 1 and 1/16, respectively.</desc>
+  <defs>
+    <clipPath id="window"><rect x="-160" y="-284" width="368" height="372"/></clipPath>
+    <g id="step" stroke-width="1.8">
+      <path d="M0 4V126 M128 -123V-24 M128 28V126" stroke="#a5b5c2" stroke-dasharray="6 5"/>
+      <path d="M0 126H128 M0 118V134 M128 118V134" stroke="#263746" stroke-width="2.2"/>
+    </g>
+    <g id="tangent">
+      <path d="M-88 88L208 -208" stroke="#172f40" stroke-width="4.5" stroke-dasharray="14 8" stroke-dashoffset="4.5"/>
+      <circle r="6.5" fill="#172f40" stroke="white" stroke-width="2"/>
+      <path d="M94 -84L115 -23" stroke="#172f40" stroke-width="1.8"/>
+      <text x="131" y="10" fill="#172f40" font-size="33"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">x</tspan> − ¼</text>
+    </g>
+    <circle id="approximation" cx="128" cy="-128" r="6.5" fill="#172f40" stroke="white" stroke-width="2"/>
+    <circle id="value" r="6.5" fill="#006da8" stroke="white" stroke-width="2"/>
+    <text id="curve-label" font-size="34" fill="#005e91"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">x</tspan>²</text>
+  </defs>
+  <rect width="820" height="448" fill="white"/>
+  <g font-family="Liberation Serif, Times New Roman, serif" font-size="30" fill="#192531" text-anchor="middle">
+    <!-- Relative to the point of contact, (X,Y) = (128h, -128(h+h²)). -->
+    <g transform="translate(168 296)">
+      <rect x="-160" y="-284" width="368" height="372" fill="#fbfdff" stroke="#bdcbd6" stroke-width="1.8"/>
+      <rect x="-40" y="-71" width="92" height="93" fill="#f1ecfa"/>
+      <use href="#step"/>
+      <path d="M-160 -40Q24 236 208 -546" clip-path="url(#window)" fill="none" stroke="#006da8" stroke-width="5"/>
+      <use href="#tangent"/>
+      <rect x="-40" y="-71" width="92" height="93" fill="none" stroke="#7048a3" stroke-width="2.6"/>
+      <use href="#curve-label" x="-29" y="-156"/>
+      <path d="M24 -165L87 -165" stroke="#006da8" stroke-width="1.8"/>
+      <path d="M128 -128V-256" stroke="#c44b15" stroke-width="5.5"/>
+      <use href="#value" x="128" y="-256"/>
+      <use href="#approximation"/>
+      <text x="152" y="-183" fill="#a33a0d">1</text>
+      <text x="64" y="136" stroke="white" stroke-width="12" paint-order="stroke"><tspan font-style="italic">h</tspan> = 1</text>
+    </g>
+    <g fill="#7048a3">
+      <path d="M386 208H434L424 199 M434 208L424 217" fill="none" stroke="#7048a3" stroke-width="2.8"/>
+      <text x="410" y="192">4×</text>
+    </g>
+    <!-- The same point and the same tangent at four times the scale, (X,Y) = (512h, -512(h+h²)). -->
+    <g transform="translate(604 296)">
+      <rect x="-160" y="-284" width="368" height="372" fill="#fbfdff" stroke="#7048a3" stroke-width="2.6"/>
+      <use href="#step"/>
+      <path d="M-160 110Q24 41 208 -292.5" clip-path="url(#window)" fill="none" stroke="#006da8" stroke-width="5"/>
+      <use href="#tangent"/>
+      <use href="#curve-label" x="-29" y="-156"/>
+      <path d="M24 -165L107 -142" stroke="#006da8" stroke-width="1.8"/>
+      <path d="M128 -128V-160" stroke="#c44b15" stroke-width="5.5"/>
+      <use href="#value" x="128" y="-160"/>
+      <use href="#approximation"/>
+      <path d="M129 -144L158 -131" stroke="#c44b15" stroke-width="1.8"/>
+      <text x="169" y="-105" fill="#a33a0d">1/16</text>
+      <text x="64" y="136" stroke="white" stroke-width="12" paint-order="stroke"><tspan font-style="italic">h</tspan> = 1/4</text>
+    </g>
+  </g>
+</svg>

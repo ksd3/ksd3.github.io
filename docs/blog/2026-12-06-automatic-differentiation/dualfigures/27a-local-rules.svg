@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="418" viewBox="0 0 800 418" role="img" aria-labelledby="title desc">
+  <title id="title">Addition and multiplication of two pairs</title>
+  <desc id="desc">For addition, the two incoming derivatives are added. For multiplication, the derivative of each argument is first multiplied by the value of the other argument.</desc>
+  <rect x="0" y="0" width="800" height="418" rx="0" stroke="none" stroke-width="1.5" fill="#ffffff"/>
+  <path d="M400 20L400 395" fill="none" stroke="#d5e0e7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="200" y="42.37" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="27" fill="#172d41">Addition</text>
+  <text x="600" y="42.37" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="27" fill="#172d41">Multiplication</text>
+  <path d="M22 63L378 63" fill="none" stroke="#d5e0e7" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M422 63L778 63" fill="none" stroke="#d5e0e7" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="199" y="104.75" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="25" fill="#4c6374">y = a + c</text>
+  <text x="600" y="104.75" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="25" fill="#4c6374">b = t × u</text>
+  <rect x="59" y="138" width="134" height="46" rx="6" stroke="none" stroke-width="1.5" fill="#e5f3fa"/>
+  <text x="126" y="169.37" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="27" fill="#065e89">a</text>
+  <rect x="210" y="138" width="134" height="46" rx="6" stroke="none" stroke-width="1.5" fill="#ffefe5"/>
+  <text x="277" y="169.37" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="27" fill="#b4431f">ȧ ε</text>
+  <text x="202" y="167.2" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="20" fill="#4c6374">+</text>
+  <rect x="59" y="195" width="134" height="46" rx="6" stroke="none" stroke-width="1.5" fill="#e5f3fa"/>
+  <text x="126" y="226.37" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="27" fill="#065e89">c</text>
+  <rect x="210" y="195" width="134" height="46" rx="6" stroke="none" stroke-width="1.5" fill="#ffefe5"/>
+  <text x="277" y="226.37" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="27" fill="#b4431f">ċ ε</text>
+  <text x="202" y="224.2" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="20" fill="#4c6374">+</text>
+  <text x="34" y="227.61" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="31" fill="#172d41">+</text>
+  <rect x="59" y="270" width="134" height="46" rx="6" stroke="none" stroke-width="1.5" fill="#e5f3fa"/>
+  <text x="126" y="301.37" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="27" fill="#065e89">a + c</text>
+  <rect x="210" y="270" width="134" height="46" rx="6" stroke="none" stroke-width="1.5" fill="#ffefe5"/>
+  <text x="277" y="301.37" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="27" fill="#b4431f">(ȧ + ċ) ε</text>
+  <text x="202" y="299.2" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="20" fill="#4c6374">+</text>
+  <path d="M45 257L355 257" fill="none" stroke="#4c6374" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="567" y="161.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#172d41">t</text>
+  <text x="701" y="161.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#172d41">ṫ ε</text>
+  <text x="458" y="216.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#172d41">u</text>
+  <text x="458" y="277.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#172d41">u̇ ε</text>
+  <path d="M429 179L772 179" fill="none" stroke="#4c6374" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M491 130L491 303" fill="none" stroke="#4c6374" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="504" y="184" width="126" height="52" rx="6" stroke="none" stroke-width="1.5" fill="#e5f3fa"/>
+  <text x="567" y="218.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#065e89">tu</text>
+  <rect x="638" y="184" width="126" height="52" rx="6" stroke="none" stroke-width="1.5" fill="#ffefe5"/>
+  <text x="701" y="218.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#b4431f">uṫ ε</text>
+  <rect x="504" y="245" width="126" height="52" rx="6" stroke="none" stroke-width="1.5" fill="#ffefe5"/>
+  <text x="567" y="279.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#b4431f">t u̇ ε</text>
+  <rect x="638" y="245" width="126" height="52" rx="6" stroke="none" stroke-width="1.5" fill="#f1f5f7"/>
+  <text x="701" y="279.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#4c6374">ṫ u̇ ε²</text>
+  <path d="M660 286L741 252" fill="none" stroke="#4c6374" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22 337L378 337" fill="none" stroke="#d5e0e7" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M422 337L778 337" fill="none" stroke="#d5e0e7" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="200" y="384.99" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="29" fill="#b4431f">ẏ = ȧ + ċ</text>
+  <text x="600" y="384.99" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="29" fill="#b4431f">ḃ = uṫ + t u̇</text>
+</svg>

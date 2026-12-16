@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="419" viewBox="0 0 800 419" role="img" aria-labelledby="title desc">
+  <title id="title">Two ways of obtaining the same covector</title>
+  <desc id="desc">Starting with a vector w in W, we can form its covector and pull it back, or apply the adjoint and then form the covector in V. Both routes give the functional that sends v to the inner product of w and Av.</desc>
+  <rect x="0" y="0" width="800" height="419" rx="0" stroke="none" stroke-width="1.5" fill="#ffffff"/>
+  <text x="400" y="37.99" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="29" fill="#172d41">Two ways of obtaining the same covector</text>
+  <path d="M27 58L773 58" fill="none" stroke="#d5e0e7" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="43" y="83" width="216" height="96" rx="8" stroke="#065e89" stroke-width="1.7" fill="#e5f3fa"/>
+  <text x="151" y="120.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#065e89" font-style="italic">Vector in V</text>
+  <text x="151" y="156.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#065e89">u = A†w</text>
+  <rect x="541" y="83" width="216" height="96" rx="8" stroke="#065e89" stroke-width="1.7" fill="#e5f3fa"/>
+  <text x="649" y="120.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#065e89" font-style="italic">Vector in W</text>
+  <text x="649" y="156.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#065e89">w</text>
+  <rect x="43" y="279" width="216" height="96" rx="8" stroke="#b4431f" stroke-width="1.7" fill="#ffefe5"/>
+  <text x="151" y="316.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#b4431f" font-style="italic">Covector on V</text>
+  <text x="151" y="352.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#b4431f">Pu</text>
+  <rect x="541" y="279" width="216" height="96" rx="8" stroke="#b4431f" stroke-width="1.7" fill="#ffefe5"/>
+  <text x="649" y="316.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#b4431f" font-style="italic">Covector on W</text>
+  <text x="649" y="352.06" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="26" fill="#b4431f">Qw</text>
+  <path d="M537 131L268.5 131" fill="none" stroke="#065e89" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M263 131L274 135.84L271.58 131L274 126.16Z" fill="#065e89" stroke="#065e89" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="400" y="115.75" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="25" fill="#065e89">Adjoint</text>
+  <text x="400" y="164.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#065e89">P⁻¹ Jᵀ Q</text>
+  <path d="M537 327L268.5 327" fill="none" stroke="#b4431f" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M263 327L274 331.84L271.58 327L274 322.16Z" fill="#b4431f" stroke="#b4431f" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="400" y="309.75" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="25" fill="#b4431f">Pullback</text>
+  <text x="400" y="361.44" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="24" fill="#b4431f">Jᵀ</text>
+  <path d="M151 181L151 270.5" fill="none" stroke="#006e65" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M151 276L155.84 265L151 267.42L146.16 265Z" fill="#006e65" stroke="#006e65" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="176" y="236.75" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="25" fill="#006e65" font-style="italic">P</text>
+  <path d="M649 181L649 270.5" fill="none" stroke="#006e65" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M649 276L653.84 265L649 267.42L644.16 265Z" fill="#006e65" stroke="#006e65" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="624" y="236.75" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="25" fill="#006e65" font-style="italic">Q</text>
+  <text x="400" y="237.68" text-anchor="middle" font-family="Liberation Serif, Times New Roman, serif" font-size="28" fill="#172d41">Pu = Jᵀ Qw</text>
+</svg>
