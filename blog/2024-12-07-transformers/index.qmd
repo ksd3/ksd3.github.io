@@ -2,15 +2,12 @@
 title: "Transformers from scratch in numpy"
 date: 2024-12-07
 date-modified: 2026-12-16
-resources: [transformer.py]
 include-in-header:
   text: |
     <style>
     main p:has(> math[display="block"]) { overflow-x: auto; }
     @media (max-width: 600px) {
       #quarto-content.page-layout-article, main#quarto-document-content { padding-inline: .65rem; }
-      #update-2026 pre.text { padding: .75rem; }
-      #update-2026 pre.text code { white-space: pre-wrap; }
     }
     </style>
 categories: [machine-learning, tutorial, deep-learning]
@@ -24,8 +21,6 @@ Transformers can be used for _sequence-to-sequence_ tasks. Given a sequence of w
 The [original transformer](https://arxiv.org/html/1706.03762v7) is an example of an _encoder-decoder_ architecture. Encoder-decoder architectures take input data, squeeze it into a kind of secret code (often called 'creating a latent representation'), and sometimes decode the squeezed data to perform useful tasks. An example of an encoder-decoder architecture and a task it may be used on would be using an [autoencoder](https://en.wikipedia.org/wiki/Autoencoder) to denoise images.
 
 This page contains an implementation and demonstration of the transformer architecture **from scratch** using as few predefined libraries as possible in order to give the reader an understanding of what really goes on in each step of the process. We avoid using predefined models or implementations of algorithms as much as possible.
-
-_In the [2026 update](#update-2026) I try this again with a decoder-only transformer. This time I leave 'My rabbit likes bananas' out of the training set._
 
 ## Introduction
 
@@ -2244,132 +2239,4 @@ This aims to be an implementation of transformers that works, end-to-end, in num
 
 #### Automatic Differentiation
 
-You may have noticed just how obnoxious implementing backpropagation was. Every single function had to be done manually. Was there a way we could have done it recursively? The answer is yes. This is called _automatic differentiation_. The idea is to keep track of how a calculation is built up from simpler operations whose derivatives we know. For backpropagation we walk through those operations in reverse, using the chain rule and adding up contributions whenever a variable was used more than once. I went into this in a lot more detail in [Autograd for the motivated seventh-grader](../2026-12-06-automatic-differentiation/index.qmd). Libraries such as **PyTorch** do this bookkeeping for you. How would the transformer from scratch look like in PyTorch? [:)](https://github.com/IParraMartin/An-Explanation-Is-All-You-Need/blob/main/model.py)
-
-## 2026 update — My rabbit still likes bananas {#update-2026}
-
-It occurred to me that there was a very easy way of translating the one sentence in my language. I could have written
-
-```python
-def translate(sentence):
-    return "Al mio coniglio piacciono le banane"
-```
-
-and achieved 100% accuracy. How do I find out if the transformer has done something equally stupid?
-
-Let's take the one sentence I want to translate **out of the training set**. My rabbit is now allowed to like apples, pears and strawberries. My dog, cat and horse are allowed to like bananas. There are $4\times4=16$ possible sentences. I'll leave out one fruit per animal and one animal per fruit, giving me twelve training sentences and four to try afterwards.
-
-[Download the complete NumPy implementation](transformer.py){download="transformer.py"}. I ran it with Python 3.13.5 and NumPy 2.5.5. The script contains the data, the random seed and the NumPy version, so all you need to do after downloading it is run
-
-```bash
-uv run transformer.py
-```
-
-### Where did the encoder go?
-
-This time I'll use a **decoder-only transformer** with one block. Let's take one of the twelve training examples and put the English and Italian in the same sequence. The arrow is a word in our vocabulary.
-
-```text
-My rabbit likes apples -> Al mio coniglio piacciono le mele <end>
-```
-
-Slide a finger along this sentence, covering everything to the right of it. When your finger is on `->`, you should predict `Al`. When it's on `mio` you should predict `coniglio`. When it's on `le`, you have to look back at `apples` to figure out that the next word should be `mele`.
-
-```python
-data = np.array([encode(source) + encode(target) for source, target in train])
-x, y = data[:, :-1], data[:, 1:].copy()
-y[:, :len(encode(train[0][0])) - 1] = -1
-```
-
-Why subtract 1? The English sentence and the arrow take up five places. We want to ignore the first _four_ predictions. The fifth prediction is already the first Italian word! `-1` marks a position to leave out of the loss. The causal mask does a different job. It stops the model looking to the right of your finger. With both of these in place we can train on all $12\times7=84$ answers in one pass.
-
-### What changed inside the transformer?
-
-We're still multiplying matrices. Here are the lines that prepare the questions, responses and information in the new version.
-
-```python
-x = p["E"][ids]
-a = x / rms(x)
-q = rotate(heads(a @ p["Q"]), start)
-k = rotate(heads(a @ p["K"]), start)
-v = heads(a @ p["V"])
-```
-
-- `x` has shape $(12,11,32)$ during training. Each of our twelve sentences has eleven input tokens, and each token gets 32 numbers. I divide each vector by its root mean square with a small constant under the square root. This is [RMSNorm](https://arxiv.org/abs/1910.07467) with the scale fixed at one.
-- Remember our unit circle? In [rotary position embeddings](https://arxiv.org/abs/2104.09864) we take pairs of coordinates in a query or key and rotate them through an angle that depends on their position. Rotate two arrows by the same angle and their dot product stays the same. That's how the _difference_ between positions gets into the attention score.
-- There are four query heads of eight numbers apiece. Heads 1 and 2 share a set of keys and values, as do heads 3 and 4. This is [grouped-query attention](https://arxiv.org/abs/2305.13245). We only need to save two sets of keys and values for each token. When we backpropagate, we have to **add** the contributions from both heads that used each set.
-
-What about the little neural network after attention? In the old one we threw away everything below zero with a ReLU. Here we make two projections of the same input `b`. One controls how much of the other gets through. This is [SwiGLU](https://arxiv.org/abs/2002.05202).
-
-```python
-gate, up = b @ p["gate"], b @ p["up"]
-sigmoid = 1 / (1 + np.exp(-gate))
-hidden = (gate * sigmoid) * up
-z = h + hidden @ p["down"]
-```
-
-Finally, I use the very same matrix `E` to look up a word at the beginning and score every word at the end, with `out @ p["E"].T`. This means `E` gets gradients from both operations. If 'rabbit' occurs three times in the batch, `np.add.at` adds all three contributions to the row for 'rabbit'.
-
-<details>
-<summary><strong>Read the whole program, including backpropagation and generation</strong></summary>
-
-```python
-{{< include transformer.py >}}
-```
-
-</details>
-
-### Did it work?
-
-Before training I picked a random direction in each of the eight parameter matrices. I moved a tiny distance in either direction and measured how much the loss changed. For a matrix $W$ and direction $U$, the two numbers that ought to agree are
-
-$$
-\frac{C(W+\epsilon U)-C(W-\epsilon U)}{2\epsilon}
-\quad\text{and}\quad
-\sum_{i,j} U_{ij}\frac{\partial C}{\partial W_{ij}}.
-$$
-
-One particularly easy mistake to check for occurs in the output projection of the attention block. If you multiply by $W_O$ after combining the heads, you have to multiply the incoming gradient by $W_O^T$ on the way back. Here's what I got for the new program with $\epsilon=10^{-5}$, followed by the average loss per Italian token (including `<end>`) using [Adam](https://arxiv.org/abs/1412.6980).
-
-```text
-9984 parameters
-Maximum absolute gradient error (8 directions): 3.25e-11
-After   0 updates, loss = 3.957801
-After  10 updates, loss = 0.341642
-After  50 updates, loss = 0.015220
-After 200 updates, loss = 0.003289
-```
-
-Now we give the model just the English sentence and the arrow. Each time it picks a word, we feed _that word_ back in. We can save the keys and values we've already calculated in a **KV cache**. If the first five tokens are in the cache, the next token has position 5, even though it's the only token we're feeding in. That's the reason for `start` in `rotate`.
-
-```text
-Training: 12/12 exact
-My rabbit likes bananas -> Al mio coniglio piacciono le banane <end>
-My dog likes apples -> Al mio cane piacciono le mele <end>
-My cat likes pears -> Al mio gatto piacciono le pere <end>
-My horse likes strawberries -> Al mio cavallo piacciono le fragole <end>
-Held out: 4/4 exact
-11 cached positions agree with the full pass
-```
-
-For an exact match I required every word, including the end token, to be right. I also checked that the scores for every word in the vocabulary agreed to within $10^{-10}$ when I ran the rabbit sentence one token at a time and all at once.
-
-Now try the other sentence from the talking dog's language.
-
-```text
-My bananas likes rabbit -> Al mio coniglio piacciono le banane <end>
-```
-
-Oh well. The rabbit got its bananas either way. Every training sentence had the same word order, and the animal was always the one doing the liking. Four out of four tells us the model can put familiar animals and fruits together in new combinations within this pattern. We haven't taught it Italian grammar.
-
-### How much attention did the bananas get?
-
-There's one last thing I wanted to know. When the model is sitting at `le`, about to say `banane`, how much attention does each head pay to `bananas`? Counting from zero, `le` is word 9 and `bananas` is word 3, so I printed `weights[0, :, 9, 3]`. Then I changed just the English fruit, keeping the entire Italian prefix fixed. The model saw the rabbit with apples during training and the rabbit with bananas only at test time.
-
-```text
-Attention to bananas: [0.02  0.025 0.042 0.053]
-bananas  P(banane)=0.98499  P(mele)=0.00211
-apples   P(banane)=0.00026  P(mele)=0.99501
-```
-
-At most 5.3% in any one head! Yet changing that one word dropped the probability of `banane` from 98.499% to 0.026%. Go back to $C=BV$. We printed four entries of $B$. We didn't look at the vectors they multiply, what happens to the other weights when we change the input, or what the rest of the network does with the sum. If I want to know whether the rabbit's choice of fruit makes a difference to the answer, I can just change the fruit and ask again.
+You may have noticed just how obnoxious implementing backpropagation was. Every single function had to be done manually. Was there a way we could have done it recursively? The answer is yes. This is called _automatic differentiation_. The idea is to keep track of how a calculation is built up from simpler operations whose derivatives we know. For backpropagation we walk through those operations in reverse, using the chain rule and adding up contributions whenever a variable was used more than once. Libraries such as **PyTorch** do this bookkeeping for you. How would the transformer from scratch look like in PyTorch? [:)](https://github.com/IParraMartin/An-Explanation-Is-All-You-Need/blob/main/model.py)
