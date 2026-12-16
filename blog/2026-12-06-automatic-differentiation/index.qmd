@@ -8141,7 +8141,12 @@ print(f"{x.dual:.6f}  {y.dual:.6f}")
 
 The first row gives the position at $t=1$ and the second its two derivatives with respect to $B$. We wrote `pen.run` to do forward kinematics. The entire dependence on the equations of motion enters through the two dual numbers we supply as the joint angles.
 
-## Image formation and parameter estimation
+## Image formation and parameter estimation {#least-squares-interlude .interlude title-key="Hessian"}
+
+<details class="lecture-interlude" id="least-squares-hessian">
+<summary><strong>Interlude</strong> — Image formation and parameter estimation</summary>
+
+::: {#image-formation-and-parameter-estimation}
 
 One way of improving our estimate of the initial angle would be to measure the position of the second mass at several different times. After all, there's no reason to restrict ourselves to as many measurements as there are unknowns. Suppose, for instance, that we photograph a small bright spot on the mass against a dark background.
 
@@ -8278,12 +8283,7 @@ If $\Delta\mathbf p$ solves these equations, then $\mathbf r-J\Delta\mathbf p$ i
 
 Recalculate $I$ and $J$ at the corrected parameters and repeat. This is the **Gauss–Newton method**. Expanding $Q$ gives the quadratic term $\tfrac12\|J\Delta\mathbf p\|^2$. We've obtained it using only first derivatives of $I$. Under what circumstances is this the entire quadratic term in Taylor's formula for $L$?
 
-### Least squares interlude {#least-squares-interlude .interlude title-key="Hessian"}
-
-<details class="lecture-interlude" id="least-squares-hessian">
-<summary><strong>Interlude</strong> — The Hessian in nonlinear least squares</summary>
-
-::: {#least-squares-body}
+### The Hessian in nonlinear least squares {#least-squares-body}
 
 #### The second derivative of the loss
 
@@ -8322,12 +8322,6 @@ $$
 Replacing $H_L$ by $J^{\mathsf T}J$ gives precisely our Gauss–Newton equation. At a fit with zero residual the omitted term vanishes. It also vanishes for an affine model, however large the residual may be. In the general case its size depends on both the residuals and the curvature of the model.
 
 In our example we can say a little more. The derivative of every pixel intensity with respect to $b$ is the constant $1$. Every second partial derivative of $I_k$ involving $b$ is therefore zero. We have the entire row and column of $H_L$ corresponding to the background. In particular, $\partial^2 L/\partial b^2=169$ at *every* guess.
-
-<button type="button" class="close-interlude" id="close-least-squares-interlude" hidden>Close interlude</button>
-
-:::
-
-</details>
 
 ### Estimating the parameters
 
@@ -8469,11 +8463,19 @@ The roles of the pixels have been interchanged. We now have a million *inputs* a
 
 We've halved the number of rows of the Jacobian and retained every column. Calculating the columns separately by our forward-mode program would require us to examine a million million readings to differentiate a weighted average.
 
+<button type="button" class="close-interlude" id="close-least-squares-interlude" hidden>Close interlude</button>
+
+:::
+
+</details>
+
 ## Reverse-mode automatic differentiation
 
 ### Differentiating the centre of mass
 
-Let us do the calculation for three pixels. Put them at $0,1,2$ along a ruler and call the three readings $a,b,c$. The total mass $S$, the first moment $M$ about the origin and the horizontal coordinate $X$ of the centre of mass are
+We obtained both coordinates of the tip of the pen, and their derivatives with respect to a single angle, in one forward sweep. Suppose we photograph the tip and estimate its horizontal coordinate by taking the centre of light of the photograph. We now have just one coordinate to differentiate, but as many independent readings as there are pixels.
+
+Let us begin with three pixels. Put them at $0,1,2$ along a ruler and call the three readings $a,b,c$. The total mass $S$, the first moment $M$ about the origin and the horizontal coordinate $X$ of the centre of mass are
 
 $$
 S=a+b+c,\qquad M=b+2c,\qquad X=\frac{M}{S}.
@@ -9224,7 +9226,7 @@ The two original images had the same $S$ and the same $C(I)$. Consequently the t
 
 ### The gradient of a scalar loss
 
-In fitting a Gaussian to the image of a star we used all $169$ readings. We calculated the $169\times 4$ Jacobian one column at a time, although the quantity we wished to minimize was a single real number,
+Consider the [image of a star](#the-point-spread-function) on a $13\times13$ array. Let $I(\mathbf p)$ be the $169$ intensities calculated from the position $(x,y)$, peak intensity $a$ and background $b$, and let $\mathbf d$ be the observed readings. We can calculate the $169\times 4$ Jacobian one column at a time, although the quantity we wish to minimize is a single real number,
 
 $$
 L(\mathbf p)=\tfrac12\|I(\mathbf p)-\mathbf d\|^2.
@@ -9256,7 +9258,7 @@ $$
       \frac{aq(i-y)}{\sigma^2},\,q,\,1\right).
 $$
 
-Each operation in `camera.steps` is named by its row and column. Let us register its rule and check the result against the matrix we know how to calculate.
+Each operation in [`camera.steps`](#the-point-spread-function) is named by its row and column. Let us register its rule and check the result against the matrix calculated by [`linearize`](#estimating-the-parameters).
 
 ```python
 def pixel_rule(i, j):

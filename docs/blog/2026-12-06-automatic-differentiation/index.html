@@ -116,6 +116,42 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 <style>
+/* On wide screens centre the text, leaving room for the fixed contents column. */
+@media (min-width: 993px) {
+  body:not(.fullcontent) #quarto-content.page-layout-article {
+    margin-left: max(var(--sidebar-width), (100% - var(--content-max-width)) / 2);
+    justify-content: center;
+  }
+}
+
+/* The eight controls stay outside Quarto's collapsible lists. */
+#interlude-controls {
+  display: grid;
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border-color);
+}
+#interlude-controls button {
+  padding: 0.32rem 0.56rem;
+  text-align: left;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--link-color);
+  font: 0.82rem/1.3 "Source Sans Pro", sans-serif;
+}
+#interlude-controls button::before {
+  content: "▸";
+  display: inline-block;
+  width: 0.86rem;
+}
+#interlude-controls button[aria-expanded="true"]::before { content: "▾"; }
+#interlude-controls button:hover,
+#interlude-controls button[aria-expanded="true"] {
+  background: var(--bg-color);
+  color: var(--link-hover);
+}
+
 /* Keep long formulae and comparison tables inside the text column. */
 main math { max-width: 100%; overflow-x: auto; }
 pre.jacobian-output code { white-space: pre-wrap; }
@@ -186,6 +222,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const tab = document.title;
   const interludes = [...document.querySelectorAll("details.lecture-interlude")];
   const titles = [original, ...JSON.parse(document.getElementById("interlude-titles").textContent)];
+  const controls = document.createElement("div");
+  controls.id = "interlude-controls";
+  controls.setAttribute("role", "group");
+  controls.setAttribute("aria-label", "Interludes");
+  document.getElementById("toc-title")?.after(controls);
 
   function updateTitle() {
     // Each interlude owns one bit, in article order, regardless of click order.
@@ -200,11 +241,23 @@ document.addEventListener("DOMContentLoaded", () => {
     document.title = tab.replace(original, () => title);
   }
 
-  for (const interlude of interludes) {
+  for (const [i, interlude] of interludes.entries()) {
     const summary = interlude.querySelector("summary");
     const parent = interlude.closest("section");
     const toc = document.getElementById("toc-" + parent.id);
-    const closedLabel = toc?.textContent;
+    const label = toc?.textContent ?? "Interlude " + (i + 1);
+    interlude.open = false;
+    summary.querySelector("strong").textContent = label;
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.textContent = label;
+    toggle.setAttribute("aria-controls", interlude.id);
+    toggle.addEventListener("click", () => {
+      interlude.open = !interlude.open;
+      parent.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+    controls.append(toggle);
+
     const topics = document.createElement("ul");
     const sections = interlude.querySelectorAll(":scope > div > section");
     for (const section of sections) {
@@ -215,8 +268,6 @@ document.addEventListener("DOMContentLoaded", () => {
       item.append(link);
       topics.append(item);
     }
-    toc?.setAttribute("aria-controls", interlude.id);
-    toc?.addEventListener("click", () => { interlude.open = true; });
 
     // Reveal topics in the sidebar only as we reach them in the text.
     function syncTopics() {
@@ -228,9 +279,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function syncInterlude() {
       updateTitle();
+      toggle.setAttribute("aria-expanded", interlude.open);
       if (toc) {
-        toc.setAttribute("aria-expanded", interlude.open);
-        toc.textContent = interlude.open ? parent.dataset.openLabel : closedLabel;
+        toc.parentElement.hidden = !interlude.open;
+        toc.textContent = interlude.open ? parent.dataset.openLabel : label;
         if (interlude.open) toc.after(topics);
         else topics.remove();
       }
@@ -241,7 +293,13 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       syncTopics();
     }
-    interlude.addEventListener("toggle", syncInterlude);
+    interlude.addEventListener("toggle", () => {
+      // Closing a bookmarked section should keep it closed on refresh.
+      if (!interlude.open && location.hash && parent.contains(document.getElementById(location.hash.slice(1)))) {
+        history.replaceState(history.state, "", location.pathname + location.search);
+      }
+      syncInterlude();
+    });
     window.addEventListener("scroll", syncTopics, { passive: true });
     window.addEventListener("resize", syncTopics);
     syncInterlude();
@@ -259,6 +317,9 @@ document.addEventListener("DOMContentLoaded", () => {
   function revealTarget() {
     const target = document.getElementById(location.hash.slice(1));
     if (!target) return;
+    if (target.matches("section.interlude")) {
+      target.querySelector("details.lecture-interlude").open = true;
+    }
     for (let node = target; node; node = node.parentElement) {
       if (node.matches("details")) node.open = true;
     }
@@ -578,16 +639,7 @@ document.addEventListener("DOMContentLoaded", () => {
   <li><a href="#mechanics-interlude" id="toc-mechanics-interlude" class="nav-link" data-scroll-target="#mechanics-interlude">Interlude 5</a></li>
   <li><a href="#sensitivity-of-a-coupled-system" id="toc-sensitivity-of-a-coupled-system" class="nav-link" data-scroll-target="#sensitivity-of-a-coupled-system">Sensitivity of a coupled system</a></li>
   </ul></li>
-  <li><a href="#image-formation-and-parameter-estimation" id="toc-image-formation-and-parameter-estimation" class="nav-link" data-scroll-target="#image-formation-and-parameter-estimation">Image formation and parameter estimation</a>
-  <ul class="collapse">
-  <li><a href="#the-point-spread-function" id="toc-the-point-spread-function" class="nav-link" data-scroll-target="#the-point-spread-function">The point spread function</a></li>
-  <li><a href="#the-jacobian-of-the-image" id="toc-the-jacobian-of-the-image" class="nav-link" data-scroll-target="#the-jacobian-of-the-image">The Jacobian of the image</a></li>
-  <li><a href="#nonlinear-least-squares" id="toc-nonlinear-least-squares" class="nav-link" data-scroll-target="#nonlinear-least-squares">Nonlinear least squares</a></li>
   <li><a href="#least-squares-interlude" id="toc-least-squares-interlude" class="nav-link" data-scroll-target="#least-squares-interlude">Interlude 6</a></li>
-  <li><a href="#estimating-the-parameters" id="toc-estimating-the-parameters" class="nav-link" data-scroll-target="#estimating-the-parameters">Estimating the parameters</a></li>
-  <li><a href="#identifiability-and-the-separation-of-two-stars" id="toc-identifiability-and-the-separation-of-two-stars" class="nav-link" data-scroll-target="#identifiability-and-the-separation-of-two-stars">Identifiability and the separation of two stars</a></li>
-  <li><a href="#a-million-pixels" id="toc-a-million-pixels" class="nav-link" data-scroll-target="#a-million-pixels">A million pixels</a></li>
-  </ul></li>
   <li><a href="#reverse-mode-automatic-differentiation" id="toc-reverse-mode-automatic-differentiation" class="nav-link" data-scroll-target="#reverse-mode-automatic-differentiation">Reverse-mode automatic differentiation</a>
   <ul class="collapse">
   <li><a href="#differentiating-the-centre-of-mass" id="toc-differentiating-the-centre-of-mass" class="nav-link" data-scroll-target="#differentiating-the-centre-of-mass">Differentiating the centre of mass</a></li>
@@ -7108,8 +7160,13 @@ Close interlude
 <p>The first row gives the position at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t=1</annotation></semantics></math> and the second its two derivatives with respect to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>. We wrote <code>pen.run</code> to do forward kinematics. The entire dependence on the equations of motion enters through the two dual numbers we supply as the joint angles.</p>
 </section>
 </section>
-<section id="image-formation-and-parameter-estimation" class="level2">
-<h2 class="anchored" data-anchor-id="image-formation-and-parameter-estimation">Image formation and parameter estimation</h2>
+<section id="least-squares-interlude" class="level2 interlude" data-open-label="Image formation and parameter estimation">
+<h2 class="interlude anchored" data-open-label="Image formation and parameter estimation" data-anchor-id="least-squares-interlude">Interlude 6</h2>
+<details class="lecture-interlude" id="least-squares-hessian">
+<summary>
+<strong>Interlude</strong> — Image formation and parameter estimation
+</summary>
+<div id="image-formation-and-parameter-estimation">
 <p>One way of improving our estimate of the initial angle would be to measure the position of the second mass at several different times. After all, there’s no reason to restrict ourselves to as many measurements as there are unknowns. Suppose, for instance, that we photograph a small bright spot on the mass against a dark background.</p>
 <p>How accurately can we locate the spot in a <em>single</em> exposure? Taking the row and column of the brightest pixel as our estimate would be much like timing the pendulum by counting whole steps. In each case the neighbouring readings contain information we’re discarding.</p>
 <section id="the-point-spread-function" class="level3">
@@ -7213,13 +7270,8 @@ J^{\mathsf T}J\Delta\mathbf p=J^{\mathsf T}\mathbf r.
 <p>If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi mathvariant="bold-italic">𝒑</mi></mrow><annotation encoding="application/x-tex">\Delta\mathbf p</annotation></semantics></math> solves these equations, then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒓</mi><mo>−</mo><mi>J</mi><mi mathvariant="normal">Δ</mi><mi mathvariant="bold-italic">𝒑</mi></mrow><annotation encoding="application/x-tex">\mathbf r-J\Delta\mathbf p</annotation></semantics></math> is orthogonal to every column of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math>. Adding any <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝒗</mi><annotation encoding="application/x-tex">\mathbf v</annotation></semantics></math> to the proposed correction consequently increases <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> by exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false" form="postfix">∥</mo><mi>J</mi><mi mathvariant="bold-italic">𝒗</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\tfrac12\|J\mathbf v\|^2</annotation></semantics></math>. The minimum is unique if the columns are linearly independent.</p>
 <p>Recalculate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math> at the corrected parameters and repeat. This is the <strong>Gauss–Newton method</strong>. Expanding <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> gives the quadratic term <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false" form="postfix">∥</mo><mi>J</mi><mi mathvariant="normal">Δ</mi><mi mathvariant="bold-italic">𝒑</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\tfrac12\|J\Delta\mathbf p\|^2</annotation></semantics></math>. We’ve obtained it using only first derivatives of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math>. Under what circumstances is this the entire quadratic term in Taylor’s formula for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>?</p>
 </section>
-<section id="least-squares-interlude" class="level3 interlude" data-open-label="Least squares interlude">
-<h3 class="interlude anchored" data-open-label="Least squares interlude" data-anchor-id="least-squares-interlude">Interlude 6</h3>
-<details class="lecture-interlude" id="least-squares-hessian">
-<summary>
-<strong>Interlude</strong> — The Hessian in nonlinear least squares
-</summary>
-<div id="least-squares-body">
+<section id="least-squares-body" class="level3">
+<h3 class="anchored" data-anchor-id="least-squares-body">The Hessian in nonlinear least squares</h3>
 <section id="the-second-derivative-of-the-loss" class="level4">
 <h4 class="anchored" data-anchor-id="the-second-derivative-of-the-loss">The second derivative of the loss</h4>
 <p>It suffices at first to consider one pixel. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">g(t)</annotation></semantics></math> be its calculated intensity along the line <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold-italic">𝒑</mi><mo>+</mo><mi>t</mi><mi mathvariant="bold-italic">𝒗</mi></mrow><annotation encoding="application/x-tex">\mathbf p+t\mathbf v</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> its measured intensity. Then</p>
@@ -7248,12 +7300,7 @@ H_L\,\Delta\mathbf p=-\nabla L=J^{\mathsf T}\mathbf r.
 </annotation></semantics></math></p>
 <p>Replacing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>L</mi></msub><annotation encoding="application/x-tex">H_L</annotation></semantics></math> by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>J</mi><mi mathvariant="sans-serif">𝖳</mi></msup><mi>J</mi></mrow><annotation encoding="application/x-tex">J^{\mathsf T}J</annotation></semantics></math> gives precisely our Gauss–Newton equation. At a fit with zero residual the omitted term vanishes. It also vanishes for an affine model, however large the residual may be. In the general case its size depends on both the residuals and the curvature of the model.</p>
 <p>In our example we can say a little more. The derivative of every pixel intensity with respect to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> is the constant <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>. Every second partial derivative of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>I</mi><mi>k</mi></msub><annotation encoding="application/x-tex">I_k</annotation></semantics></math> involving <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math> is therefore zero. We have the entire row and column of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>L</mi></msub><annotation encoding="application/x-tex">H_L</annotation></semantics></math> corresponding to the background. In particular, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>∂</mi><mn>2</mn></msup><mi>L</mi><mi>/</mi><mi>∂</mi><msup><mi>b</mi><mn>2</mn></msup><mo>=</mo><mn>169</mn></mrow><annotation encoding="application/x-tex">\partial^2 L/\partial b^2=169</annotation></semantics></math> at <em>every</em> guess.</p>
-<button type="button" class="close-interlude" id="close-least-squares-interlude" hidden="">
-Close interlude
-</button>
 </section>
-</div>
-</details>
 </section>
 <section id="estimating-the-parameters" class="level3">
 <h3 class="anchored" data-anchor-id="estimating-the-parameters">Estimating the parameters</h3>
@@ -7370,13 +7417,19 @@ P_{6,6}(d)=8+90\exp\left(-\frac{d^2}{8\sigma^2}\right)
 <p>Suppose we know very little about the objects in the image and we’d like to calculate the <strong>centroid</strong>, or centre of light, of the entire distribution. We subtract the background and assign to the centre of each pixel a mass proportional to its intensity. We require the total intensity to be positive. How sensitive is the result to an error in any one of the measurements?</p>
 <p>The roles of the pixels have been interchanged. We now have a million <em>inputs</em> and two outputs. A single forward sweep with a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> at the location of the error gives both components of the displacement per unit error. Suppose instead we want the effect of each of the million possible errors on the horizontal coordinate alone.</p>
 <p>We’ve halved the number of rows of the Jacobian and retained every column. Calculating the columns separately by our forward-mode program would require us to examine a million million readings to differentiate a weighted average.</p>
+<button type="button" class="close-interlude" id="close-least-squares-interlude" hidden="">
+Close interlude
+</button>
 </section>
+</div>
+</details>
 </section>
 <section id="reverse-mode-automatic-differentiation" class="level2">
 <h2 class="anchored" data-anchor-id="reverse-mode-automatic-differentiation">Reverse-mode automatic differentiation</h2>
 <section id="differentiating-the-centre-of-mass" class="level3">
 <h3 class="anchored" data-anchor-id="differentiating-the-centre-of-mass">Differentiating the centre of mass</h3>
-<p>Let us do the calculation for three pixels. Put them at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">0,1,2</annotation></semantics></math> along a ruler and call the three readings <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a,b,c</annotation></semantics></math>. The total mass <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>, the first moment <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> about the origin and the horizontal coordinate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> of the centre of mass are</p>
+<p>We obtained both coordinates of the tip of the pen, and their derivatives with respect to a single angle, in one forward sweep. Suppose we photograph the tip and estimate its horizontal coordinate by taking the centre of light of the photograph. We now have just one coordinate to differentiate, but as many independent readings as there are pixels.</p>
+<p>Let us begin with three pixels. Put them at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">0,1,2</annotation></semantics></math> along a ruler and call the three readings <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a,b,c</annotation></semantics></math>. The total mass <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>, the first moment <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> about the origin and the horizontal coordinate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math> of the centre of mass are</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>+</mo><mi>c</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>M</mi><mo>=</mo><mi>b</mi><mo>+</mo><mn>2</mn><mi>c</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>X</mi><mo>=</mo><mfrac><mi>M</mi><mi>S</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
 S=a+b+c,\qquad M=b+2c,\qquad X=\frac{M}{S}.
 </annotation></semantics></math></p>
@@ -7972,7 +8025,7 @@ Close interlude
 <h2 class="anchored" data-anchor-id="backpropagation">Backpropagation</h2>
 <section id="the-gradient-of-a-scalar-loss" class="level3">
 <h3 class="anchored" data-anchor-id="the-gradient-of-a-scalar-loss">The gradient of a scalar loss</h3>
-<p>In fitting a Gaussian to the image of a star we used all <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>169</mn><annotation encoding="application/x-tex">169</annotation></semantics></math> readings. We calculated the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>169</mn><mo>×</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">169\times 4</annotation></semantics></math> Jacobian one column at a time, although the quantity we wished to minimize was a single real number,</p>
+<p>Consider the <a href="#the-point-spread-function">image of a star</a> on a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>13</mn><mo>×</mo><mn>13</mn></mrow><annotation encoding="application/x-tex">13\times13</annotation></semantics></math> array. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝒑</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">I(\mathbf p)</annotation></semantics></math> be the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>169</mn><annotation encoding="application/x-tex">169</annotation></semantics></math> intensities calculated from the position <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x,y)</annotation></semantics></math>, peak intensity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> and background <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>, and let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝒅</mi><annotation encoding="application/x-tex">\mathbf d</annotation></semantics></math> be the observed readings. We can calculate the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>169</mn><mo>×</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">169\times 4</annotation></semantics></math> Jacobian one column at a time, although the quantity we wish to minimize is a single real number,</p>
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝒑</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false" form="postfix">∥</mo><mi>I</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝒑</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi mathvariant="bold-italic">𝒅</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
 L(\mathbf p)=\tfrac12\|I(\mathbf p)-\mathbf d\|^2.
 </annotation></semantics></math></p>
@@ -7994,7 +8047,7 @@ L(\mathbf p)=\tfrac12\|I(\mathbf p)-\mathbf d\|^2.
 \left(\frac{aq(j-x)}{\sigma^2},\,
       \frac{aq(i-y)}{\sigma^2},\,q,\,1\right).
 </annotation></semantics></math></p>
-<p>Each operation in <code>camera.steps</code> is named by its row and column. Let us register its rule and check the result against the matrix we know how to calculate.</p>
+<p>Each operation in <a href="#the-point-spread-function"><code>camera.steps</code></a> is named by its row and column. Let us register its rule and check the result against the matrix calculated by <a href="#estimating-the-parameters"><code>linearize</code></a>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb284"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb284-1"><a href="#cb284-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pixel_rule(i, j):</span>
 <span id="cb284-2"><a href="#cb284-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> reverse(g, z, x, y, a, b):</span>
 <span id="cb284-3"><a href="#cb284-3" aria-hidden="true" tabindex="-1"></a>        dx, dy <span class="op">=</span> j<span class="op">-</span>x, i<span class="op">-</span>y</span>

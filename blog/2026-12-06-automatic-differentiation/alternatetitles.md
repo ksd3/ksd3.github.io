@@ -11,7 +11,7 @@ Each row lists the open interludes in article order. From five interludes onward
 | Functions | Special functions |
 | Period | An independent calculation of the period |
 | Double | The equations of motion of the double pendulum |
-| Hessian | The Hessian in nonlinear least squares |
+| Hessian | Image formation and parameter estimation |
 | Adjoint | What is an adjoint? |
 | Product | Approximating a product |
 
