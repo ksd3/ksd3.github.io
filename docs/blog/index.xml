@@ -15,7 +15,7 @@
   <title>Coded Apertures</title>
   <dc:creator>Kshitij Duraphe</dc:creator>
   <link>https://ksd3.github.io/blog/2026-12-13-coded-aperture-imaging/</link>
-  <description><![CDATA[
+  <description><![CDATA[ 
 
 
 
@@ -27222,6 +27222,50 @@ DM_{obs}=DM_{MW}+DM_{IGM}(z_s)+\sum_{i}^{N_x}\frac{DM_X(M_i,b_{\perp})}{1+z_i}+\
   <category>graduate school</category>
   <guid>https://ksd3.github.io/blog/2024-05-01-bu-courses/</guid>
   <pubDate>Wed, 01 May 2024 04:00:00 GMT</pubDate>
+</item>
+<item>
+  <title></title>
+  <dc:creator>Kshitij Duraphe</dc:creator>
+  <link>https://ksd3.github.io/blog/2026-11-05-weight-space/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<section id="weight-space-editing-for-domain-specific-tasks" class="level1">
+<h1>Weight-space editing for domain-specific tasks</h1>
+<p>The release of <a href="https://rikiyat.github.io/blog/weight-space-programming/">this</a> post 4 days ago sent a niche corner of social media into a frenzy. Frontier models could directly edit the weight space of smaller models, rendering all previous approaches to training worthless. Why spend thousands of hours waiting for gradients to update when you can just tell a bigger model to update its own weights? Just give it a text file that has the weights written directly into it, and tell it to make a few changes with <code>sed</code> and <em>voila</em>, there you go! A model that outperforms purpose-built models for document classification, written <a href="https://nitter.cf/jacsebl/status/2117606206764175543#m">from scratch with Fable</a>! It’s a <a href="https://nitter.cf/jacsebl/status/2117761437019861450#m">brave new world</a>.</p>
+<p>I’d usually harp on about endless inane social media posts I saw over the past few days claiming that this is the future, “it’s over for security”, “Anthropic is going to ban this citing threats”, “this is <em>the</em> moment”. I won’t do that here, but I can’t resist quoting from a few posts that I found especially irritating:</p>
+<ol type="1">
+<li>“Weight space programming has a tax.”</li>
+<li>“Are AI researchers doomed?”</li>
+<li>“Yesterday I learned a new term: weight-space programming. I can’t stop thinking about it. What I liked is that they’re honest about the limits too. On a model that didn’t have a looping problem, Astra couldn’t improve its math at all. Editing weights can remove a blocker, but it can’t add a skill that isn’t there. Still, think about what this could mean: auditing a model just by reading it, fixing bugs without retraining, removing a behavior without a whole new dataset.”</li>
+</ol>
+<p>As usual, social media is ahead of itself. In hindsight, if you stop and think for just a moment, it is obvious that the mechanical task of editing a model’s weights by hand is easily doable by a modern LLM. That it discovers what game a neural network is trained on from its weights alone or (when given a few tools to use) manages to improve a certain parameter is definitely interesting. <em>But is that what’s really going on?</em></p>
+<p>Like any good astrophysicist, I immediately fell for the hype and started using this on models I train at work. I quickly discovered that our hyper-optimized model didn’t actually improve when GPT-6 Astra was told to edit its weights (performance degraded by about 1%) and wrote it off by saying “from quick testing it looks like it’s only for non optimized models?”. Clearly, this was not going to work without rereading the blog post and actually figuring out what the authors did. Then I promptly forgot my misgivings and decided that this project would turn into a STRONG AURA project (which previously produced <a href="https://arxiv.org/abs/2608.22614">this</a>) and drew up a grand plan of experiments that would investigate “idk i guess a natural language description of astropt’s generation process”.</p>
+<p>Even though I was warned by <a href="mjjsmith.com">Mike</a> and <a href="https://www.linkedin.com/in/shashwat-sourav-a40834216">Shashwat</a> to start small (and potentially test Claude and open models) I silently resolved to <em>one-shot</em> the experiment and write a paper over the next 24 hours. To be specific, I was going to test the following conjectures:</p>
+<ul>
+<li>Could Astra/Fable/Opus at max understand the model context given just the raw weights? What if they were given a prompt containing the model architecture? (hypotheses: no, maybe)</li>
+<li>Could they understand what exactly was going on as AstroPT generated a galaxy? (hypothesis: they’d rely on image statistics rather than the underlying physics)</li>
+<li>How garbled would the explanations get if we tested earlier AstroPT checkpoints (from our COLM work) as it was being trained? (hypothesis: refinement as we got closer to the end of the epoch)</li>
+<li>Could any frontier model improve AstroPT’s weights to get better performance on AstroPT’s test set in a single shot? i.e.&nbsp;predicting redshift more or less for free (hypothesis: almost certainly not, we’d be extracting information for free, violating generalized efficient conservation of energy)</li>
+</ul>
+<p>If (but really when) all of these experiments worked out I would then:</p>
+<ul>
+<li>Repeat the experiments weight open-weight models (expecting worse performance)</li>
+<li>Try to get a natural-language explanation of the reasoning of open weight models on galaxy images (note that this is unrelated to AstroPT)</li>
+<li>Ask all frontier models to surgically edit weights to make any smaller models more physics-aligned</li>
+</ul>
+<p>At this point Shashwat agreed with me and pinged the usual suspects (<a href="jwuphysics.github.io">John</a>, <a href="https://amanasci.github.io/">Aman</a>) for perspective while noting that the end result of weight-space editing seemed to be the equivalent of <a href="https://arxiv.org/abs/2308.10248">activation steering</a> because the main result of the blog post was that Astra found a direction that it then subtracted from 2 layers and saved it to weights. But I’d sprinted ahead and implemented <a href="https://transformer-circuits.pub/2026/nla/">natural language autoencoders</a> to interpret astro model weights in natural language. After a bit of stampeding around looking for model weights (along the way, pinging John multiple times and <a href="https://roccoditella.github.io/">Rocco</a> once), I decided I’d collected enough data to queue my experiment.</p>
+<p>But wait, <em>where</em> was I going to execute this experiments? It obviously had to be an agent sandbox</p>
+
+
+</section>
+
+ ]]></description>
+  <guid>https://ksd3.github.io/blog/2026-11-05-weight-space/</guid>
+  <pubDate>Wed, 16 Dec 2026 04:55:42 GMT</pubDate>
 </item>
 </channel>
 </rss>

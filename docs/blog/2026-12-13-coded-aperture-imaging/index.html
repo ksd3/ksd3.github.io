@@ -8,7 +8,7 @@
 
 <meta name="author" content="Kshitij Duraphe">
 <meta name="dcterms.date" content="2026-12-13">
-<meta name="description" content="Geometric optics, decoding, and applications of coded aperture imaging.">
+<meta name="description" content="Coded apertures for the end-of-semester undergraduate">
 
 <title>Coded Apertures – Kshitij Duraphe</title>
 <style>
@@ -26,7 +26,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
 </style>
@@ -269,33 +269,33 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../index.html">
+    <a class="nav-link" href="../../index.html"> 
 <span class="menu-text">Home</span></a>
-  </li>
+  </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../blog/index.html">
+    <a class="nav-link" href="../../blog/index.html"> 
 <span class="menu-text">Blog</span></a>
-  </li>
+  </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../research.html">
+    <a class="nav-link" href="../../research.html"> 
 <span class="menu-text">Research</span></a>
-  </li>
+  </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../textbooks.html">
+    <a class="nav-link" href="../../textbooks.html"> 
 <span class="menu-text">Textbooks</span></a>
-  </li>
+  </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../talks.html">
+    <a class="nav-link" href="../../talks.html"> 
 <span class="menu-text">Talks</span></a>
-  </li>
+  </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../cv.html">
+    <a class="nav-link" href="../../cv.html"> 
 <span class="menu-text">Resume/CV</span></a>
-  </li>
+  </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../template.html">
+    <a class="nav-link" href="../../template.html"> 
 <span class="menu-text">Build Your Own</span></a>
-  </li>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -310,7 +310,7 @@ ul.task-list li input[type="checkbox"] {
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
     <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="2">
     <h2 id="toc-title">On this page</h2>
-
+   
   <ul>
   <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a>
   <ul class="collapse">
@@ -368,7 +368,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    Geometric optics, decoding, and applications of coded aperture imaging.
+    Coded apertures for the end-of-semester undergraduate
   </div>
 </div>
 
@@ -381,17 +381,17 @@ ul.task-list li input[type="checkbox"] {
              <p>Kshitij Duraphe </p>
           </div>
   </div>
-
+    
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
       <p class="date">December 13, 2026</p>
     </div>
   </div>
-
-
+  
+    
   </div>
-
+  
 
 
 </header>
@@ -1190,7 +1190,7 @@ I_j \sim \operatorname{Poisson}(\bar{I}_j), \qquad \mathbb{E}[I_j] = \bar{I}_j, 
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {
+        if (clz.startsWith('code-annotation-')) {                     
           return true;
         }
       }
@@ -1210,11 +1210,11 @@ I_j \sim \operatorname{Poisson}(\bar{I}_j), \qquad \mathbb{E}[I_j] = \bar{I}_j, 
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button,
-          { trigger: "manual",
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();
+        tooltip.show();    
       }
       setTimeout(function() {
         if (tooltip) {
@@ -1291,7 +1291,7 @@ I_j \sim \operatorname{Poisson}(\bar{I}_j), \qquad \mathbb{E}[I_j] = \bar{I}_j, 
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config);
+      window.tippy(el, config); 
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -1366,7 +1366,7 @@ I_j \sim \operatorname{Poisson}(\bar{I}_j), \qquad \mathbb{E}[I_j] = \bar{I}_j, 
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined;
+        let hash = undefined; 
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -1394,7 +1394,7 @@ I_j \sim \operatorname{Poisson}(\bar{I}_j), \qquad \mathbb{E}[I_j] = \bar{I}_j, 
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              }
+              } 
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -1418,7 +1418,7 @@ I_j \sim \operatorname{Poisson}(\bar{I}_j), \qquad \mathbb{E}[I_j] = \bar{I}_j, 
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            }
+            } 
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -1458,7 +1458,7 @@ I_j \sim \operatorname{Poisson}(\bar{I}_j), \qquad \mathbb{E}[I_j] = \bar{I}_j, 
               height = bottom - top;
             }
             if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it
+              // cook up a div (if necessary) and position it 
               let div = window.document.getElementById("code-annotation-line-highlight");
               if (div === null) {
                 div = window.document.createElement("div");

@@ -2,7 +2,7 @@
 title: "Coded Apertures"
 date: 2026-12-13
 categories: [physics, astronomy, computational-imaging]
-description: "Geometric optics, decoding, and applications of coded aperture imaging."
+description: "Coded apertures for the end-of-semester undergraduate"
 image: figures/08_ura_imaging_decoding.png
 format:
   html:

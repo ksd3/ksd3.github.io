@@ -1,5 +1,6 @@
 ---
 title: "Autograd for the motivated seventh-grader"
+description: "Are you a seventh-grader who knows what a hypotenuse is? Then this is for you!"
 date: 2026-12-06
 include-in-header: _interlude.html
 filters:
