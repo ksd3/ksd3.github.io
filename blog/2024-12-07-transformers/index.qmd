@@ -1,18 +1,31 @@
 ---
 title: "Transformers from scratch in numpy"
 date: 2024-12-07
+date-modified: 2026-12-16
+resources: [transformer.py]
+include-in-header:
+  text: |
+    <style>
+    main p:has(> math[display="block"]) { overflow-x: auto; }
+    @media (max-width: 600px) {
+      #quarto-content.page-layout-article, main#quarto-document-content { padding-inline: .65rem; }
+      #update-2026 pre.text { padding: .75rem; }
+      #update-2026 pre.text code { white-space: pre-wrap; }
+    }
+    </style>
 categories: [machine-learning, tutorial, deep-learning]
 description: "An implementation and demonstration of the transformer architecture from scratch using as few predefined libraries as possible."
 ---
 
 # Welcome
 
-Transformers are a type of _sequence to sequence_ model, i.e., given a sequence of characters, which may be split into words, transformers are able to convert that sequence to another sequence in a way that preserves the original sequence's 'meaning' _without using any predefined rules_. An example of a sequence-to-sequence task is text translation, such as converting the English sentence "I ate an apple" into the Italian equivalent: "Ho mangiato una mela." 
+Transformers can be used for _sequence-to-sequence_ tasks. Given a sequence of words, a transformer can learn to produce another sequence that preserves the original sequence's 'meaning' _without us writing down the rules of translation_. An example of a sequence-to-sequence task is text translation, such as converting the English sentence "I ate an apple" into the Italian equivalent: "Ho mangiato una mela."
 
-Transformers are an example of an _encoder-decoder_ architecture. Encoder-decoder architectures take input data, squeeze it into a kind of secret code (often called 'creating a latent representation'), and sometimes decode the squeezed data to perform useful tasks. An example of an encoder-decoder architecture and a task it may be used on would be using an [autoencoder](https://en.wikipedia.org/wiki/Autoencoder) to denoise images.
+The [original transformer](https://arxiv.org/html/1706.03762v7) is an example of an _encoder-decoder_ architecture. Encoder-decoder architectures take input data, squeeze it into a kind of secret code (often called 'creating a latent representation'), and sometimes decode the squeezed data to perform useful tasks. An example of an encoder-decoder architecture and a task it may be used on would be using an [autoencoder](https://en.wikipedia.org/wiki/Autoencoder) to denoise images.
 
 This page contains an implementation and demonstration of the transformer architecture **from scratch** using as few predefined libraries as possible in order to give the reader an understanding of what really goes on in each step of the process. We avoid using predefined models or implementations of algorithms as much as possible.
 
+_In the [2026 update](#update-2026) I try this again with a decoder-only transformer. This time I leave 'My rabbit likes bananas' out of the training set._
 
 ## Introduction
 
@@ -24,11 +37,11 @@ We address the following questions:
 
 ### 1. What is the fundamental principle of a transformer?
 
-The fundamental principle of a transformer is that one-hot vectors can be used to look up particular rows of a matrix, and you can exploit this to selectively extract, combine, and mask information from your input to produce better outputs[^1]. A lot of readers, especially NLP enthusiasts, may immediately have a problem with this statement. After all, we have not used the most famous term associated with a transformer (attention) while stating this fundamental principle. We also did not say anything about feature embeddings, long-range dependencies, contextual relationships, and encodings - all terms that are used when talking/reading about transformers. This is done for two reasons. First, I believe that it is extremely important to understand what exactly is going on in terms of as many elementary operations as possible. I believe that this necessarily precludes using domain-specific jargon. Second, I am tired of reading innumerable blogs[^2], code comments on GitHub[^3], and slides that fail to give you understanding[^4].
+My starting point for understanding a transformer is that one-hot vectors can be used to look up particular rows of a matrix, and you can exploit this to selectively extract, combine, and mask information from your input to produce better outputs[^1]. Replace the one-hot vector with a vector of weights and you can take a weighted sum of the rows. The interesting part is figuring out the weights from the input. A lot of readers, especially NLP enthusiasts, may immediately have a problem with this statement. After all, I've managed to get this far without using the most famous term associated with a transformer (attention). We also did not say anything about feature embeddings, long-range dependencies, contextual relationships, and encodings - all terms that are used when talking/reading about transformers. This is done for two reasons. First, I believe that it is extremely important to understand what exactly is going on in terms of as many elementary operations as possible. I believe that this necessarily precludes using domain-specific jargon. Second, I am tired of reading innumerable blogs[^2], code comments on GitHub[^3], and slides that fail to give you understanding[^4].
 
 ### 2. In very general terms, what does a transformer do?
 
-A transformer takes in a _sequence_ of _elements_ (this sequence is often long), figures out how different elements in that sequence are related, then squeezes that sequence into a list of numbers that capture any inherent 'meaning'[^5]. It then takes that list of numbers and unsqueezes it into a different sequence that tries to preserve the 'meaning' of the original sequence. As shown in the welcome section, transformers can be used for language translation.
+A transformer takes in a _sequence_ of _elements_ (this sequence is often long), figures out how different elements in that sequence are related and represents each element by a list of numbers that depends on its context. The trick is **self-attention**. Each element gets to take a weighted sum of information from the other elements and itself. In our translation example the decoder uses these lists to produce a different sequence that tries to preserve the original 'meaning'[^5]. As shown in the welcome section, transformers can be used for language translation.
 
 ### 3. What specific tasks do we need to do in order to implement a transformer?
 
@@ -40,7 +53,7 @@ A transformer takes in a _sequence_ of _elements_ (this sequence is often long),
 [^2]: This is almost certainly me being lazy/not having any formal training in deep learning, but there _is_ an awful lot of garbage out there, and most of it from full-time machine learning engineers! If I read another variation on 'Transformers have revolutionized the field of natural language processing by leveraging the attention mechanism to embed data and make better predictions'....
 [^3]: The better commented implementations of transformers from scratch that I found were created in 2024. Does this say anything about the field of machine learning?
 [^4]: Slides are often combined with lectures, so I am willing to give this one a pass. They are also often meant for explaining new things to people who already have experience in the field, so it makes sense that I wouldn't understand them. Unsurprisingly: https://sites.astro.caltech.edu/%7Egeorge/ay141/mermin.pdf
-[^5]: As of 2024, anyone claiming that transformers/LLMs can understand and reason like humans is pontificating.
+[^5]: As of 2024, anyone claiming that transformers/LLMs can understand and reason like humans is pontificating. **2026 update.** I now consider generative AI a superintelligence. Whether it reasons the way a human does is a separate question.
 
 ## Preliminaries
 
@@ -71,7 +84,7 @@ def whitespace_tokenizer(sentence: str) -> List[str]:
     #The technique to whitespace tokenize the sentence is to iterate through it, and store each non-whitespace character in current_word. 
     #Once a whitespace is encountered, append the contents of current_word to tokenized_sentence and clear current_word
     for i in sentence:
-        if i==" ":
+        if i.isspace():
             if current_word:
                 tokenized_sentence.append(''.join(current_word)) #append to the list of tokens
                 current_word=[]#reset current_word
@@ -102,57 +115,31 @@ italian_tokenized_sentence=whitespace_tokenizer(italian_sentence)
 
 ### Feeding these words to a computer
 
-How do we feed these words into a computer? One way of doing it would be by assigning each individual word to a real number: ['My', 'rabbit', 'likes', 'bananas'] -> ['935.88', '-28124.4483957', '3', '-2']. This is inefficient, as the amount of precision you would need to implement would increase computatational costs and storage requirements. A better way of storing a word would be to store it in a vector. Here is how we can do this. Given a vector, stored as a column matrix with $N$ rows, where $N$ is the number of words in your vocabulary, replace one of the zeros with 1 such that the position of the 1 is unique for that particular word. Then, stack those vectors side by side to form a matrix where each row and column has only one 1 and all other elements are zero. Such vectors are called 'one-hot' vectors and this is a type of encoding called **one-hot encoding**.
+How do we feed these words into a computer? One way of doing it would be to assign each word a unique integer. In practice that's what we'll store. To see how these integers are useful, start with a column vector of $N$ zeros, where $N$ is the number of words in your vocabulary. Replace one of the zeros with 1 such that the position of the 1 is unique for that particular word. Then, stack those vectors side by side. Each column has only one 1. A row can have several if the same word occurs more than once. Such vectors are called 'one-hot' vectors and this is a type of encoding called **one-hot encoding**.
 
-This is illustrated below:
+Here are the columns for 'My', 'rabbit', 'likes', and 'bananas', in that order.
 
-'My'=$
-\begin{pmatrix}
-0\\
-0\\
-1\\
-0
-\end{pmatrix}
-$, 'rabbit'=$
-\begin{pmatrix}
-0\\
-1\\
-0\\
-0
-\end{pmatrix}
-$, 'likes'=$
-\begin{pmatrix}
-1\\
-0\\
-0\\
-0
-\end{pmatrix}
-$, 'bananas'=$
-\begin{pmatrix}
-0\\
-0\\
-0\\
-1
-\end{pmatrix}
-$, 
-'My rabbit likes bananas'=
-$
+$$
+\begin{pmatrix}0\\0\\1\\0\end{pmatrix},\quad
+\begin{pmatrix}0\\1\\0\\0\end{pmatrix},\quad
+\begin{pmatrix}1\\0\\0\\0\end{pmatrix},\quad
+\begin{pmatrix}0\\0\\0\\1\end{pmatrix}
+$$
+
+Stacking them gives us 'My rabbit likes bananas'.
+
+$$
 \begin{pmatrix}
 0 & 0 & 1 & 0\\
 0 & 1 & 0 & 0\\
 1 & 0 & 0 & 0\\
 0 & 0 & 0 & 1
 \end{pmatrix}
-$
+$$
 
-Let's call the last matrix $W$, for 'word matrix'. Observe that when any one-hot encoded is multiplied with another matrix, by [the rules of matrix multiplication](https://www.dummies.com/article/academics-the-arts/math/pre-calculus/how-to-multiply-matrices-by-each-other-167710/), the column of the second matrix corresponding to the position of the 1 in the column vector is 'pulled out'[^7]. This is illustrated below:
+Let's call the last matrix $W$, for 'word matrix'. Observe that when we multiply a matrix on the right by a one-hot column vector, by [the rules of matrix multiplication](https://www.dummies.com/article/academics-the-arts/math/pre-calculus/how-to-multiply-matrices-by-each-other-167710/), the column of the matrix corresponding to the position of the 1 in the column vector is 'pulled out'[^7]. Let's try it with 'My'.
 
-$
-\begin{pmatrix}
-0 & 0 & 1 & 0
-\end{pmatrix}
-$
-$
+$$
 \begin{pmatrix}
 0.2 & 0.4 & -9 & 1+i \\
 29 & 12 & 45.328539 & 0 \\
@@ -160,18 +147,19 @@ $
 12 & 43 & 0.482 & 0.212 \\
 241 & e^{\pi} & TREE(3) & -TREE(3)
 \end{pmatrix}
-$
-$=\begin{pmatrix}
+\begin{pmatrix}0\\0\\1\\0\end{pmatrix}
+=\begin{pmatrix}
 -9 \\
 45.328539 \\
 2 \\
 0.482\\
 TREE(3)
-\end{pmatrix}$
+\end{pmatrix}
+$$
 
-If you're able to construct this second matrix, then it can potentially lead to something interesting[^8]. There are of course other ways to encode words, and for practical language tasks you take someone else's encoding and use it, but it is important to understand the core principle.
+If you're able to construct this matrix, then it can potentially lead to something interesting[^8]. There are of course other ways to encode words, and for practical language tasks you take someone else's encoding and use it, but it is important to understand the core principle.
 
-[^7]: I have transposed the column vector to make it a row vector.
+[^7]: Multiplying on the left by a one-hot row vector pulls out a row instead. In the code I'll use one row per token and number words in order of first appearance.
 [^8]: Foreshadowing
 
 
@@ -181,25 +169,24 @@ import numpy as np
 from typing import List, Dict, Tuple
 import random
 
-def create_concatenated_matrix_from_tokens(tokens: List[str]) -> np.ndarray:
+random.seed(0)
+np.random.seed(0)
+
+def create_concatenated_matrix_from_tokens(tokens: List[str]) -> Tuple[np.ndarray, Dict[str, int]]:
     """
     Function that creates a concatenated one-hot encoded matrix from a tokenized sentence.
     
     Input:
         tokens: List containing tokens
     Output:
-        tokenized_matrix: A 2-D one-hot encoded np.ndarray of tokens. Each row and column contains only one 1. Always square.
+        A matrix with one row per token and a dictionary of word indices.
     """
 
-    #The idea is to simply generate a diagonal matrix which will be one-hot encoded by definition
-    #Create a dictionary to map each token to a unique index
-    token_to_index={token: idx for idx, token in enumerate(tokens)} #get index-token pair from the input list
-    #Initialize the matrix with zeros
-    tokenized_matrix=np.zeros((len(tokens), len(tokens)), dtype=int)
-    #Populate the one-hot encoded matrix
-    for token in tokens:
-        index=token_to_index[token]
-        tokenized_matrix[index][index]=1  #Set the diagonal element to 1
+    #Repeated words get the same column but separate rows.
+    token_to_index={token: idx for idx,token in enumerate(dict.fromkeys(tokens))}
+    tokenized_matrix=np.zeros((len(tokens), len(token_to_index)), dtype=int)
+    for row,token in enumerate(tokens):
+        tokenized_matrix[row,token_to_index[token]]=1
 
     return tokenized_matrix, token_to_index #this second variable is returned to pull out a random token and corresponding vector later
 
@@ -221,7 +208,7 @@ def get_random_token_and_vector(token_to_index: Dict[str, int], one_hot_matrix: 
     random_token=random.choice(list(token_to_index.keys()))
     
     #Get the corresponding one-hot vector
-    one_hot_vector=one_hot_matrix[token_to_index[random_token]]
+    one_hot_vector=one_hot_matrix[one_hot_matrix[:,token_to_index[random_token]].argmax()]
     
     return random_token, one_hot_vector
 
@@ -229,8 +216,8 @@ random_token, corresponding_one_hot_vector=get_random_token_and_vector(english_t
 print("Let's pick a random token:", random_token, "\nThe corresponding one-hot vector is:", corresponding_one_hot_vector)
 
 #generate a random matrix to demonstrate pulling out certain columns/rows
-random_matrix=np.random.rand(len(english_tokenized_sentence), len(english_tokenized_sentence))
-print("Multiplying an example random matrix\n", random_matrix, "\nby", random_token+"'s one-hot vector", corresponding_one_hot_vector, "\npulls out the row", np.matmul(corresponding_one_hot_vector, random_matrix), "\nand multiplying by the tranpose of that vector pulls out the column:\n", np.matmul(random_matrix, corresponding_one_hot_vector[:, np.newaxis]))
+random_matrix=np.random.rand(len(english_token_to_index), len(english_token_to_index))
+print("Multiplying an example random matrix\n", random_matrix, "\nby", random_token+"'s one-hot vector", corresponding_one_hot_vector, "\npulls out the row", np.matmul(corresponding_one_hot_vector, random_matrix), "\nand multiplying by the transpose of that vector pulls out the column:\n", np.matmul(random_matrix, corresponding_one_hot_vector[:, np.newaxis]))
 ```
 
     The English one-hot encoded matrix is:
@@ -238,26 +225,27 @@ print("Multiplying an example random matrix\n", random_matrix, "\nby", random_to
      [0 1 0 0]
      [0 0 1 0]
      [0 0 0 1]]
-    Let's pick a random token: bananas 
+    Let's pick a random token: bananas
     The corresponding one-hot vector is: [0 0 0 1]
     Multiplying an example random matrix
-     [[0.48871169 0.52574402 0.78833029 0.7045616 ]
-     [0.76188795 0.13720883 0.39406852 0.02774654]
-     [0.27090269 0.35964049 0.20715361 0.3064574 ]
-     [0.23701048 0.67718606 0.87441259 0.05116356]] 
-    by bananas's one-hot vector [0 0 0 1] 
-    pulls out the row [0.23701048 0.67718606 0.87441259 0.05116356] 
-    and multiplying by the tranpose of that vector pulls out the column:
-     [[0.7045616 ]
-     [0.02774654]
-     [0.3064574 ]
-     [0.05116356]]
+     [[0.5488135  0.71518937 0.60276338 0.54488318]
+     [0.4236548  0.64589411 0.43758721 0.891773  ]
+     [0.96366276 0.38344152 0.79172504 0.52889492]
+     [0.56804456 0.92559664 0.07103606 0.0871293 ]]
+    by bananas's one-hot vector [0 0 0 1]
+    pulls out the row [0.56804456 0.92559664 0.07103606 0.0871293 ]
+    and multiplying by the transpose of that vector pulls out the column:
+     [[0.54488318]
+     [0.891773  ]
+     [0.52889492]
+     [0.0871293 ]]
 
 
 ### Sequence prediction
 
 An immediate application of this specific kind of matrix multiplication is as follows. Suppose we have the following sentence in our four-word language: 'My rabbit'. Our task is to predict the next word that comes after it[^9]. One easy way of doing this is by observing that we only have four options. We can construct the following four sentences:
-| Next Word | Potential next (possible incomplete) sentence |
+
+| Next Word | Potential next (possibly incomplete) sentence |
 |----|----|
 |My|My rabbit My|
 |rabbit|My rabbit rabbit|
@@ -268,8 +256,7 @@ How do we decide what word comes next? Well, we can't decide on our own. Perhaps
 
 Since we have no better option, let's trust the talking dog. We can in fact use its information in the following way. We can construct the following vector that shows the probability of predicting the next word after 'rabbit', if spoken by an alien. 
 
-$
-\
+$$
 \begin{aligned}
 &\text{bananas}\\
 &\text{likes}\\
@@ -280,23 +267,20 @@ $
 \begin{bmatrix}
 0.1 \\ 0.85 \\ 0.05 \\ 0
 \end{bmatrix}
-\
-$
+$$
 
-This is somewhat useful. We know that there is a high chance that the next word in the sentence will be 'likes', so the possible incomplete sentence will now probably be 'My rabbit likes'. But wait a minute. This vector of probabilities is like the column we pulled out of the matrix above. Is it possible to reconstruct this matrix? We can certainly do so - just assume that the dog is always true and start interrogating the dog about the probabilities of the next word _after_ each word in the language, _regardless of the context_. Let's assume the dog is happy to tell us this, so we now have the following matrix:
+This is somewhat useful. We know that there is a high chance that the next word in the sentence will be 'likes', so the possibly incomplete sentence will now probably be 'My rabbit likes'. But wait a minute. This vector of probabilities is like the column we pulled out of the matrix above. Is it possible to reconstruct this matrix? We can certainly do so - just assume that the dog is always right and that only the last word matters and start interrogating the dog about the probabilities of the next word _after_ each word in the language, _regardless of the context_. Let's assume the dog is happy to tell us this, so we now have the following matrix:
 
-$
-\
+$$
 \begin{array}{r|cccc}
 \text{} & \text{bananas} & \text{likes} & \text{rabbit} & \text{My} \\
 \hline
-\text{bananas} & 0.1 & 0 & 0 & 0 \\
+\text{bananas} & 0.1 & 0 & 0 & 0.9 \\
 \text{likes}   & 0.9 & 0 & 0.07 & 0.03  \\
 \text{rabbit}  & 0.1 & 0.85 & 0.05 & 0 \\
 \text{My}      & 0.2 & 0.01 & 0.79 & 0\\
 \end{array}
-\
-$
+$$
 
 The matrix is read row-first, column-second i.e. the probability that the word 'likes' occurs after 'rabbit' is 0.85. 
 
@@ -304,28 +288,25 @@ This tells us something about how the language is constructed. We know that if w
 
 But wait. Languages tend to have meaning when several words are used together. For example, in English, the word 'cold' refers to something whose molecules have a lower average kinetic energy than a reference object. However, the phrase 'cold call' means unsolicited phone calls typically made for business purposes. If you only know that the current word in the sentence is 'cold' and your probability matrix says that the word 'call' appears after 'cold' 70% of the time, you may say that the sentence 'The water is cold.' is incomplete and would complete it by saying 'The water is cold call.', which makes no sense[^10]. What do we do?
 
-The natural approach is to say, "I know combinations of words tend to change the meaning of a phrase[^11], but I don't have any idea what constitutes a phrase in my unknown language, nor do I know if the 'meaning' of the sentence itself changes if a two words are present in adjacent positions[^12]. Let me do the same thing I did for my first-order Markov chain. Instead of asking the talking dog the probabilities of the next word after my current word, I will look at the probabilities of the next word after my current word **if another word is present in the sentence**."
+The natural approach is to say, "I know combinations of words tend to change the meaning of a phrase[^11], but I don't have any idea what constitutes a phrase in my unknown language, nor do I know if the 'meaning' of the sentence itself changes if two words are present in adjacent positions[^12]. Let me do the same thing I did for my first-order Markov chain. Instead of asking the talking dog the probabilities of the next word after my current word, I will look at the probabilities of the next word after my current word **if another word is present in the sentence**."
 
-Specifically, you can ask the talking dog the questions "If 'rabbit likes' is present in the sentence, what is the probability that the next word is 'bananas'? What about 'rabbit', 'My', and 'likes'? If 'My rabbit' is present, what is are the probabilities for the next word?" and construct the same matrix as we did above. Since we are looking at _every_ pair of words, the number of rows of the matrix quickly grows in size. If there are 5 words in the language, the number of two-word pairs is 20 (obtained from $ 5 \choose 2$) since the order matters. If there are 100 words, there are 4950 pairs. If there are 260,000 words (a quick Google search tells me that this is roughly the number of words in Italian) then there are 33799870000 pairs. And this is just for consecutive word pairings! If we attempt to look even further back i.e. three-word pairs, there will be even more. It is easy to see that the amount of space required to store this prediction matrix grows exponentially[^13].
+Specifically, you can ask the talking dog the questions "If 'rabbit likes' is present in the sentence, what is the probability that the next word is 'bananas'? What about 'rabbit', 'My', and 'likes'? If 'My rabbit' is present, what are the probabilities for the next word?" and construct the same matrix as we did above. Since we are looking at _every_ pair of words, the number of rows of the matrix quickly grows in size. If there are 5 words in the language, there are $5^2=25$ ordered pairs, since 'rabbit rabbit' is allowed. If there are 100 words, there are 10,000 pairs. If there are 260,000 words then there are 67,600,000,000 pairs. And this is just for consecutive word pairings! Look back three words and you have $260{,}000^3$ possible triples. The space required to store this prediction matrix grows exponentially with the number of words we look back[^13].
 
-$
-\
+$$
 \begin{array}{r|cccc}
 \text{} & \text{bananas} & \text{likes} & \text{rabbit} & \text{My} \\
 \hline
-\text{likes bananas} & 0 & \frac{TREE(4)}{TREE(5)} & 0 & 0.02 \\
-\text{My rabbit}   & 0 & 0.826 & \frac{TREE(3)}{TREE(4)} & 0.03  \\
-\text{rabbit likes}  & 0.024682 & 0.5 & \frac{\pi}{10e} & 0 \\
-\text{My bananas}      & 0.004 & 0 & 0.12 & 0.0018256151\\
-\text{and so on..}
+\text{likes bananas} & 0 & 0.98 & 0 & 0.02 \\
+\text{My rabbit}     & 0.1 & 0.85 & 0.05 & 0 \\
+\text{rabbit likes}  & 0.8 & 0.1 & 0.1 & 0 \\
+\text{My bananas}    & 0.4 & 0 & 0.12 & 0.48 \\
+\vdots
 \end{array}
-\
-$
+$$
 
-Given a sufficiently large prediction matrix containing all possible words and combinations of all possible lengths, we are able to predict the next word. Note that we have not said anything about _actually choosing the next word in this situation_, as this leads to problems. One problem is that we still do not know how to deal with cases where there is an equal chance of two words appearing after our current word. Let's ignore this for now and focus on the biggest one: We want to avoid actually constructing any such matrix. Let's try another trick. Let's say, "The next word in a sentence is easier to predict if another word appears before the current word, **but not necessarily directly before it**. It may happen sometimes, but there is no reason why it should be like this. Here is my hypothesis. I think that it is easier to predict the next word in the sentence given a probability matrix containing all possible combinations of words **where the second word is the current word**." This would look something like: 
+Given a row for every possible history up to some fixed length, we can look up the distribution of the next word. Note that we have not said anything about _actually choosing the next word in this situation_, as this leads to problems. One problem is that we still do not know how to deal with cases where there is an equal chance of two words appearing after our current word. Let's ignore this for now and focus on the biggest one: We want to avoid actually constructing any such matrix. Let's try another trick. Let's say, "The next word in a sentence is easier to predict if another word appears before the current word, **but not necessarily directly before it**. It may happen sometimes, but there is no reason why it should be like this. Here is my hypothesis. I think that it is easier to predict the next word in the sentence given a probability matrix containing all possible combinations of words **where the second word is the current word**." Let's give each such pair a row of votes. These are now scores, so they needn't add up to 1.
 
-$
-\
+$$
 \begin{array}{r|cccc}
 \text{} & \text{bananas} & \text{likes} & \text{rabbit} & \text{My} \\
 \hline
@@ -335,25 +316,24 @@ $
 \text{bananas bananas}      & 0.004 & 0.046826 & 0.12 & 0.5151\\
 \text{and so on...}
 \end{array}
-\
-$
+$$
 
-This is much better to work with. Note that this is no longer a representation of a Markov chain, as we cannot simply look at the row corresponding to the current word and predict the next one. What can we do instead? We can say: "Okay, let's say that these probabilities represent how much these pairs contribute to the next word in the sequence. We call these probabilities as **votes** and to predict the next word, we can **sum over each column** and compare these sums to determine the next word." This is good, because now we are capturing **long-range/skip dependencies** in the language/sequence. Each row now represents one of many **features** that can describe our sequence at a particular point. 
+This is much better to work with. Note that this is no longer a representation of a first-order Markov chain on words, as we cannot simply look at the row corresponding to the current word and predict the next one. What can we do instead? We can say: "Okay, let's say that these scores represent how much these pairs contribute to the next word in the sequence. We call these scores **votes** and to predict the next word, we can **sum over each column** and compare these sums to determine the next word." This is good, because now we are capturing **long-range/skip dependencies** in the language/sequence. Each row now represents one of many **features** that can describe our sequence at a particular point.
 
-This is more clearly illustrated when you have, say, only two possible sentences in the language, but the main takeaway from actually doing this task for a set vocabulary and finite amount of sentences in the language is the observation that **many elements in this probability matrix do not matter**. They can either be so small that they are practically zero, or something like 0.5, which means that the next word is equally likely to appear regardless of the sentence, so it may not matter too much. What we are really interested in are elements we can distinguish. For example, suppose that the two sentences that were possible in our language were 'My rabbit likes bananas' and 'My bananas likes rabbit'. If we had the incomplete sentence 'My rabbit likes', then we could ask the talking dog to give us this matrix, and what we would see is that the matrix has a large number of zeros but a 1 for 'bananas', enabling us to do this sum-over-columns technique to accurately predict the next word, even with a deep dependency. To be fair, this example is a bit contrived and longer sentences would illustrate the point much more easily.
+This is more clearly illustrated when you have, say, only two possible sentences in the language, but the main takeaway from actually doing this task for a set vocabulary and finite amount of sentences in the language is the observation that **many elements in this matrix do not matter**. They can either be so small that they are practically zero, or a row might give the same vote to every word, leaving their ranking unchanged. What we are really interested in are elements we can distinguish. For example, suppose that the two sentences that were possible in our language were 'My rabbit likes bananas' and 'My bananas likes rabbit'. If we had the incomplete sentence 'My rabbit likes', then we could ask the talking dog to give us this matrix, and what we would see is that the matrix has a large number of zeros but a 1 for 'bananas', enabling us to do this sum-over-columns technique to accurately predict the next word, even with a deep dependency. To be fair, this example is a bit contrived and longer sentences would illustrate the point much more easily.
 
-This is still pretty bad. Real languages have a large number of words. Our talking dog could have only been around aliens who lived on a certain continent of the alien planet, which led to them developing their own dialect. If you think about it for just a little bit, it is easy to see that this sum-over-columns approach can end up telling us that the next word in the incomplete sentence 'Japan is east of' can be 'China', with a vote total of 2339, and 'Mongolia', with a vote total of 2340. Sure, we can still pick 'Mongolia' as the next word, but such a small difference can naturally be induced by statistical noise, unknowingly biased probability matrices, and other factors (such as us messing up the addition!). Are there ways to overcome this?
+This is still pretty bad. Real languages have a large number of words. Our talking dog could have only been around aliens who lived on a certain continent of the alien planet, which led to them developing their own dialect. If you think about it for just a little bit, it is easy to see that this sum-over-columns approach can end up telling us that the next word in the incomplete sentence 'Japan is east of' can be 'China', with a vote total of 2339, and 'Mongolia', with a vote total of 2340. Sure, we can still pick 'Mongolia' as the next word, but such a small difference can naturally be induced by statistical noise, unknowingly biased votes, and other factors (such as us messing up the addition!). Are there ways to overcome this?
 
-One approach is to modify the values in the columns before you sum them up, in a way that allows us to differentiate between them even more. One way to do this is to simply sum all the values and divide each value by the sum, to get a fractional representation. This is not very helpful - it preserves the same relation between the numbers in terms of scaling. Converting a column of [1,2,3] to [0.1666, 0.3334, 0.5] preserves the scaling. To overcome this, we utilize the [independence from irrelevant alternatives](https://en.wikipedia.org/wiki/Independence_of_irrelevant_alternatives) axiom of decision theory, which states that irrelevant choices should not affect the relative probability of choosing between the things you really want to choose between. In mathematical terms, this means that if you have a set of numbers $x \in X$ and you want to decide between $x_1$ and $x_2$ but $x_3...x_n$ are small values that are affecting your confidence, you can suppress $x_3...x_n$ by replacing each variable in the following way:
+One approach is to modify the values in the columns before you sum them up, in a way that allows us to differentiate between them even more. One way to do this is to simply sum all the values and divide each value by the sum, to get a fractional representation. This is not very helpful - it preserves the same relation between the numbers in terms of scaling. Converting a column of [1,2,3] to $[1/6,1/3,1/2]$ preserves the scaling. What if we exponentiate the scores before dividing by the sum?
 
-$x_i\rightarrow\frac{e^{x_i}}{\sum_{i=1}^{i=n}e^{x_i}}$
+$$p_i=\frac{e^{x_i}}{\sum_{j=1}^n e^{x_j}}$$
 
-This is the famous **softmax** function which is more or less used to convert a probability distribution to another probability distribution[^14]. The important thing is that the softmax function suppressed irrelevant values (as $e^k \rightarrow 1$ as $k \rightarrow 0$).
+This is the famous **softmax** function. It converts a list of scores into a probability distribution[^14]. The ratio $p_i/p_j=e^{x_i-x_j}$ depends only on the difference between the two scores. A score of zero still gets a vote, since $e^0=1$.
 
-However, the softmax function is also not applicable to our scenario. Suppose we did actually end up converting the votes to a probability distribution and summing them. What would it actually look like? Let's do an example below:
+What would this actually look like?
 
 
-$
+$$
 \begin{pmatrix}
 0 \\ 0.5 \\ 1 \\ 0
 \end{pmatrix}
@@ -361,16 +341,15 @@ $
 \begin{pmatrix}
 0.15706 \\ 0.258948 \\ 0.426933 \\ 0.15706
 \end{pmatrix}
-$
+$$
 
-The sum of the softmaxed vector elements is 1. This is correct, because we did just convert it to a probability distribution. So this approach, while it did 'suppress' the smaller values, does not actually help us with voting. What can we do?
+The sum is 1. If we do this separately to every column before adding up its votes, every word ties! We can softmax the totals across words after adding up the votes, but that still won't tell us which word pairs to pay attention to.
 
-"Okay," we say. "Let's do something else. Instead of attempting to modify every value, let's just discard the values that aren't important[^15]. First, let's look at how to extract specific features from our matrix. We know one-hot encoded vectors pull relevant rows/columns out of the matrix, so let's make a one-hot encoded vector to pull out the relevant features in the matrix in the following way. We construct a vector initially filled with zeros featuring all possible pairs in sentence where the second word is the current word, and the first word has all other words (possibly including the current word, depending on the dimensions of our matrix). Then, if the first word appears before the current word in the sentence, set that element to 1. This vector allows us to pull out the features of our probability matrix that are 'active' until that current point."
+"Okay," we say. "Let's do something else. Instead of attempting to modify every value, let's just discard the values that aren't important[^15]. First, let's look at how to extract specific features from our matrix. We know one-hot encoded vectors pull relevant rows/columns out of the matrix. What happens if we put more than one 1 in our vector? We get the sum of the selected rows. Let's make a **multi-hot** vector for the pairs ending in 'likes'. Put a 1 next to a pair if its first word appears before 'likes' and a 0 otherwise."
 
 This would look like:
 
-$
-\
+$$
 \begin{aligned}
 &\text{My likes}\\
 &\text{rabbit likes}\\
@@ -379,32 +358,31 @@ $
 \quad
 \begin{pmatrix}
 1 \\ 1 \\ 0
-\end{pmatrix}^\mathrm{T}
-\
-$
-$
-\
+\end{pmatrix}
+$$
+
+Here are the corresponding votes.
+
+$$
 \begin{array}{r|cccc}
 \text{} & \text{bananas} & \text{likes} & \text{rabbit} & \text{My} \\
 \hline
 \text{My likes} & 1 & 0 & 0 & 0 \\
 \text{rabbit likes}   & 1 & 0 & 0 & 0.03  \\
 \text{bananas likes}  & 1 & 0.00000023 & \frac{e}{\pi} & 0 \\
-\text{and so on...}
 \end{array}
-\
-$
+$$
 
-Note the transpose sign. We can see that the matrix multiplication will **suppress** those elements in the pulled out feature vectors where pairs taking into account words appearing after the current word in the sequence will be suppressed i.e. we cannot use knowledge of the entire sentence to predict the next sentence. We have now 'suppressed the future', but we still need to figure out what feature elements in our sequence are important. This is still an unknown, but what we can do is use _another_ one-hot encoded vector to multiply this suppressed vector, to suppress even more. That is: we can compute the **pairwise product** to return a vector after multiplying our two vectors. Where can we get this second one-hot encoded vector? Let's assume that the talking dog gave this to us. The point is that if we manage to suppress information then our voting becomes much stronger, as a lot of elements will be 0. The trick is now to find out how to create this second vector so that we suppress irrelevant information.
+Multiplying the transpose of our vector by the matrix gives $(2,0,0,0.03)$. The last row contributes nothing because we haven't seen 'bananas' yet. We have now 'suppressed the future', but we still need to figure out how important 'My' and 'rabbit' are. Suppose the talking dog gives us a second vector of weights. We could multiply the two vectors element by element and use the result to take a weighted sum of the rows.
 
-Incidentally, the second form of suppression is the idea behind **attention**.
+This is the intuition behind **attention**. In a transformer we'll compute the weights from the input, and the rows we average will be vectors of information.
 
 
 [^9]: In the sense that the next word is 'meaningful'.
 [^10]: I am deliberately including punctuation here, as the same technique can be used when punctuations are treated as unique words.
 [^11]: This is also partially the reason the appeal to etymology is incorrect.
 [^12]: Compare 'hot', 'dog', and 'hot dog'.
-[^13]: See [Stirling's approximation](https://en.wikipedia.org/wiki/Stirling%27s_approximation)
+[^13]: With $V$ words and a history of $k$ words, a full table has $V^k$ rows and $V$ columns.
 [^14]: Foreshadowing
 [^15]: Technically, this is what we have been attempting to do this entire time. 
 
@@ -412,7 +390,7 @@ Incidentally, the second form of suppression is the idea behind **attention**.
 ```python
 import numpy as np
 from typing import List, Dict, Tuple
-import random
+np.random.seed(42)
 
 #remember that the english sentence is "My rabbit likes bananas"
 def generate_biased_probability_matrix(size: int) -> np.ndarray:
@@ -431,7 +409,7 @@ def generate_biased_probability_matrix(size: int) -> np.ndarray:
     #generate high probability values for each row and column
     high_probabilities=np.random.uniform(0.7, 0.9, size=size)
     
-    #ghuffle indices to randomly distribute the high probabilities across columns
+    #shuffle indices to randomly distribute the high probabilities across columns
     indices=np.arange(size)
     np.random.shuffle(indices)
     
@@ -446,30 +424,19 @@ def generate_biased_probability_matrix(size: int) -> np.ndarray:
 
 size=4
 example_probability_matrix=generate_biased_probability_matrix(size)
-print("As an example, a second-order probability matrix with skip dependencies given to us by the talking dog can be this:")
+print("Four example rows from the talking dog, one for each possible first word:")
 print(example_probability_matrix)
 
 
-def softmax(numbers: List[int])->List[int]:
-    """
-    Function to softmax a set of numbers
-    Input:
-        numbers: a list of integers
-    Output:
-        The list, softmaxed
-    """
+def softmax(numbers):
+    exponentials=np.exp(numbers-np.max(numbers))
+    return exponentials/exponentials.sum()
 
-    exponential_list=np.exp(numbers)
-    softmaxed_numbers=[np.exp(number)/sum(exponential_list) for number in numbers]
-    return softmaxed_numbers
-
-
-def digram_one_hot_encoding(sentence: str, tokens: List[str], index_of_word: int) -> Tuple[np.ndarray, np.ndarray]:
+def digram_mask(tokens: List[str], index_of_word: int) -> Tuple[np.ndarray, np.ndarray]:
     """
-    Generate one-hot encoding vectors for digrams based on a user-defined index.
+    Generate a binary mask for digrams based on a user-defined index.
 
     Input:
-        sentence: Original sentence (used for context if needed).
         tokens: List of words (tokens) in the sentence.
         index_of_word: Index of the target word in the tokens list. Zero-indexed
 
@@ -484,11 +451,11 @@ def digram_one_hot_encoding(sentence: str, tokens: List[str], index_of_word: int
     #extract the target word. This of course assumes that the tokenization is sequential, but for illustrative purposes, it is fine
     target_word = tokens[index_of_word]
 
-    #generate digrams and the one-hot vector. The idea is that if the word appears before our word then set the index to 1, else 0
+    #generate digrams and the mask. The idea is that if the word appears before our word then set the index to 1, else 0
     digrams=[f"{token},{target_word}" for idx,token in enumerate(tokens) if idx!=index_of_word]
-    one_hot_vector=np.array([1 if idx<index_of_word else 0 for idx in range(len(tokens)) if idx!=index_of_word],dtype=int)
+    mask=np.array([1 if idx<index_of_word else 0 for idx in range(len(tokens)) if idx!=index_of_word],dtype=int)
 
-    return np.array(digrams), one_hot_vector
+    return np.array(digrams), mask
 
 print("Our sentence is:", english_sentence)
 
@@ -497,131 +464,83 @@ index_of_word=2
 incomplete_sentence=" ".join([word for index,word in enumerate(english_tokenized_sentence) if index<index_of_word+1])
 print("We want an incomplete sentence. Our generation task is to predict the next word in:", incomplete_sentence)
 #generate the digrams (word pairs)
-digrams,digram_onehot_vector=digram_one_hot_encoding(english_sentence,english_tokenized_sentence,index_of_word)
+digrams,mask=digram_mask(english_tokenized_sentence,index_of_word)
 print("Digrams:")
 print(digrams)
-print("One-hot vector (without any future dependency):")
-print(digram_onehot_vector)
-
-#next, we create the attention mask by hand. specifically, we generate a ones vector equal to the size of the number of words in our sentence
-#then we randomly pick 2
-attention_mask=np.ones((len(whitespace_tokenizer(incomplete_sentence))), dtype=int)
-zero_indices = np.random.choice(len(whitespace_tokenizer(incomplete_sentence)), size=random.randrange(0,len(whitespace_tokenizer(incomplete_sentence))), replace=False)
-attention_mask[zero_indices]=0
-print("Example attention mask: ", attention_mask.T)
-
-print("Attention applied to the non-future dependency capturing one-hot vector:", attention_mask*digram_onehot_vector)
-
+print("Mask (without any future dependency):")
+print(mask)
 ```
 
-    As an example, a second-order probability matrix with skip dependencies given to us by the talking dog can be this:
-    [[0.03888508 0.03133871 0.88147493 0.04830127]
-     [0.89819378 0.03108927 0.03605569 0.03466125]
-     [0.02927141 0.88815681 0.02795252 0.05461926]
-     [0.01763851 0.04167578 0.05967272 0.881013  ]]
+    Four example rows from the talking dog, one for each possible first word:
+    [[0.86253912 0.0544478  0.04452967 0.03848341]
+     [0.01849401 0.91663144 0.0140331  0.05084144]
+     [0.03915063 0.0440706  0.01244668 0.9043321 ]
+     [0.05170658 0.02208521 0.90550516 0.02070305]]
     Our sentence is: My rabbit likes bananas
     We want an incomplete sentence. Our generation task is to predict the next word in: My rabbit likes
     Digrams:
     ['My,likes' 'rabbit,likes' 'bananas,likes']
-    One-hot vector (without any future dependency):
+    Mask (without any future dependency):
     [1 1 0]
-    Example attention mask:  [0 0 1]
-    Attention applied to the non-future dependency capturing one-hot vector: [0 0 0]
 
 
 ### What attention does
 
-We have so far our non-future dependent feature vector. We have used it so far in conjunction with the probability matrix to predict the next step. If we want to suppress the feature vector with attention, does it make sense to use _another matrix_ in the same way? Let's assume that we have a bunch of attention masks/vectors. We can stack them either vertically or horizontally (depending on how exactly we want to implement our lookup) and generate a _matrix of attention masks_. We can then send our feature vector through the attention matrix and then send the result of that product into our probability matrix to predict the next word. 
+Our mask says which rows we can use. Suppose the talking dog gives 'My' a score of 1, 'rabbit' a score of 2, and 'bananas' a whopping 100. What stops 'bananas' from winning? We replace the last score by $-\infty$ _before_ applying softmax. This makes its weight exactly zero.
 
 
 ```python
-def send_vector_through_two_matrices(vector: np.ndarray, probability_matrix: np.ndarray) -> np.ndarray:
-    """
-    Function to send an input vector through an attention matrix and then a probability matrix
-    Inputs:
-        vector: a 1D NumPy ndarray
-    Output:
-        a 1D NumPy ndarray of the same length as the input after being sent through two matrices
-    """
-
-    #the idea is to generate a 1d array of ones, replace half of the elements with 0, and shuffle and reshape it
-
-    print("Your input vector is:\n", vector)
-
-    total_elements=vector.shape[0]**2
-    half=total_elements//2
-    flat=np.ones(total_elements, dtype=int)
-    flat[:half]=0
-    np.random.shuffle(flat)
-    example_attention_matrix=flat.reshape((vector.shape[0],vector.shape[0]))
-
-    print("An example attention matrix is:\n", example_attention_matrix)
-
-    result_1=np.matmul(vector, example_attention_matrix)
-    print("After multiplying, you get:\n",result_1)
-
-    print("After multiplying the result with the probability matrix, you get", np.matmul(result_1, probability_matrix))
-
-example_probability_matrix=np.random.rand(len(digram_onehot_vector), len(digram_onehot_vector))
-print("An example probability matrix is:\n", example_probability_matrix)
-
-send_vector_through_two_matrices(digram_onehot_vector, example_probability_matrix)
+#Rows for My, rabbit and bananas paired with 'likes', in that order.
+votes=example_probability_matrix[[0,1,3]]
+scores=np.array([1.,2.,100.])
+weights=softmax(np.where(mask, scores, -np.inf))
+print("Weights:", weights)
+print("Votes after weighting:", weights @ votes)
 ```
 
-    An example probability matrix is:
-     [[0.6600921  0.31488209 0.01236613]
-     [0.51302175 0.04638934 0.92027961]
-     [0.38042472 0.01756476 0.29279993]]
-    Your input vector is:
-     [1 1 0]
-    An example attention matrix is:
-     [[1 1 0]
-     [1 0 1]
-     [0 0 1]]
-    After multiplying, you get:
-     [2 1 1]
-    After multiplying the result with the probability matrix, you get [2.21363067 0.69371827 1.2378118 ]
+    Weights: [0.26894142 0.73105858 0.        ]
+    Votes after weighting: [0.2454927  0.68475455 0.02223489 0.04751786]
 
 
-### Reconstructing word pairs from encoded vectors
+### Predicting the next word from encoded pairs {#reconstructing-word-pairs-from-encoded-vectors}
 
-What do we do with the result of the attention step? Sure, we have a vector that has encoded word pairs (a second-order model), but we don't yet have a way to deconstruct that vector back into a word pair. How do we do this? So far, matrix multiplication has enabled us to encode sentences into vectors and selectively mask the irrelevant word pairs. Can we apply matrix multiplication to _decode_ a word pair? The answer is yes. Matrix multiplications are in fact what **neural networks** do. 
+What do we do with the result of the attention step? Here the dog has conveniently supplied a vote for every possible next word. Suppose instead we have a vector that encodes some information about the word pairs. Can we apply matrix multiplication to _decode_ that information? The answer is yes. Matrix multiplications are a big part of what **neural networks** do.
 
 #### Neural Networks
 
-Neural networks are a deep learning architecture based on the neuron-synapse structure of the human brain. Neural networks consist of a series of blocks called artificial neurons (hereafter just 'neuron') stacked vertically in layers. Each neuron has the possibility to receive an input and pass along an output to another neuron. To decide whether it passes along an output, a neuron sums up all of its inputs (which are weighted by the value of the connection along which the output travels) and applies a function, called an _activation function_, to that sum. Depending on the result of the activation function, the neuron sends an output to one or more neurons depending on how many it connects to. Mathematically, passing data through a neuron is equivalent to applying the mathematical function $f(\sum_{i=0}^{i=n} w_i x_i)$, where $f$ is the activation function, $w_i$ is the weight along an input path, and $x_i$ the actual value being sent along that input path.
+Neural networks are a deep learning architecture based on the neuron-synapse structure of the human brain. Neural networks consist of a series of blocks called artificial neurons (hereafter just 'neuron') stacked vertically in layers. Each neuron has the possibility to receive an input and pass along an output to another neuron. To decide whether it passes along an output, a neuron sums up all of its inputs (which are weighted by the value of the connection along which the output travels) and applies a function, called an _activation function_, to that sum. Depending on the result of the activation function, the neuron sends an output to one or more neurons depending on how many it connects to. Mathematically, passing data through a neuron is equivalent to applying the mathematical function $f(\sum_{i=1}^n w_i x_i)$, where $f$ is the activation function, $w_i$ is the weight along an input path, and $x_i$ the actual value being sent along that input path.
 
-Neural networks are equivalent to matrix multiplication. Why is this so? Suppose there are two layers in our neural network. The first layer has 3 neurons, and the second layer has two neurons. Let's name the latter two $n_1$ and $n_2$. Also, let's assume that each neuron in the first layer sends is connected to each neuron in the second layer. Therefore, the outputs of the first layer are $x_1,x_2,x_3$ and the weights of the paths along which they are sent are $w_{11}, w_{12}, w_{21}, w_{22}, w_{31}, w_{32}$ for each neuron-neuron path. 
+The weighted sums for a whole layer can be computed with a single matrix multiplication. Why is this so? Suppose there are two layers in our neural network. The first layer has 3 neurons, and the second layer has two neurons. Let's name the latter two $n_1$ and $n_2$. Also, let's assume that each neuron in the first layer is connected to each neuron in the second layer. Therefore, the outputs of the first layer are $x_1,x_2,x_3$ and the weights of the paths along which they are sent are $w_{11}, w_{12}, w_{21}, w_{22}, w_{31}, w_{32}$ for each neuron-neuron path.
 
-The input to $n_1$ is $w_{11}x_1+w_{21}x_2+w_{31}x_3$, and the input to $n_2$ is $w_{12}x_1+w_{22}x_1+w_{32}x_3$. Writing these out in the form of a system of linear expressions:
+The input to $n_1$ is $w_{11}x_1+w_{21}x_2+w_{31}x_3$, and the input to $n_2$ is $w_{12}x_1+w_{22}x_2+w_{32}x_3$. Writing these out in the form of a system of linear expressions:
 
 $$\begin{aligned}
 w_{11}x_1+w_{21}x_2+w_{31}x_3 \\
-w_{12}x_1+w_{22}x_1+w_{32}x_3
+w_{12}x_1+w_{22}x_2+w_{32}x_3
 \end{aligned}$$
 
- it is easy to see that this is in fact a matrix multiplication:$WX$, where $W=\begin{pmatrix}w_{11}&w_{21}&w_{31}\\w_{21}&w_{22}&w_{32}\end{pmatrix}, X=\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}$. Each layer also tends to have a **bias** term, so the input to a layer can be represented as the equation $WX+B$, where $B$ is the bias matrix (usually a column vector containing the same value). The activation function is applied to this resultant vector. This means that **the output of a layer of a neural network can be represented by a vector**.
+It is easy to see that this is in fact a matrix multiplication $WX$, where $W=\begin{pmatrix}w_{11}&w_{21}&w_{31}\\w_{12}&w_{22}&w_{32}\end{pmatrix}, X=\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}$. Each layer also tends to have a **bias** term, so the input to a layer can be represented as the equation $WX+B$, where $B$ is the bias vector (one entry per output neuron). The activation function is applied to this resultant vector. This means that **the output of a layer of a neural network can be represented by a vector**.
 
- #### Properties of neural networks
+#### Properties of neural networks
 
- 1. Neural networks are **universal function approximators**. This means that given a large-enough network with nonlinear activation functions, neural networks can model **any** mapping between elements of a domain $X$ and a codomain $Y$. However, this does NOT tell us how many neurons and layers we need or what the activation function is. 
- 2. Neural networks can model nonlinear relationships between elements. While the discussion of linear decision boundaries is beyond the scope of this tutorial, it is enough to know that $f$, the activation function, is usually chosen to be something like [ReLU](https://en.wikipedia.org/wiki/Rectifier_(neural_networks)) or the [sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function).
- 3. Since neural networks are just matrix multiplication, they are extremely fast to train on computers[^16]
+1. Neural networks are **universal function approximators**. For example, a sufficiently wide network with a sigmoid hidden layer and a linear output can approximate any continuous real-valued function on a closed, bounded box to arbitrary accuracy. This tells us very little about how many neurons we'll need or how to find the weights.
+2. Neural networks can model nonlinear relationships between elements. While the discussion of linear decision boundaries is beyond the scope of this tutorial, it is enough to know that $f$, the activation function, is usually chosen to be something like [ReLU](https://en.wikipedia.org/wiki/Rectifier_(neural_networks)) or the [sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function).
+3. We can speed up many of the calculations involved in training by doing matrix multiplications in parallel[^16].
 
- #### Activation functions
+#### Activation functions
 
-If the activation function is linear (such as a simple multiplier $f(x)=2x$), the neural network cannot learn linear relationships, no matter how big you make it and how long you train it for. Nonlinear activation functions are necessary to learn nonlinear relationships i.e. relationships between two variables that cannot be explained by a matrix multiplication (attention is linear!). Activation functions like ReLU and the sigmoid function are chosen not only because they are easy to compute, but because of a certain requirement explained below.
+If the activation function in every layer is linear (such as a simple multiplier $f(x)=2x$), the entire network reduces to one linear transformation plus a bias, no matter how big you make it and how long you train it for. Nonlinear activation functions like ReLU and the sigmoid function let us learn nonlinear relationships. Attention is also nonlinear in its inputs, since the weights themselves depend on the inputs.
 
 #### Training a neural network
 
-Since each layer of a neural network can be expressed as a function $f$, a neural network can be thought of as a large composite function $f_1(W_1f_2(...f_n(W_nX_n+B_N)...+B_1)+B_0)$. Given a training set of ${(x_i,y_i)}$ pairs, the loss of the model is a _cost function_ $C(y_i,g(x_i))$ where $g(x_i)$ is the prediction of the neural network (the large composite function defined above) for the input variable $x_i$. We want to minimize this cost function, as it means our neural network has learned the relationship between the input and output variables. This is done with an algorithm called **backpropagation**. 
+Since each layer of a neural network can be expressed as a function $f_l$, a neural network can be thought of as a large composite function $g(x)=f_n(\ldots f_2(f_1(x))\ldots)$. Given a training set of $(x_i,y_i)$ pairs, the loss on one example is a _cost function_ $C(y_i,g(x_i))$ where $g(x_i)$ is the prediction of the neural network for the input $x_i$. We want to minimize the average of this cost over the training set.
 
-Backpropagation is an algorithm that utilizes the technique of gradient descent - given a cost function, we calculate its gradient with respect to the weights and biases of the neural network. According to the learning rate $a$, gradient descent updates the weights and biases of the neural network according to the rule
+**Backpropagation** uses the chain rule to calculate the gradient of the cost with respect to the weights and biases. **Gradient descent** uses this gradient to update each parameter $\theta$ with learning rate $\alpha$.
 $$
-W/B_{\text{next}}=W/B_{\text{current}}-\alpha\frac{\partial C(X,W/B_{\text{current}})}{\partial W/B}
+\theta_{\text{next}}=\theta_{\text{current}}-\alpha\frac{\partial C}{\partial\theta}(\theta_{\text{current}})
 $$
 
-where $/$ is read as 'OR'. We _subtract_ the gradient because the gradient denotes the direction of maximum increase, so the direction of maximum decrease would be the direction opposite to it. We apply this many times (this is therefore a **greedy** algorithm) to find the local minimum of the function i.e. the values of all $W$ and all $B$ where the cost function is minimized. After each step of updating the gradients, we have to compute the prediction of the network again, in order to prepare for the next step. This is called the **forward pass** or **forward step** through the network, and must be computed repeatedly, making the process a back-and-forth.
+We _subtract_ the gradient because the gradient points in the direction of steepest increase. Small steps in the opposite direction can reduce the cost, though we aren't guaranteed to find a minimum. After each update we have to compute the prediction of the network again, in order to prepare for the next step. This is called the **forward pass** or **forward step** through the network, and must be computed repeatedly, making the process a back-and-forth.
 
 #### Calculating backpropagation
 
@@ -629,86 +548,50 @@ Let us consider a neural network set up in the following way. We have **3** inpu
 
 We have already seen how matrices can represent the input to a layer. Let's represent the output of a layer by a vector after an activation function is applied to each neuron[^17]. We will now define several variables that mathematically represent each layer. For each layer $l$, we have:
 
-$$
-n_l \text{, the number of neurons in it} \\
+- $n_l$ neurons, with $a_0$ the input vector.
+- A weight matrix $w_l$ of size $n_l \times n_{l-1}$ and a bias vector $b_l$ of size $n_l$.
+- A weighted sum $z_l$ (including the bias), an activation function $g_l$, and an output vector $a_l$.
 
-w_l \text{, the weight matrix representing the input to the layer, of size } n_{l} \times n{l-1} \\
-
-b_l \text{, the bias vector of the layer, of size } n_l \\
-
-a_l \text{, the output of the layer. Specifically, this is the vector computed after applying the layer's activation function} \\
-
-z_l \text{, the actual data sent to the next layer. Specifically, this is the vector computed after adding } a_l \text{ and } b_l \\
-
-g_l \text{, a vector representing the actual activation function applied to the neurons of the output}
-$$
-
-We can write down some straightforward formluae after these definitions.
+We can write down some straightforward formulae after these definitions.
 
 $$
-z_l=w_la_l+b_l\\
-
-a_l=g_l(z_l)\\
+z_l=w_l a_{l-1}+b_l,\qquad a_l=g_l(z_l).
 $$
 
-The next question is choosing an appropriate cost function for our task. Let us think about our task for a moment. Since we have been using probabilities all along to predict the next word in our sequence, it is appropriate to use a cost function that tells us how good our probability prediction is. The classical cost function that is used to explain backpropagation is the **squared error function**, $(\text{real value}-\text{predicted value})^2$. This function is natural because it is simply the difference between what we predict and what the truth is, and it is squared for many reasons such as being the variance of the unbiased estimator (if used in its mean-square form) and also being easily differentiable[^18]. But we effectively want to measure the difference between a _predicted probability distribution_ and the _real probability distribution_, as we are predicting the next word in a sentence. This requires having a maximum likelihood estimate of the parameters, and when working with Bernoulli-distributed variables (such as one-hot encoded vectors) the **cross-entropy loss** function $-(yln\hat{y}+(1-y)ln(1-\hat{y}))$ minimizes the maximum likelihood estimate[^19].
+The next question is choosing an appropriate cost function for our task. Let us think about our task for a moment. Since we have been using probabilities all along to predict the next word in our sequence, it is appropriate to use a cost function that tells us how good our probability prediction is. The classical cost function that is used to explain backpropagation is the **squared error function**, $(\text{real value}-\text{predicted value})^2$. It's easy to differentiate[^18]. But we want to measure how much probability the network assigns to the right answer. For a yes/no question with label $y$ and predicted probability $\hat y$ of 'yes', the **binary cross-entropy** is $-[y\ln\hat y+(1-y)\ln(1-\hat y)]$. For a single next word out of a whole vocabulary we use **categorical cross-entropy**, $-\sum_i y_i\ln p_i$. Since the target is one-hot, this is just $-\ln p_{\text{correct word}}$. Minimizing either loss maximizes the likelihood of the corresponding observations[^19].
 
-Let's see how the derivative is calculated. 
-
-$$
-\frac{\partial C}{\partial w_3}=\frac{\partial C}{\partial a_3}\frac{\partial a_3}{\partial z_3}\frac{\partial z_3}{\partial w_3} \\[5pt]
-
-
-\frac{\partial C}{\partial b_3}=\frac{\partial C}{\partial a_3}\frac{\partial a_3}{\partial z_3}\frac{\partial z_3}{\partial b_3}
-$$
-
-by a simple application of the [chain rule](https://en.wikipedia.org/wiki/Chain_rule). This can easily be extended by observing that $z_3$ is a function of $a_2$, which is a function of $z_2$, and $z_2$ is a function of $w_2, b_2, a_1$.
-
-$$
-\frac{\partial C}{\partial w_2}=\frac{\partial C}{\partial a_3}\frac{\partial a_3}{\partial z_3}\frac{\partial z_3}{\partial a_2}\frac{\partial a_2}{\partial z_2}\frac{\partial z_2}{\partial w_2} \\[5pt]
-
-
-\frac{\partial C}{\partial b_2}=\frac{\partial C}{\partial a_3}\frac{\partial a_3}{\partial z_3}\frac{\partial z_3}{\partial a_2}\frac{\partial a_2}{\partial z_2}\frac{\partial z_2}{\partial b_2}
-$$
-
-and similarly for the first (input) layer, named layer 0. 
-
-The next task is setting up a way to recursively calculate the derivative of the cost function for any arbitrary layer's weight and bias. The general equation for this is
+Let's see how the derivative is calculated. Number the input, hidden and output layers 0, 1 and 2. For a single weight $w_{2j}$ connecting hidden neuron $j$ to the output we get, by the [chain rule](https://en.wikipedia.org/wiki/Chain_rule),
 
 $$\begin{aligned}
-\frac{\partial C}{\partial w_l}&=\frac{\partial C}{\partial z_l}\frac{\partial z_l}{\partial w_l} \\[5pt]
-\frac{\partial C}{\partial b_l}&=\frac{\partial C}{\partial z_l}\frac{\partial z_l}{\partial b_l}
+\frac{\partial C}{\partial w_{2j}}
+&=\frac{\partial C}{\partial a_2}\frac{\partial a_2}{\partial z_2}
+  \frac{\partial z_2}{\partial w_{2j}}
+=\frac{\partial C}{\partial z_2}a_{1j},\\[5pt]
+\frac{\partial C}{\partial b_2}
+&=\frac{\partial C}{\partial z_2}.
 \end{aligned}$$
 
-There are two observations we can make from this. The first is that it is straightfoward to numerically calculate the partial derivative for the last/output layer, and we can store this value in order to avoid repeated computation wherever possible. The second is that you need to calculate the change in the gradient for the last layer, then use that changed gradient for the layer before that one, and so on, 'back-propagating' the errors. 
+This can easily be extended by observing that $z_2$ is a function of $a_1$, which is a function of $z_1$, and $z_1$ is a function of $w_1,b_1,a_0$.
 
-Let's choose a nice activation function such as the sigmoid function $\sigma(x)=\frac{1}{1+e^{-x}}$ for this. Let us precompute the partial derivative of the output layer, since we'll be needing it. Note that $\odot$ denotes the Hadamard, or element-wise product.
+There are two observations we can make from this. The first is that it is straightforward to calculate the partial derivative for the last/output layer, and we can store this value in order to avoid repeated computation wherever possible. The second is that you need to calculate the gradient for the last layer, then use that gradient for the layer before that one, and so on, 'back-propagating' the errors.
 
-$$
-\frac{\partial C}{\partial z_o}=\frac{\partial C}{\partial a_o}\frac{\partial a_o}{\partial z_o}=\frac{\partial C}{\partial a_o} \odot \sigma'(z_o) \\[5pt]
+Let's choose a nice activation function such as the sigmoid function $\sigma(x)=\frac{1}{1+e^{-x}}$ for this. Let us precompute the partial derivative of the output layer $o$ for binary cross-entropy, since we'll be needing it. Note that $\odot$ denotes the Hadamard, or element-wise product.
 
-\frac{\partial C}{\partial a_o}=-(\frac{y}{a_o}-\frac{1-y}{1-a_l}) \\[5pt]
-
-\sigma'(z_o)=a_l(1-a_l) \\[5pt]
-
-\text{therefore for }y\text{ being the output vector,} \\[5pt]
-
-\frac{\partial C}{\partial z_o}=a_o-y
-$$
+$$\begin{aligned}
+\frac{\partial C}{\partial a_o}&=-\left(\frac{y}{a_o}-\frac{1-y}{1-a_o}\right),\\[5pt]
+\sigma'(z_o)&=a_o(1-a_o),\\[5pt]
+\frac{\partial C}{\partial z_o}&=\frac{\partial C}{\partial a_o}\sigma'(z_o)=a_o-y.
+\end{aligned}$$
 
 This is a very nice result. It is now easy to see that for any inner layer, we can repeatedly apply the chain rule to derive the partial derivatives. If you go about doing this you end up with the following results:
 
-$$
-\frac{\partial C}{\partial z_l}=w_{l+1}^T\frac{\partial C}{\partial z_{l+1}} \odot \sigma '(z_l) \\[5pt]
+$$\begin{aligned}
+\frac{\partial C}{\partial z_l}&=\left(w_{l+1}^T\frac{\partial C}{\partial z_{l+1}}\right) \odot \sigma '(z_l),\\[5pt]
+\frac{\partial C}{\partial w_l}&=\frac{\partial C}{\partial z_l}a_{l-1}^T,\\[5pt]
+\frac{\partial C}{\partial b_l}&=\frac{\partial C}{\partial z_l}.
+\end{aligned}$$
 
-\frac{\partial z_l}{\partial w_l}=a_{l-1} \\[5pt]
-
-\frac{\partial C}{\partial z_l}a_{l-1}^T \\[5pt]
-
-\frac{\partial z_l}{\partial b_l}=1 \\[5pt]
-
-\frac{\partial C_l}{\partial b_l}=\frac{\partial C}{\partial z_l}
-$$
+The last two lines also work for the output layer. With softmax and categorical cross-entropy we get the same convenient form for the output gradient, $p-y$, this time with one entry per word.
 
 A more complete derivation can be found [here](https://towardsdatascience.com/deriving-backpropagation-with-cross-entropy-loss-d24811edeaf9), but the fundamental idea is the same.
 
@@ -717,7 +600,7 @@ We can now implement this in Python and train the neural network from scratch.
 
 [^16]: More on this later
 [^17]: For this reason, layers tend to have the same activation function, as it is easy to parallelize the computation
-[^18]: Making automatic differentiation easier led to the invention of many fundamental inventions in empirical learning
+[^18]: The derivative of $(y-\hat y)^2$ with respect to $\hat y$ is $2(\hat y-y)$.
 [^19]: https://sacred-texts.com/hin/m01/m01002.htm, 'I am (continued Sauti)...'
 
 
@@ -864,7 +747,7 @@ class NeuralNetwork:
                 self.compute_derivatives(y)#compute gradients
                 self.update_parameters(alpha)#update parameters
                 c+=self.parameters['C']#accumulate cost
-                y_pred=self.predict(x)#make prediction
+                y_pred=self.parameters['a'+str(self.L)] #prediction before the update
                 y_pred=(y_pred>0.5)#convert probability to binary
                 if y_pred==y:
                     n_c+=1#correct prediction count
@@ -912,168 +795,168 @@ print("Test Accuracy:",test_accuracy)
 
     Iteration: 0
     Cost: [[0.72566273]]
-    Accuracy: 64.28571428571429
+    Accuracy: 50.71428571428571
     Iteration: 1
     Cost: [[0.71523798]]
-    Accuracy: 66.42857142857143
+    Accuracy: 50.0
     Iteration: 2
     Cost: [[0.70509586]]
-    Accuracy: 66.42857142857143
+    Accuracy: 50.0
     Iteration: 3
     Cost: [[0.6864599]]
-    Accuracy: 67.85714285714286
+    Accuracy: 52.85714285714286
     Iteration: 4
     Cost: [[0.65347682]]
-    Accuracy: 75.71428571428571
+    Accuracy: 61.42857142857143
     Iteration: 5
     Cost: [[0.60664836]]
-    Accuracy: 82.14285714285714
+    Accuracy: 71.42857142857143
     Iteration: 6
     Cost: [[0.55558826]]
-    Accuracy: 91.42857142857143
+    Accuracy: 80.0
     Iteration: 7
     Cost: [[0.5072171]]
-    Accuracy: 93.57142857142857
+    Accuracy: 87.14285714285714
     Iteration: 8
     Cost: [[0.46296521]]
-    Accuracy: 95.0
+    Accuracy: 90.0
     Iteration: 9
     Cost: [[0.42292781]]
-    Accuracy: 96.42857142857143
+    Accuracy: 90.71428571428571
     Iteration: 10
     Cost: [[0.38716204]]
-    Accuracy: 97.85714285714285
+    Accuracy: 90.71428571428571
     Iteration: 11
     Cost: [[0.35557885]]
-    Accuracy: 97.85714285714285
+    Accuracy: 90.71428571428571
     Iteration: 12
     Cost: [[0.32788988]]
-    Accuracy: 97.85714285714285
+    Accuracy: 92.14285714285714
     Iteration: 13
     Cost: [[0.30368962]]
-    Accuracy: 97.85714285714285
+    Accuracy: 93.57142857142857
     Iteration: 14
     Cost: [[0.28254309]]
-    Accuracy: 97.85714285714285
+    Accuracy: 93.57142857142857
     Iteration: 15
     Cost: [[0.26403564]]
-    Accuracy: 97.85714285714285
+    Accuracy: 95.0
     Iteration: 16
     Cost: [[0.24779326]]
-    Accuracy: 97.85714285714285
+    Accuracy: 95.0
     Iteration: 17
     Cost: [[0.23348834]]
-    Accuracy: 98.57142857142858
+    Accuracy: 95.0
     Iteration: 18
     Cost: [[0.22083889]]
-    Accuracy: 98.57142857142858
+    Accuracy: 96.42857142857143
     Iteration: 19
     Cost: [[0.20960497]]
-    Accuracy: 98.57142857142858
+    Accuracy: 96.42857142857143
     Iteration: 20
     Cost: [[0.19958386]]
-    Accuracy: 98.57142857142858
+    Accuracy: 97.14285714285714
     Iteration: 21
     Cost: [[0.190605]]
-    Accuracy: 98.57142857142858
+    Accuracy: 97.14285714285714
     Iteration: 22
     Cost: [[0.18252507]]
-    Accuracy: 98.57142857142858
+    Accuracy: 97.14285714285714
     Iteration: 23
     Cost: [[0.17522359]]
-    Accuracy: 98.57142857142858
+    Accuracy: 97.14285714285714
     Iteration: 24
     Cost: [[0.16859908]]
-    Accuracy: 98.57142857142858
+    Accuracy: 96.42857142857143
     Iteration: 25
     Cost: [[0.16256584]]
-    Accuracy: 98.57142857142858
+    Accuracy: 97.14285714285714
     Iteration: 26
     Cost: [[0.15705123]]
-    Accuracy: 98.57142857142858
+    Accuracy: 97.14285714285714
     Iteration: 27
     Cost: [[0.15199344]]
-    Accuracy: 98.57142857142858
+    Accuracy: 97.14285714285714
     Iteration: 28
     Cost: [[0.14733967]]
-    Accuracy: 98.57142857142858
+    Accuracy: 97.14285714285714
     Iteration: 29
     Cost: [[0.14304459]]
-    Accuracy: 98.57142857142858
+    Accuracy: 97.14285714285714
     Iteration: 30
     Cost: [[0.13906911]]
-    Accuracy: 98.57142857142858
+    Accuracy: 97.14285714285714
     Iteration: 31
     Cost: [[0.13537942]]
-    Accuracy: 98.57142857142858
+    Accuracy: 97.14285714285714
     Iteration: 32
     Cost: [[0.1319461]]
-    Accuracy: 98.57142857142858
+    Accuracy: 97.14285714285714
     Iteration: 33
     Cost: [[0.12874349]]
-    Accuracy: 98.57142857142858
+    Accuracy: 97.14285714285714
     Iteration: 34
     Cost: [[0.12574908]]
-    Accuracy: 98.57142857142858
+    Accuracy: 97.14285714285714
     Iteration: 35
     Cost: [[0.12294312]]
-    Accuracy: 99.28571428571429
+    Accuracy: 97.14285714285714
     Iteration: 36
     Cost: [[0.12030816]]
-    Accuracy: 99.28571428571429
+    Accuracy: 97.14285714285714
     Iteration: 37
     Cost: [[0.11782877]]
-    Accuracy: 99.28571428571429
+    Accuracy: 97.14285714285714
     Iteration: 38
     Cost: [[0.11549126]]
-    Accuracy: 99.28571428571429
+    Accuracy: 97.14285714285714
     Iteration: 39
     Cost: [[0.11328345]]
-    Accuracy: 100.0
+    Accuracy: 97.14285714285714
     Iteration: 40
     Cost: [[0.11119447]]
-    Accuracy: 100.0
+    Accuracy: 97.14285714285714
     Iteration: 41
     Cost: [[0.1092146]]
-    Accuracy: 100.0
+    Accuracy: 97.14285714285714
     Iteration: 42
     Cost: [[0.10733513]]
-    Accuracy: 100.0
+    Accuracy: 97.14285714285714
     Iteration: 43
     Cost: [[0.10554823]]
-    Accuracy: 100.0
+    Accuracy: 97.14285714285714
     Iteration: 44
     Cost: [[0.10384686]]
-    Accuracy: 100.0
+    Accuracy: 97.14285714285714
     Iteration: 45
     Cost: [[0.10222465]]
-    Accuracy: 100.0
+    Accuracy: 97.14285714285714
     Iteration: 46
     Cost: [[0.10067586]]
-    Accuracy: 100.0
+    Accuracy: 97.14285714285714
     Iteration: 47
     Cost: [[0.09919528]]
-    Accuracy: 100.0
+    Accuracy: 97.14285714285714
     Iteration: 48
     Cost: [[0.09777818]]
-    Accuracy: 100.0
+    Accuracy: 97.14285714285714
     Iteration: 49
     Cost: [[0.09642027]]
-    Accuracy: 100.0
+    Accuracy: 97.85714285714285
     Test Accuracy: 93.33333333333333
 
 
-Here's a neat observation. If a neural network is simple a two-layer network with non-linear activation, _it is simply a matrix multiplication to new inputs_. Therefore, we now have a way to **learn** that second-order probability matrix!
+Here's a neat observation. Even a two-layer network with a nonlinear activation can give different predictions for different combinations of inputs. Therefore, we now have a way to **learn** next-word probabilities without storing the entire second-order probability matrix!
 
-Given a neural network which can learn vector-vector relationships, it is easy to see that we can reconstruct our word-pair combinations from a vector that is the result of an attention step. Suppose we have a vector corresponding to the words 'My', 'rabbit', and 'likes', $\begin{pmatrix}1\\1\\1 \end{pmatrix}$, the result of making it non-future-dependent is $\begin{pmatrix}1\\1\\0 \end{pmatrix}$, and our attention step results in $\begin{pmatrix}1\\0\\0 \end{pmatrix}$. We now pass this as _input_ to a neural network and compute the output. The output will simply map our input vector to an output vector. The insight is that you can train the network to accurately map the result of our attention step to word pairs! The next obvious question is how to generate these word pairs. But before that, we need to notice that our neural network gets trained quickly when the input-output training sets have a small number of elements. It quickly becomes unwieldy when you think about practical languages, like the 260,000 Italian words mentioned above. This moves us on to our next topic, **embeddings**.
+Suppose we have the three pairs ending in 'likes' from our example. Our mask is $(1,1,0)$, and the result of weighting them might be $(0.27,0.73,0)$. We can pass a weighted sum of the pair vectors as _input_ to a neural network and train it to predict the next word. We can't expect to reconstruct the original pairs exactly, since different inputs can give the same sum. And storing a separate vector for each pair quickly becomes unwieldy when you think about vocabularies of 260,000 words. This moves us on to our next topic, **embeddings**.
 
 ### Embeddings
 
 To make our neural network work well, we need a large amount of input-output data. This is impractical at the scale of even small, real languages - there are simply too many words. Generating one-hot encoding matrices by vertically stacking the vectors, even with techniques to store sparse matrices, is still impractical once we think about storing word pairs and triplets. We need some way to reduce these one-hot matrices in size so storing them becomes more efficient. This is the same problem we tried to solve with neural networks: converting an input vector into another vector. In our case, we want to convert a large vector to a smaller vector such that enough information is retained. This smaller vector will be called the **embedding** vector.
 
-Based on all that we've seen so far, it is obvious that this conversion will be done with matrix multiplication. The question is how to make this new matrix. We can do the same thing we did before (training a neural network) or we can do something completely different. Here is an example. Suppose we want to embed 'My', 'rabbit', 'likes', and 'bananas' into 2 dimensions. We know that their one-hot encoding is an identity matrix, possibly with its columns shuffled. We can arbitrarily define a $4 \times 2$ matrix that will project this matrix into a smaller matrix. We can then say that column 1 (representing, say, 'rabbit') of the initial matrix is now replaced by column 1 of the new matrix. This is perfectly fine. But is this meaningful?
+Based on all that we've seen so far, it is obvious that this conversion will be done with matrix multiplication. The question is how to make this new matrix. We can do the same thing we did before (training a neural network) or we can do something completely different. Here is an example. Suppose we want to embed 'My', 'rabbit', 'likes', and 'bananas' into 2 dimensions. We know that their one-hot encoding is an identity matrix, possibly with its columns shuffled. We can arbitrarily define a $4 \times 2$ matrix that will project this matrix into a smaller matrix. We can then say that row 1 (representing, say, 'rabbit') of the initial matrix is now replaced by row 1 of the new matrix. This is perfectly fine. But is this meaningful?
 
-What do we want from a 'good' embedding? Broadly, a good embedding should be useful for practical tasks. There is no use in embedding words and making the transformer's neural network harder to train. We might want to apply clustering algorithms to word embeddings to find out, for example, how many nouns there are in a large _corpus_ (plural _corpora_) of text. We might also want to know what words are related in an unknown language. For someone trying to embed English, making sure that the embeddings for 'rabbit' and 'hare' are closer(i.e. their difference is closer to $\vec{0}$) than the embeddings for 'rabbit' and 'desk' is important if training a model to explain what it says in pictures of lagomorphs in office environments. Embeddings should probably also capture **context awareness** - 'hot dog' must have a different embedding compared to both 'hot' and 'dog'. They should also not be too low-dimensional; we might lose important information. 
+What do we want from a 'good' embedding? Broadly, a good embedding should be useful for practical tasks. There is no use in embedding words and making the transformer's neural network harder to train. We might want to apply clustering algorithms to word embeddings to find out, for example, how many nouns there are in a large _corpus_ (plural _corpora_) of text. We might also want to know what words are related in an unknown language. For someone trying to embed English, making sure that the embeddings for 'rabbit' and 'hare' are closer (i.e. their difference is closer to $\vec{0}$) than the embeddings for 'rabbit' and 'desk' is important if training a model to explain what it says in pictures of lagomorphs in office environments. The initial embedding for 'dog' is the same wherever it occurs. After attention, the vector representing 'dog' in 'hot dog' can differ from the one in 'my dog'. If they're too low-dimensional, we might lose important information.
 
 It is beyond the scope of this tutorial to discuss good embedding algorithms. Fortunately, there is a straightforward algorithm we can use to embed our four-word language. Let's map them on the unit circle with a randomly generated matrix, as we have been doing so far.
 
@@ -1085,8 +968,8 @@ import matplotlib.pyplot as plt
 #define words
 words=['My','rabbit','likes','bananas']
 
-#ensure that the words are sufficiently apart for better visibility-say 30 degrees
-angles=np.sort(np.random.choice(np.linspace(0,2*np.pi,360,endpoint=False),len(words),replace=False))
+#Reuse the random angles from the plot below.
+angles=np.deg2rad([5,237,307,353])
 
 #compute unit circle coordinates
 unit_circle_vectors=np.array([[np.cos(angle),np.sin(angle)] for angle in angles])
@@ -1132,7 +1015,7 @@ for i,word in enumerate(words):
 
 
     
-![png](images/transformers_13_0.png)
+![The four word embeddings on the unit circle.](/images/transformers_13_0.png)
     
 
 
@@ -1149,20 +1032,20 @@ for i,word in enumerate(words):
     bananas:[ 0.99254615 -0.12186934]
 
 
-#### Giving important to the position of words in a sentence while embedding text
+#### Giving importance to the position of words in a sentence while embedding text
 
-Let's think a bit about our two-word non-future-dependent vectors. The only condition we have applied so far is that the value in the column matrix row wherever a word appears ahead of our current word should be 0. If a word appeared 1364 places before our current word but its value was deemed 'important' by attention, its corresponding row value would be 1. This is impractical. We know that it is unlikely that a word appearing 1364 places before the current word affects it. How can we quantify this?
+Let's think a bit about our two-word non-future-dependent vectors. The only condition we have applied so far is that the value in the column matrix row wherever a word appears ahead of our current word should be 0. If a word appeared 1364 places before our current word but its value was deemed 'important' by attention, its corresponding row value would be 1. The same would be true if it appeared just one place earlier. How can we tell the difference?
 
 The solution is to do it heuristically. Let's figure out what exactly the task is. We have to add some additional information in a word's embedding that denotes the position of the word in a sentence. This additional information is called the **positional encoding**. We want to satisfy a few criteria:
 
 1. The encoding must be unique for each word in the sequence even if that word appears again. The sentence 'My rabbit likes bananas but my friend's rabbit doesn't.' should have different encoding values for the first and second occurrences of 'rabbit'.
-2. If we have to add positional encoding to sentences of different lengths, the 'distance' between two pieces of information should remain constant. This means that 'My rabbit likes bananas. My friend's rabbit does not like bananas.' should encode the first and second occurrences of 'rabbit' in a way that the difference between the additional information added should be the same as the difference between 'likes' and 'does'. This ensures that the two sentences are recognized as part of a 'speech'.
-3. We should be able to generalize to any sentence length easily with _bounded_ and _deterministic_ values (i.e. do not train a neural network).
+2. A shift of a fixed number of places should have the same effect on the encoding wherever we start. For example, going from the first 'rabbit' to the second in 'My rabbit likes bananas. My friend's rabbit does not like bananas.' should apply the same transformation as going from 'likes' to 'does'.
+3. We'd like to be able to compute the encoding for any sequence length with _bounded_ and _deterministic_ values.
 
 Essentially, we need to find a function whose codomain is a vector of the same size of the embedding that is:
 
 1. Easy to compute
-2. Periodic
+2. Made up of sine and cosine pairs
 3. Has bounded values.
 
 and iterate through the sentence, computing the function at the index of every word. To add the information to the word embedding, we can literally add the two vectors. This encodes positional information in the embedding.
@@ -1170,27 +1053,24 @@ and iterate through the sentence, computing the function at the index of every w
 A function that satisfies these criteria is $f: \mathbb{N} \rightarrow \mathbb{R}^d$
 
 $$
-\
 f_i(t) = 
 \begin{cases} 
 \sin(\omega_k \cdot t), & \text{if } i = 2k \\ 
 \cos(\omega_k \cdot t), & \text{if } i = 2k + 1 
 \end{cases}
-\
 $$
 
-where $d$ is the number of rows in the column vector representation of the embedding vector, $i$ and $k$ are simply ways to denote even and odd positions (i.e. the first row of the encoding vector is a sine, the second row is a cosine, the third row is a sine, and so on) and $w=\frac{1}{10000^{\frac{2k}{d}}}$. $w$ has been chosen completely by guesswork. $t$ simply denotes the row number. Another good property is that since the encoding are periodic functions, you have also put in some information saying 'the encoding of a word $m$ places away from the current word is so-and-so'. Their periodicity implies that they can be represented as a linear combination of earlier encodings. I want to reiterate that this is a heuristic that works and theoretical justifications for this do not really exist. It works because you have differentiated between sentences such as 'I just computed five times three plus two' and 'I just computed five plus three times two' which have different underlying meanings.
+where $d$ is the embedding dimension, $t$ is the position of the word in the sentence and $\omega_k=1/10000^{2k/d}$. The first pair of coordinates uses $k=0$, the second $k=1$, and so on. Why use both sine and cosine? By the angle addition formulas, moving $m$ places along the sentence rotates each pair by a fixed angle that depends on $m$ and $k$. This gives us the fixed transformation we wanted. It lets us distinguish 'I just computed five times three plus two' from 'I just computed five plus three times two'.
 
 #### Converting embeddings back into words
 
-We finally discuss actually choosing the next word in the sequence. Suppose that have taken a sentence, tokenized it, converted to one-hot encoding, embedded these encodings, added position embeddings, and then trained a neural network to predict an output vector. The final step is to convert this output vector, _which is also an embedding_, back into a vector that represents the target vocabulary. We do not want to convert it back into a one-hot vector. How will you choose the next word? 
+We finally discuss actually choosing the next word in the sequence. Suppose that we have taken a sentence, tokenized it, converted to one-hot encoding, embedded these encodings, added position embeddings, and then trained a neural network to predict an output vector. The final step is to convert this output vector back into a vector that represents the target vocabulary. We do not want to convert it back into a one-hot vector. How will you choose the next word?
 
-Let's do what is straightforward - multiply it with a matrix. This time, we are taking a smaller vector and making it a larger one. This comes with some caveats. We are making a column matrix bigger. If we want to make $\begin{pmatrix}1\\2\\3\end{pmatrix}$ bigger, say to twice its size, how can we do it? Should we do $\begin{pmatrix}1\\0\\2\\0\\3\\0\end{pmatrix}$, $\begin{pmatrix}0\\1\\2\\0\\3\\0\end{pmatrix}$, or $\begin{pmatrix}0\\0\\1\\0\\2\\3\end{pmatrix}$? We can set up a matrix to do any one of these transformations, but we cannot set up a matrix that does this for all possible input vectors. This is because you will be solving an overdetermined system of equations. We have no choice but to accept this, so we have to assume that even if we find a matrix that makes the values as close to zero as possible, they will never all be 0 for any practical case. Going back to our initial task (English to Italian), we will end up with a vector that looks something like this
+Let's do what is straightforward - multiply it with a matrix. This time, we are taking a smaller vector and making it a larger one. This comes with some caveats. We are making a column matrix bigger. If we want to make $\begin{pmatrix}1\\2\\3\end{pmatrix}$ bigger, say to twice its size, how can we do it? Should we do $\begin{pmatrix}1\\0\\2\\0\\3\\0\end{pmatrix}$, $\begin{pmatrix}0\\1\\2\\0\\3\\0\end{pmatrix}$, or $\begin{pmatrix}0\\0\\1\\0\\2\\3\end{pmatrix}$? Each of those rules can be implemented by a fixed matrix for every input. What we can't do in general is undo a projection from four dimensions to two with another matrix. The product of the two matrices has rank at most two, whereas the four-dimensional identity has rank four. Fortunately, all we need is a score (a _logit_) for each possible next word. Going back to English and Italian, we might end up with something like this.
 
-$
-\
+$$
 \begin{aligned}
-&\text{Dios}\\
+&\text{Dio}\\
 &\text{mio}\\
 &\text{mangiato}\\
 &\text{una}\\
@@ -1200,10 +1080,9 @@ $
 \begin{bmatrix}
 0.1 \\ 0.00005 \\ 0.25 \\ 0 \\ \text{...}
 \end{bmatrix}
-\
-$
+$$
 
-How do we select the next word? We can certainly pick the one with the largest value, but this is not so good. Fortunately, we have _already_ looked at a way to emphasize the right word - softmaxing! Softmaxing and picking the highest probability allows us to enhance the probability of the right word (and it will be high because we train the neural network in this way - remember that matrix multiplications are just two-layer neural networks) being picked. An added bonus is that the softmax function is differentiable.
+How do we select the next word? We can pick the one with the largest score. This is called _greedy decoding_. Softmax gives us probabilities and preserves the ranking, so taking the largest probability gives exactly the same answer. We can also sample from the distribution. In the little experiment below I'll try something different, using the pseudoinverse and finding the nearest word on the unit circle. Watch what happens when we add the positional encoding.
 
 
 ```python
@@ -1214,8 +1093,8 @@ words=['My','rabbit','likes','bananas']  #ensure vocabulary is 4 words long
 
 print("Tokenized sentence:", words)
 
-#ensure that the words are sufficiently apart for better visibility-say 30 degrees
-angles=np.sort(np.random.choice(np.linspace(0,2*np.pi,360,endpoint=False),len(words),replace=False))
+#A second fixed set of angles for this example.
+angles=np.deg2rad([82,236,250,333])
 
 #compute unit circle coordinates (2D embeddings)
 embedding_dim=2  #set embedding dimension to 2
@@ -1230,9 +1109,9 @@ def positional_encoding(seq_len,d_model):
     pos_enc=np.zeros((seq_len,d_model))
     for pos in range(seq_len):
         for i in range(0,d_model,2):
-            pos_enc[pos,i]=np.sin(pos/(10000**(2*i/d_model)))
+            pos_enc[pos,i]=np.sin(pos/(10000**(i/d_model)))
             if i+1<d_model:  #check to prevent index out of range
-                pos_enc[pos,i+1]=np.cos(pos/(10000**(2*i/d_model)))
+                pos_enc[pos,i+1]=np.cos(pos/(10000**(i/d_model)))
     return pos_enc
 
 #calculate positional encodings for the sentence
@@ -1320,220 +1199,152 @@ print(decoded_words)
 
 ### Attention
 
-We have technically made an encoder-decoder model at this point. As you can see in the code above, even without attention, it is somewhat difficult to get consistent sequence reconstruction. Let's think about attention again. So far, we have simply made an attention matrix and used it to suppress unimportant parts of the code. Our attention matrix was created by stacking one-hot encoded vectors on top of each other. This doesn't make much sense. Some parts of a sentence may be important - maybe not as important as other parts - but important nonetheless. Multiplication with an attention matrix should result in a vector with parts that are suppressed but not necessarily zero. We can give importance to different parts by making our attention matrix elements fractions instead of ones and zeros. 
+As you can see in the code above, adding positional information moved 'rabbit' closer to 'bananas' than to its own embedding. Let's think about attention again. We have already seen how to give different parts of the sentence different weights. So far we have supplied the scores ourselves.
 
-We have so far not defined precisely what attention does. We have so far said that given a matrix of attention masks, we can pull out specific rows given our one-hot encoded non-future-dependent vectors, and suppress things even more. Now we focus on the big question. How do we generate this attention matrix? We're in a completely different domain now - our words are no longer one-hot encoded, they're embeddings, we're adding positional information to them, and now we want to suppress irrelevant information.
+Now we focus on the big question. How do we generate this attention matrix? We're in a completely different domain now - our words are no longer one-hot encoded, they're embeddings, we're adding positional information to them, and now we want to suppress irrelevant information.
 
 Let's get an intuitive explanation of attention first. We can naturally ask whether the attention in machine learning is the same as attention in human beings. What does this mean? For example, our brain is flooded with many different sensory inputs every second. There's the internal sensory information from the body (such as level of hunger, blood pressure, pain, our balance), and there's external sensory information from the environment (such as me hearing the distant hum of cars outside the window while typing this, but choosing to ignore it). How do we not get overwhelmed? We 'tune out' (suppress) irrelevant information and only focus on the one that matters. Only a small subset of the sensory input data is considered _relevant_ enough to be perceived - this is what we mean when we say we are paying attention to something. 
 
 Simply put, we are assigning importance to items by filtering out the irrelevant ones. We also have a finite amount of attention. For example, watching a group of ants move around is significantly easier than tracking the path of more than a few ants in that group. You can either have a general idea of how the group is moving, or a specific idea of how some finite amount of ants in that group are moving, **but not both**. 
 
-We can specify this mathematically: Given a set of input items $i_1,i_2,...i_n$, we assign nonzero weights to them, $w_1,w_2,...,w_n$ such that $\sum_{k=0}^{n}w_k=1$. Interpreting the weights as importances, they satisfy the two properties of human attention. We can than make a judgment about the items based on this attention. Since our inputs to the attention matrix are a collection of items (embedded word vectors), we can then assign a weight to them. 
+We can specify this mathematically: Given a set of input items $i_1,i_2,...i_n$, we assign nonnegative weights to them, $w_1,w_2,...,w_n$ such that $\sum_{k=1}^{n}w_k=1$. This is an analogy with human attention. We can then make a judgment about the items based on this attention. Since our inputs to the attention matrix are a collection of items (embedded word vectors), we can then assign a weight to them.
 
-Where do these weights come from? This is where the learning in machine learning happens. We want to _learn_ a function $f$ to _compute_ these weights. This function is typically one that **first computes** some 'relevance' score for each word in the sequence **and then** softmaxes the weights in order to make the weights nonzero. We have already computed this relevance score. This is simply the sum of the embedding vector and positional encoding vector. What do we do now?
+Where do these weights come from? This is where the learning in machine learning happens. We want to _learn_ a function $f$ to _compute_ these weights. This function **first computes** a 'relevance' score for each pair of words **and then** softmaxes each row of scores. The sum of the embedding and the positional encoding gives us the input to this function.
 
-So far we have talked about second-order models. Throughout the tutorial, we have constructed our one-hot encoded vectors assuming second-order relationships in the past. We briefly said that we could extend the word-pair vector construction to word triplets, but as the discussion so far should show, this is very impractical. We now try to answer the question: **How important is every word to every other word in the sentence, and it is possible to calculate this in one go?** Positional encodings don't really answer this question, as they show how 'relevant' each word is in the overall sentence, but not in relation to the actual other words. We have to figure out three main things:
+So far we have talked about second-order models. We've also constructed masks for pairs of words that can be far apart. We briefly said that we could extend the word-pair vector construction to word triplets, but as the discussion so far should show, this is very impractical. We now try to answer the question: **How important is every word to every other word in the sentence, and is it possible to calculate this in one go?** Positional encodings don't really answer this question, as they only tell us where the words are. We have to figure out three main things:
 
 1. How do you tell a word to 'ask' other words in the sentence the following question: 'How important are you to me?'?
 2. If this question is asked for every possible word pair, how do you calculate the response of every other word?
 3. If you are able to answer questions 1 and 2, how do you actually construct the vector that will be fed into the neural network?
 
-Let explicitly define what this means. Each word has some sort of **intrinsic value**, which we have said is the sum of its embedding and positional encoding. For each word to ask each other word _how important they are to it_, we have to compare its intrinsic value to the other words' values. But _what_ values? In the compound sentence 'I went out to buy fruit and my sister answered some emails.', 'fruit' and 'emails' are the objects of the subjects 'I' and 'my sister' in the two coordinate clauses. Even though they are very important within their own clauses, they are more or less irrelevant for the other clause. If there was an earlier relation such as 'my sister likes fruit' much earlier (say 1000 words behind 'buy fruit') in the corpus, it would make sense to compare the intrinsic values of the embeddings. But since we practically do not want to look 1000 words behind for all the reasons outlined above, it makes sense to assign each word a **response value** i.e. if asked a question by another word, the word being asked will return a response value _that may be different from its intrinsic value_. Based on what the response value is, the initial word will decide what **information value** it 'passes on' to the neural network so that it can reconstruct this efficiently. Also, it does not make much sense for 'I' and 'emails' to be compared, so you also have to **figure out how much 'I' will pay attention to the other words**. This triplet of _intrinsic value_, _response value_, and _information value_ are what defines the attention process.
+Let's explicitly define what this means. Each word has some sort of **intrinsic value**, which we have said is the sum of its embedding and positional encoding. For each word to ask each other word _how important they are to it_, we have to compare its intrinsic value to the other words' values. But _what_ values? In the compound sentence 'I went out to buy fruit and my sister answered some emails.', 'fruit' and 'emails' are the objects of 'buy' and 'answered' in the two coordinate clauses. Even though they are very important within their own clauses, they are more or less irrelevant for the other clause. If there was an earlier relation such as 'my sister likes fruit' much earlier (say 1000 words behind 'buy fruit') in the corpus, it would make sense to compare the intrinsic values of the embeddings. To make such comparisons it makes sense to assign each word a **response value** i.e. if asked a question by another word, the word being asked will return a response value _that may be different from its intrinsic value_. Each word also has an **information value**, the vector it contributes to the weighted sum.
 
-How do we make a word get a vector response from every other word? Like we have been doing all along, we define an **attention matrix** that is _not_ one-hot encoded this time around. The attention matrix _prepares each word_ for asking questions. Multiplying a word vector by this attention matrix results in a vector that contains the information 'how much attention should this word pay to other words?'. To make this process fast, you can _stack_ each intrinsic value into a matrix and multiply it with the attention matrix. This results in a matrix (let's call this matrix $A$) that contains information about 'how much should every word pay attention to every other word'? Note that this is not pair-specific; we are _not_ saying that 'I' should pay lesser attention to 'emails' than to 'went'. This is the behavior that is _learned_ by the transformer. 
+How do we make a word get a response from every other word? Stack the input vectors as rows of a matrix $X$. We multiply by three learned matrices. $Q=XW_Q$ prepares the questions (the _queries_), $K=XW_K$ prepares the responses (the _keys_), and $V=XW_V$ holds the information to pass on (the _values_).
 
-Next, we multiply $A$ with a matrix that contains a matrix of responses of the other words. Like before, we are not explicitly telling 'I' to provide a worse response if asked 'How important are you to me?' by 'emails', but we are _learning_ this behavior. Let's call the result of this matrix multiplication $B$. You can now _normalize_ the weights and _softmax_ them in order for the matrix to have stable values. We then finally multiply this matrix by the matrix of information values to get $C$ **the result of the attention step**. _This_ is the idea behind attention. $B$ contains information about _how much weight_ each word should give to every other word, and $C$ contains information that makes our two-layer neural network make a judgment. These matrices are _learned_ by the transformer by backpropagation.
+Now $QK^T$ contains a score for every pair of words. Row $i$, column $j$ is the dot product of the question asked by word $i$ and the response of word $j$. Divide by the square root of the number of coordinates in a key, $d_k$, then apply softmax across each row. Finally, multiply by the matrix of information values to get $C$, **the result of the attention step**.
+
+$$
+B=\operatorname{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right),\qquad C=BV.
+$$
+
+The weights in $B$ change with the sentence. What we keep after training are the projection matrices $W_Q,W_K,W_V$.
 
 #### Multi-head attention 
 
-Since we are now no longer dealing with nonnegative zero-one matrices, the question of how to do this calculation efficiently for large corpora still remains. Unfortunately we cannot. We can only rely on specialized and accelerated hardware. We are also still not sure whether the attention process actually captures meanings in a way that is human-understandable. The solution is straightforward: instead of having _one_ set of matrices to perform attention, have _more than one set_. Apply each matrix set's attention independently, and for every newly returned information vector, combine them together in a specified way (usually, just concatenate, then use a neural network to predict outputs). The hope is that each set of matrices will learn something different about the text - sentence structure, word meanings, subject-object relationships. Each such set of matrices is called an **attention head**. To make this process somewhat computationally palatable, the matrices in multihead attention have smaller output dimensions (usually what the size would be for a single head for the whole corpus divided by the number of heads). _In practice_, this does work. 
+What if we want to ask several different questions about the same word? Instead of having _one_ set of matrices to perform attention, have _more than one set_. Apply each set independently, concatenate the results and multiply by a learned output matrix $W_O$. The hope is that each set of matrices will learn something different about the text - sentence structure, word meanings, subject-object relationships. Each such set of matrices is called an **attention head**. With $h$ heads, each head typically gets $d_{\text{model}}/h$ coordinates. Each one still compares all the words.
 
-The final thing is dealing with practical languages. We still have to **stack** these attention blocks and two-layer neural networks many times in order to actually encode and decode things. This is the main reason it takes so long to train transformers on real text items. There is still of course the problem of getting correct datasets, but this is fine.
+The final thing is dealing with practical languages. We typically **stack** these attention blocks and two-layer neural networks many times. For the sake of my computer, we'll settle for one encoder layer and one decoder layer.
 
 
 ```python
 import numpy as np
 
+#combined_vectors has one row per word, with two coordinates per row
+X=combined_vectors
+rng=np.random.default_rng(42)
 
-tokenized_sentence=['My','rabbit','likes','bananas']
+def attention(X, head_dim):
+    W_Q,W_K,W_V=rng.standard_normal((3,X.shape[1],head_dim))
+    Q,K,V=X@W_Q,X@W_K,X@W_V
+    scores=Q@K.T/np.sqrt(head_dim)
+    weights=np.exp(scores-scores.max(axis=1,keepdims=True))
+    weights/=weights.sum(axis=1,keepdims=True)
+    return weights, weights@V
 
-#combined_vectors is a np.ndarray of shape (4,2) that has been initialized in a different cell
-
-intrinsic_value_matrix=combined_vectors.T
-
-print("The intrinsic value matrix is:\n", intrinsic_value_matrix)
-
-l=len(tokenized_sentence) #this is completely arbitrary - i want a machine learning model whose final dimension is 4
-
-attention_matrix=np.random.rand(l,l)
-
-print("The initial attention matrix is:\n", attention_matrix)
-
-A=np.matmul(intrinsic_value_matrix, attention_matrix)
-print("Preparing the words for attention, we get:\n", A)
-
-response_matrix=np.random.rand(l,l)
-
-print("The initial response matrix is:\n", response_matrix)
-
-B=np.matmul(A,response_matrix.T)
-
-print("The responses given by each word to each other word is:\n", B, "\n and after normalizing, we get:\n", B/np.sqrt(l))
-B=B/np.sqrt(l) #explicitly rewrite the matrix
-
-print("We will softmax the attention matrix in order to boost closer words. The result of doing this is:\n", np.exp(B)/np.sum(np.exp(B),axis=1,keepdims=True))
-B=np.exp(B)/np.sum(np.exp(B),axis=1,keepdims=True) #store it again
-
-information_matrix=np.random.rand(l,l)
-
-print("The information matrix is:\n", information_matrix)
-
-C=np.matmul(B, information_matrix)
-
-print("The actual information passed on to the two-layer neural network for decoding is:\n", C)
+B,C=attention(X,2)
+print("Attention weights:\n",B)
+print("Information passed on:\n",C)
 ```
 
-    The intrinsic value matrix is:
-     [[ 0.1391731   0.28227808  0.56727728  1.03212653]
-     [ 1.99026807 -0.28873527 -1.35583946 -1.443983  ]]
-    The initial attention matrix is:
-     [[0.96775588 0.85687394 0.11764399 0.73973033]
-     [0.31966683 0.98841599 0.48535898 0.1224339 ]
-     [0.72518555 0.3230112  0.99707816 0.97978246]
-     [0.65613402 0.12982645 0.686861   0.09303049]]
-    Preparing the words for attention, we get:
-     [[ 1.31351514  0.71549621  1.42792633  0.78933853]
-     [-0.09688701  0.79459977 -2.24969069 -0.02585148]]
-    The initial response matrix is:
-     [[0.02936416 0.82295845 0.20975295 0.37902713]
-     [0.97345739 0.3368405  0.29648978 0.918208  ]
-     [0.11074845 0.75958241 0.98806557 0.90129601]
-     [0.65166792 0.31406079 0.25432198 0.8192551 ]]
-    The responses given by each word to each other word is:
-     [[ 1.22608639  2.66780165  2.81126061  2.09050766]
-     [ 0.16939992 -0.51740933 -1.65330782 -0.40691028]] 
-     and after normalizing, we get:
-     [[ 0.61304319  1.33390082  1.4056303   1.04525383]
-     [ 0.08469996 -0.25870467 -0.82665391 -0.20345514]]
-    We will softmax the attention matrix in order to boost closer words. The result of doing this is:
-     [[0.14693005 0.30211697 0.32458379 0.22636919]
-     [0.34953106 0.24794025 0.14050437 0.26202432]]
-    The information matrix is:
-     [[0.87982191 0.52543491 0.24433994 0.11294321]
-     [0.08717947 0.71907745 0.42011873 0.90535987]
-     [0.7396713  0.19126042 0.61377742 0.43550545]
-     [0.57724973 0.73806912 0.80619588 0.84373733]]
-    The actual information passed on to the two-layer neural network for decoding is:
-     [[0.52636754 0.52360382 0.54454599 0.62247348]
-     [0.5843209  0.58220905 0.48705008 0.54622243]]
+    Attention weights:
+     [[0.38665894 0.39961543 0.1807832  0.03294243]
+     [0.2479669  0.2111292  0.22812646 0.31277744]
+     [0.14567709 0.10122732 0.16002469 0.59307091]
+     [0.16336775 0.08890113 0.13727609 0.61045502]]
+    Information passed on:
+     [[ 0.31280047  0.02254699]
+     [-0.29796296 -0.72147324]
+     [-0.72726736 -1.27334435]
+     [-0.68819357 -1.24215508]]
 
 
 
 ```python
-print("This is a demonstration of multihead attention.\n")
-
-
-print("Let's have two attention heads. The idea is to make our single-head attention model smaller.")
-
-intrinsic_value_matrix=combined_vectors
-
-l2=int(l/2) #two heads
-matrix_sets=[]
-l3=int(l2/2) #two heads, so the underlying projection dimesion will be smaller
-for i in range(l2):
-    matrix_sets.append([np.random.rand(l2,l3),np.random.rand(l2,l3),np.random.rand(l2,l3)])
-
-print("The multihead attention matrices are now:")
-print([i for i in matrix_sets])
-
-
+print("Let's have two attention heads.")
 passed_on=[]
-print("The attention process is now applied to the intrinsic value matrix for each head.")
-for i in range(l2):
-    A=np.matmul(intrinsic_value_matrix,matrix_sets[i][0])
-    B=np.matmul(A,matrix_sets[i][1].T)/np.sqrt(l2)
-    B=np.exp(B)/np.sum(np.exp(B),axis=1,keepdims=True)
-    C=np.matmul(B,matrix_sets[i][2])
-    print("For head",i+1,"the information passed on is:\n", C)
+for i in range(2):
+    B,C=attention(X,1)
+    print("For head",i+1,"the information passed on is:\n",C)
     passed_on.append(C)
 
-print("Therefore, the total information passed on is:\n",np.hstack((passed_on[0],passed_on[1])))
+W_O=rng.standard_normal((2,2))
+print("After concatenation and projection:\n",np.hstack(passed_on)@W_O)
 ```
 
-    This is a demonstration of multihead attention.
-    
-    Let's have two attention heads. The idea is to make our single-head attention model smaller.
-    The multihead attention matrices are now:
-    [[array([[0.25397487],
-           [0.0311156 ]]), array([[0.73929474],
-           [0.10634373]]), array([[0.31491959],
-           [0.00381713]])], [array([[0.68166948],
-           [0.16713201]]), array([[0.65528241],
-           [0.99174262]]), array([[0.07267087],
-           [0.07707801]])]]
-    The attention process is now applied to the intrinsic value matrix for each head.
+    Let's have two attention heads.
     For head 1 the information passed on is:
-     [[0.16275392]
-     [0.16155103]
-     [0.16291437]
-     [0.16692318]]
+     [[ 1.63668247]
+     [-0.19153615]
+     [-1.69992626]
+     [-1.7227866 ]]
     For head 2 the information passed on is:
-     [[0.07498641]
-     [0.07491223]
-     [0.0749164 ]
-     [0.07499548]]
-    Therefore, the total information passed on is:
-     [[0.16275392 0.07498641]
-     [0.16155103 0.07491223]
-     [0.16291437 0.0749164 ]
-     [0.16692318 0.07499548]]
+     [[0.67095208]
+     [0.77440559]
+     [0.87708712]
+     [0.97245523]]
+    After concatenation and projection:
+     [[-0.34388268 -0.33113535]
+     [ 0.49426347  0.35044823]
+     [ 1.19500724  0.91912735]
+     [ 1.25556428  0.96202895]]
 
 
 #### Masked attention
 
-We have not exactly implemented future-proofing here. Masked attention is simply a term that makes $B$ an upper triangular matrix, as we can easily now see why it is a future proofed matrix. 
+We have not exactly implemented future-proofing here. The decoder's **causal mask** marks the entries strictly _above_ the diagonal of the score matrix. Set these entries to $-\infty$ before softmax and the resulting matrix $B$ is _lower_ triangular. Word $i$ can see itself and the words before it when predicting word $i+1$.
 
 #### Skip connections, Layer Normalization, and Xavier Initializations
 
-Sometimes the result of the total information being passed on is small, so you can always add a **skip connection** to make it so that your vector is a result of embedding+position encoding AND attention. This is all empirical stuff that 'just works'. Skip connections also serve the dual purpose of being good for gradient descent. One thing we have not spoken about is gradient descent in practice. It is easy to see that gradient descent may be bad in practice while sound in theory, when the error function's plot in parameter space is just too hilly. Skip connections, things like _layer normalization_, and _Xavier initialization_ for all parameters make 'the gradients flow smoother' in backpropagation. In practice, this means that the gradient calculation actually updates the values fairly frequently, instead of the gradient being calculated as 0 (because of a loss of numerical precision in computers - they have finite precision!). 
+A **skip connection** adds the input back to the result of a calculation. For example, if $y=x+f(x)$, the gradient can travel directly through the $x$ term as well as through $f$. Both contributions have to be added when we backpropagate. **Layer normalization** normalizes each word vector across its features. **Xavier initialization** chooses the initial spread of a weight matrix using its input and output dimensions. These are three different ways of keeping signals and gradients well behaved.
 
-For backpropagation through layer normalization, this is the mathematics:
+Here's the mathematics for layer normalization without a learned scale or bias.
 $$
-\text{Layer Normalization means applying the mathematical function }x_{\text{norm}}=f_{\text{layer}} \text{ such that}\\[5pt]
-f_{\text{layer}}=\frac{x - \mu}{\sqrt{\sigma^2 + \epsilon}}\text{, where}\\[5pt]
+\begin{aligned}
+x_{\text{norm}}&=\frac{x - \mu}{\sqrt{\sigma^2 + \epsilon}},\\[5pt]
+\mu &= \frac{1}{N} \sum_{i=1}^N x_i,\\[5pt]
+\sigma^2 &= \frac{1}{N} \sum_{i=1}^N (x_i - \mu)^2.
+\end{aligned}
+$$
 
-\mu = \frac{1}{N} \sum_{i=1}^N x_i \quad \text{(mean)}\\[5pt]
+For backpropagation, define $d_{out}=\partial\mathcal{L}/\partial x_{\text{norm}}$.
 
-\sigma^2 = \frac{1}{N} \sum_{i=1}^N (x_i - \mu)^2 \quad \text{(variance)}\\[5pt]
-
-\text{And to backpropagate through it,}\\[5pt]
-
-\text{Define } d_{out}=\frac{\partial \mathcal{L}}{\partial x_{\text{norm}}}\\[5pt]
-
-\frac{\partial \mathcal{L}}{\partial \sigma^2} = \sum_{i=1}^N d_{out_{i}} \cdot (x_i - \mu) \cdot \left(-\frac{1}{2} (\sigma^2 + \epsilon)^{-3/2}\right)\\[5pt]
-
-\frac{\partial \mathcal{L}}{\partial \mu} = \sum_{i=1}^N d_{out_{i}} \cdot \left(-\frac{1}{\sqrt{\sigma^2 + \epsilon}}\right) + \frac{\partial \mathcal{L}}{\partial \sigma^2} \cdot \sum_{i=1}^N \left(-2 (x_i - \mu) / N \right)\\[5pt]
-
-\frac{\partial \mathcal{L}}{\partial x_i} = \frac{d_{out_{i}}}{\sqrt{\sigma^2 + \epsilon}} + \frac{\partial \mathcal{L}}{\partial \sigma^2} \cdot \frac{2 (x_i - \mu)}{N} + \frac{\partial \mathcal{L}}{\partial \mu} \cdot \frac{1}{N}
+$$
+\begin{aligned}
+\frac{\partial \mathcal{L}}{\partial \sigma^2} &= \sum_{i=1}^N d_{out_{i}} \cdot (x_i - \mu) \cdot \left(-\frac{1}{2} (\sigma^2 + \epsilon)^{-3/2}\right)\\[5pt]
+\frac{\partial \mathcal{L}}{\partial \mu} &= \sum_{i=1}^N d_{out_{i}} \cdot \left(-\frac{1}{\sqrt{\sigma^2 + \epsilon}}\right) + \frac{\partial \mathcal{L}}{\partial \sigma^2} \cdot \sum_{i=1}^N \left(-2 (x_i - \mu) / N \right)\\[5pt]
+\frac{\partial \mathcal{L}}{\partial x_i} &= \frac{d_{out_{i}}}{\sqrt{\sigma^2 + \epsilon}} + \frac{\partial \mathcal{L}}{\partial \sigma^2} \cdot \frac{2 (x_i - \mu)}{N} + \frac{\partial \mathcal{L}}{\partial \mu} \cdot \frac{1}{N}
+\end{aligned}
 $$
 
 
 #### Cross-attention
 
-So far we have described attention as a standalone procedure. The idea is now to encode text with attention (for example, our neural network converts to a lower dimensional space) and pass the result of that into a decoder matrix. What does that mean? It means that we have converted text into an arbitrary dimension space _after_ performing all of these procedures. But wait. These can simply be interpreted as the results of a separate instance of attention results! While _generating_ text, we can simply pull those results in and feed them into the decoder's decoding stage, providing the attention we need.
+So far we have described attention within one sequence. In **cross-attention** the decoder asks the questions and the encoder supplies the responses and information. In our example, each Italian position can pay attention to any of the four English words. With seven decoder inputs and four English words, each head's matrix of attention weights has seven rows and four columns.
 
 #### Text generation
 
-Now we do our actual task. How do we actually choose the next word? The idea is to predict the next word and generate a probability distribution with softmaxing, and greedily picking the one with the highest probability. Then, _take the text that has been generated so far along with the output_ and use it as an _input_ to the decoder, apply attention, then use multihead to combine things with the encoded transformer. Transformers generate text one word at a time. The way you put the text in as input is by inserting a special word that translates to 'SEQUENCE STARTS HERE'. This allows the decoder to train and learn to predict the next word.
+Now we do our actual task. How do we actually choose the next word? We start the decoder with a special word that translates to 'SEQUENCE STARTS HERE'. We greedily pick the word with the highest probability. Then, _take the text that has been generated so far_ and use it as an _input_ to the decoder, along with the encoder's output. Repeat until the decoder produces the end token or we reach a length limit.
 
 ### A transformer from scratch in pure numpy
 
-After all of this, we can finally implement a transformer in numpy. Note that when you backpropagate errors through the model, the updates are applied to all matrices as single neurons as well. Let us lay out what the overall task is:
+After all of this, we can finally implement a transformer in NumPy. Let us lay out what the overall task is.
 
 1. Give an input sentence, tokenize it, embed the words, add positional encoding. Keep a copy of the output.
 2. Initialize _random_ attention, response, and value matrices, and run the matrix of inputs through the multi-head attention step. 
 3. Add the output copy and attention step results, and use that as input to a 2 layer neural network (whose neurons are randomly initialized) to convert the data into some weird representation that only the machine understands.
-4. Put this weird or _latent_ representation into another neural network to decode it, then project it to the target space vocabulary size, then softmax. Select the word with the largest probability as the output and compare which word in the other vocabulary's embeddings is the closest. Once the next word is found, use that as the input to the model (that is, put it through its own set of attention steps, but this time they're masked) and use that to predict the next token. Once the entire sequence has been predicted, compute the cross-entropy loss and apply backpropagation, updating each matrix. 
+4. Give the decoder the correct Italian sentence shifted right by one place, with a start token at the front. Apply masked self-attention, cross-attention to the encoder's output and another feedforward network. Project each result to one score per Italian token, apply softmax, and compute cross-entropy against the next token. This is called _teacher forcing_. Backpropagate and update the parameters.
+
+We only have one sentence pair, so no actual padding is needed. If we were to mix lengths in the same batch, we'd also have to mask padding in the attention and loss calculations.
 
 
 ```python
@@ -1551,7 +1362,7 @@ def whitespace_tokenizer(sentence: str) -> List[str]:
         Input:
             sentence: a string 
         Output:
-            List of strings containing each individual words
+            A list of individual words
     """
 
     #we now start using python's inbuilt functions in order to make the code look more impressive
@@ -1559,30 +1370,30 @@ def whitespace_tokenizer(sentence: str) -> List[str]:
 
 def build_vocab(list_of_tokenized_sentences: List[List[str]]) -> Tuple[dict, dict]:
     """
-        Builds a vocabulary of all words in the a given corpus of languages.
+        Builds a vocabulary of all words in a given corpus of languages.
         This means that if you have more than one sentence, it creates a list of words.
         Input:
             list_of_tokenized_sentences: a list of list of strings, AKA a whitespace tokenized sentence
         Output:
-            A tuple of Python dictionaries, containing all words and their index. This index is random, because of the use of set()
+            A tuple of Python dictionaries, containing all words and their index. Sort the words to keep the indices reproducible.
     """
-    #the idea is to store the vocabulary in a Python set() object, which randomly stores elements for faster access (there's more to it but oh well)
+    #A set stores each word only once.
     vocabulary=set()
     for tokenized_sentence in list_of_tokenized_sentences: 
         vocabulary.update(tokenized_sentence) #when you update a python set with a list, the elements of the list are added to the vocabulary
-    vocabulary=list(vocabulary) #convert the vocabulary set() into a list, so you can enumerate through it
+    vocabulary=sorted(vocabulary)
     word_index_pairs={w:i for i,w in enumerate(vocabulary)} #create a word:index pairing dictionary
     index_word_pairs={i:w for i,w in enumerate(vocabulary)} #create an index:word pairing dictionary
     return word_index_pairs,index_word_pairs
 
 def pad_sequences(sequences: List[List[int]], max_length: Optional[int]=None, pad_value: int=0) -> np.ndarray:
     """
-        Pads sequences. This is done because it is easier to process sequences with the same length, so we artifically add numbers to smaller ones.
+        Pads sequences. This is done because it is easier to process sequences with the same length, so we artificially add numbers to smaller ones.
         Inputs:
             sequences: a list of list of integers
             max_length: Optional. Allows you to set the maximum length for a sequence instead of computing it dynamically.
                      For example, in a corpus of sentences each under 20 words long, you can set the max length as 294
-            pad_value: What number you want to use to 
+            pad_value: The number to append to shorter sequences
         Output:
             A numpy.ndarray of a padded sequence
 
@@ -1600,9 +1411,9 @@ def create_mask_for_removing_future_dependency(sequence: np.ndarray) -> np.ndarr
     """
         Creates a non-future-dependent mask for the decoder, so that the decoder doesn't use the future for generation. This is also called autoregressive behavior.
         Inputs:
-            sequence: An input ndarray whose shape is (batch_size, batch_size) - note that this assumes you are feeding it into the decoder at scale
+            sequence: An ndarray of shape (batch_size, sequence_length)
         Outputs:
-            An ndarray of the same shape as the input sequence which is upper triangular. The data type is Bool for faster processing. The upper triangular part has 'True'.
+            A (sequence_length, sequence_length) Boolean mask. True blocks a future key.
     """
     sequence_length=sequence.shape[1]
     autoregressive_mask=np.triu(np.ones((sequence_length,sequence_length)),k=1).astype(bool) #again, using the inbuilt functions
@@ -1620,7 +1431,7 @@ def one_hot(indices: np.ndarray, vocabulary_size: int) -> np.ndarray:
     #use a nested loop to set one-hot encodings
     for batch_index in range(indices.shape[0]):
         for token_index in range(indices.shape[1]):
-            batched_tokens[b,t,indices[batch_index,token_index]]=1
+            batched_tokens[batch_index,token_index,indices[batch_index,token_index]]=1
     return batched_tokens
 
 ###############################################################################
@@ -1629,7 +1440,7 @@ def one_hot(indices: np.ndarray, vocabulary_size: int) -> np.ndarray:
 
 def layer_norm(x: np.ndarray, eps=1e-6) -> Tuple[np.ndarray,np.ndarray,np.ndarray]:
     """
-        Normalizes the input ndarray. This is done to make backpropagation not run into numerical errors.
+        Normalizes the features of each token in the input array.
         Inputs:
             x: ndarray of inputs. usually just a vector
             eps: this is done to prevent division by zero during normalization
@@ -1649,8 +1460,8 @@ def layer_norm_backprop(dout: np.ndarray, x: np.ndarray, mean: np.ndarray, var: 
             dout: an ndarray containing the gradient with respect to the normalized input
             x: an ndarray containing the original input
             mean: mean of the input ndarray x along the last axis, as computed above
-            var: exactly like the mean
-            eps: an optional value for numerical stabillity
+            var: variance along the last axis
+            eps: an optional value for numerical stability
         Outputs:
             an ndarray containing the gradient with respect to the layer normalization procedure
     """
@@ -1677,7 +1488,7 @@ def softmax(x: np.ndarray) -> np.ndarray:
 
 def cross_entropy_loss(predictions: np.ndarray, targets: np.ndarray) -> float:
     """
-        Compute the cross-entropy loss as defined above, measuring the difference between two probability predicted distributions
+        Compute the mean negative log probability of the target tokens.
         Inputs:
             predictions: an ndarray containing whatever you have predicted
             targets: an ndarray containing whatever the real targets are
@@ -1693,7 +1504,7 @@ def cross_entropy_loss(predictions: np.ndarray, targets: np.ndarray) -> float:
 
 def cross_entropy_derivative(predictions: np.ndarray, targets: np.ndarray) -> np.ndarray:
     """
-        Compute the backpropagation for cross-entropy loss
+        Compute the gradient with respect to the logits before softmax
         Inputs:
             predictions: an ndarray containing whatever you have predicted
             targets: an ndarray containing whatever the real targets are
@@ -1753,21 +1564,21 @@ def scaled_dot_product_attention(attention_matrix: np.ndarray, response_matrix: 
     normalization_factor=attention_matrix.shape[-1]
     scores=np.matmul(attention_matrix, response_matrix.transpose(0,1,3,2))/np.sqrt(normalization_factor) #we are now using 'official' terminology
     if mask is not None:
-        scores=np.where(mask[np.newaxis, np.newaxis,:,:], -1e9, scores) #mask if required
+        scores=np.where(mask[np.newaxis, np.newaxis,:,:], -np.inf, scores) #mask if required
     attn_weights=softmax(scores) #softmax the product
     output=np.matmul(attn_weights, information_matrix) #send information on
     return output, attn_weights
 
 def multi_head_attention(batched_input_intrinsic_value_matrix: np.ndarray, batched_input_response_matrix: np.ndarray, batched_input_information_matrix: np.ndarray, batched_input_intrinsic_value_projection_matrix: np.ndarray, batched_input_response_projection_matrix: np.ndarray, batched_input_information_projection_matrix: np.ndarray, final_reshaper_matrix: np.ndarray, num_heads: int, mask: Optional[np.ndarray]=None) -> Tuple[np.ndarray, np.ndarray]:
     """
-        Implementation of multihead attention. Simply put, apply attention on smaller parts of the sequence, and then recombine them by concatenation.
-        Because we are splitting the sequence, we need to generate different attention, response, and information matrices for each attention instance.
+        Each head sees every position, with a smaller number of coordinates per position.
+        We split the projected features across heads, then concatenate the results.
         This means we have to project the input into different matrices every time, and the matrix that does this projection is also learned.
         This is the trick behind multihead attention.
         Inputs:
             batched_input_intrinsic_value_matrix: an ndarray of your batched input
-            batched_input_response_matrix: an ndarray that is essentially the same as batched_input_intrinsic_value
-            batched_input_information_matrix: same as above. you have to declare that these matrices exist 
+            batched_input_response_matrix: input for keys, from the encoder in cross-attention
+            batched_input_information_matrix: input for values, from the encoder in cross-attention
             batched_input_intrinsic_value_projection_matrix: an ndarray that projects the intrinsic value to the size for multihead attention
             batched_input_response_projection_matrix: same thing for response_matrix
             batched_input_information_projection_matrix: same thing as above
@@ -1775,7 +1586,7 @@ def multi_head_attention(batched_input_intrinsic_value_matrix: np.ndarray, batch
             A tuple of ndarrays that have the concatenated result of multihead attention and also the attention weights respectively. 
     """
     attention_matrix=batched_input_intrinsic_value_matrix @ batched_input_intrinsic_value_projection_matrix #we now use the inbuilt @ operator to do matrix multiplication quickly
-    response_matrix=batched_input_response_matrix @ batched_input_intrinsic_value_projection_matrix
+    response_matrix=batched_input_response_matrix @ batched_input_response_projection_matrix
     information_matrix=batched_input_information_matrix @ batched_input_information_projection_matrix
 
     #extract dimensions from the attention matrix (query tensor)
@@ -1801,7 +1612,7 @@ def multi_head_attention(batched_input_intrinsic_value_matrix: np.ndarray, batch
     C=information_matrix.reshape(batch, lk, num_heads, d_model//num_heads).transpose(0,2,1,3)
 
     #compute the attention each head
-    #input ndarrays (A, B, B) are now split into individual heads for parallel processing
+    #input ndarrays (A, B, C) are now split into individual heads for parallel processing
     #'mask` is optional and is used to block certain positions (e.g., future positions in autoregressive decoding)
     out_heads, attn_weights=scaled_dot_product_attention(A, B, C, mask)
 
@@ -1827,7 +1638,7 @@ def mha_backprop(
     """
         This is the big one. This is the function that backpropagates through multihead attention. 
         It computes the gradients of the loss with respect to the sequence matrices and the weight matrices used in the multi-head attention mechanism.
-        Like before, we are in fact feeding it the loss.
+        We start with the gradient of the loss with respect to the output.
         Inputs:
             dout: an ndarray of the gradient of the loss with respect to the output of multihead attention
             batched_input_intrinsic_value_matrix: an ndarray as defined in the multihead attention function above,
@@ -1864,7 +1675,7 @@ def mha_backprop(
     head_response_matrix=response_matrix.reshape(batch, sequence_length, num_heads, head_dim).transpose(0,2,1,3)
     head_information_matrix=information_matrix.reshape(batch, sequence_length, num_heads, head_dim).transpose(0,2,1,3)
 
-    d_merged_heads=dout.reshape(batch, attention_sequence_length, d_model) #reshape dout into the correct shape
+    d_merged_heads=dout @ final_projection_matrix.T #back through the output projection
     d_out_heads=d_merged_heads.reshape(batch, attention_sequence_length, num_heads, head_dim).transpose(0,2,1,3)
 
     #check shape consistency, because it makes for easier debugging
@@ -1877,6 +1688,8 @@ def mha_backprop(
     #calculate the differential element of the attention scores, for backpropagation
     sum_over_j=np.sum(attention_weights*d_attention_weights, axis=-1, keepdims=True)
     d_scores=attention_weights*(d_attention_weights-sum_over_j)
+    if mask is not None:
+        d_scores=np.where(mask, 0, d_scores)
 
     #calculate the differential elements for the attention and response matrices, per head
     d_attention_head=np.matmul(d_scores, head_response_matrix)/np.sqrt(head_dim)
@@ -1891,13 +1704,8 @@ def mha_backprop(
     original_shape_intrinsic_value_differential=np.matmul(batched_input_intrinsic_value_matrix.reshape(-1, d_model).T, total_attention_differential.reshape(-1, d_model))
     original_shape_response_differential=np.matmul(batched_input_response_matrix.reshape(-1, d_model).T, total_response_differential.reshape(-1, d_model))
     original_shape_information_differential=np.matmul(batched_input_information_matrix.reshape(-1, d_model).T, total_information_differential.reshape(-1, d_model))
-    #original_shape_attention_differential=np.matmul(merge_heads(attention_weights @ information_matrix).reshape(batch*attention_sequence_length, d_model).T, dout.reshape(batch*attention_sequence_length, d_model))
-    C = information_matrix.reshape(batch, sequence_length, num_heads, head_dim).transpose(0, 2, 1, 3)
-
-    original_shape_attention_differential = np.matmul(
-    merge_heads(np.matmul(attention_weights, C)).reshape(batch * attention_sequence_length, d_model).T,
-    dout.reshape(batch * attention_sequence_length, d_model)
-        )
+    merged=merge_heads(attention_weights @ head_information_matrix)
+    original_shape_attention_differential=merged.reshape(-1,d_model).T @ dout.reshape(-1,d_model)
     differential_intrinsic_value_matrix = total_attention_differential @ batched_input_intrinsic_value_projection_matrix.T
     differential_response_matrix = total_response_differential @ batched_input_response_projection_matrix.T
     differential_information_matrix = total_information_differential @ batched_input_information_projection_matrix.T
@@ -1913,7 +1721,7 @@ def mha_backprop(
 #note the different output in the definition of the feedforward network
 def feed_forward(x: np.ndarray, W1: np.ndarray, b1: np.ndarray, W2: np.ndarray, b2: np.ndarray) -> Tuple[np.ndarray, Tuple[np.ndarray, np.ndarray]]:
     """ 
-        This is a simple two layer feedforward neural network. The reason a cache is returned at all is because it is immensely helpful in backpropagation
+        This is a simple two-layer feedforward neural network. The reason a cache is returned at all is because it is immensely helpful in backpropagation
         Inputs:
             x: input ndarray of data
             W1: weight matrix for the first linear transformation
@@ -1926,7 +1734,7 @@ def feed_forward(x: np.ndarray, W1: np.ndarray, b1: np.ndarray, W2: np.ndarray, 
                 - z1 (np.ndarray): the output of the first linear transformation before the ReLU activation, of shape (batch_size, seq_len, d_ff).
                 - relu (np.ndarray): The output of the ReLU activation, of shape (batch_size, seq_len, d_ff).
     """
-    #this is just straighforward - two matrix multiplications with a ReLU in between
+    #this is just straightforward - two matrix multiplications with a ReLU in between
     z1=x@W1+b1
     relu=np.maximum(0, z1)
     z2=relu@W2+b2
@@ -1945,11 +1753,11 @@ def feed_forward_backprop(dz2: np.ndarray, x: np.ndarray, W1: np.ndarray, b1: np
     #backpropagation, step by step, is the exact formula outlines in the tutorial
     (z1, relu)=cache #now you see why we utilized the cache at all
     batch, length, d_model=x.shape
-    dW2=np.matmul(relu.reshape(-1, d_model).T, dz2.reshape(-1, d_model))
+    dW2=np.matmul(relu.reshape(-1, relu.shape[-1]).T, dz2.reshape(-1, d_model))
     db2=dz2.sum(axis=(0,1))
     d_relu=dz2@W2.T
     d_z1=d_relu*(z1>0)
-    dW1=np.matmul(x.reshape(-1, d_model).T, d_z1.reshape(-1, d_model))
+    dW1=np.matmul(x.reshape(-1, d_model).T, d_z1.reshape(-1, d_z1.shape[-1]))
     db1=d_z1.sum(axis=(0,1))
     dX=d_z1@W1.T
     return dX, dW1, db1, dW2, db2
@@ -2045,7 +1853,7 @@ def forward_transformer(enc_in: np.ndarray, dec_in: np.ndarray,
                         intrinsic_value_weight_dec_cross: np.ndarray, response_weight_dec_cross: np.ndarray, information_weight_dec_cross: np.ndarray, attention_weight_dec_cross: np.ndarray,
                         W1_dec: np.ndarray, b1_dec: np.ndarray, W2_dec: np.ndarray, b2_dec: np.ndarray,
                         W_embed_out: np.ndarray, b_embed_out: np.ndarray,
-                        src_mask: np.ndarray, tgt_mask: np.ndarray) -> Tuple[np.ndarray, Tuple]:
+                        tgt_mask: np.ndarray) -> Tuple[np.ndarray, Tuple]:
     """
         We implement the forward pass for the transformer model. This is fairly straightforward and how we've defined it
 
@@ -2068,7 +1876,6 @@ def forward_transformer(enc_in: np.ndarray, dec_in: np.ndarray,
             W1_dec, b1_dec, W2_dec, b2_dec: feed-forward network weights and biases for the decoder
             W_embed_out: projection matrix for mapping decoder output to the vocabulary space, shape (d_model, vocab_size)
             b_embed_out: bias vector for mapping decoder output to the vocabulary space, shape (vocab_size,)
-            src_mask: ndarray mask for the encoder, shape (src_len, src_len)
             tgt_mask: ndarray mask for the decoder, shape (tgt_len, tgt_len)
 
         Outputs:
@@ -2081,7 +1888,7 @@ def forward_transformer(enc_in: np.ndarray, dec_in: np.ndarray,
                 - dec_cache: cached intermediate values from the decoder
     """
 
-    #this should be fairly straighforward by now, how it's implemented. just feed your weights in and go through the entire layer
+    #this should be fairly straightforward by now. just feed your weights in and go through the entire layer
     enc_out, enc_cache=encoder_layer(enc_in, intrinsic_value_weight_enc, response_weight_enc, information_weight_enc, attention_weight_enc, W1_enc, b1_enc, W2_enc, b2_enc)
     dec_out, dec_cache=decoder_layer(dec_in, enc_out, intrinsic_value_weight_dec_masked, response_weight_dec_masked, information_weight_dec_masked, attention_weight_dec_masked,
                                        intrinsic_value_weight_dec_cross, response_weight_dec_cross, information_weight_dec_cross, attention_weight_dec_cross,
@@ -2091,7 +1898,7 @@ def forward_transformer(enc_in: np.ndarray, dec_in: np.ndarray,
     probs=softmax(logits)
     return probs, (enc_out, enc_cache, dec_out, dec_cache)
 
-def backward_transformer(dprobs: np.ndarray,
+def backward_transformer(dlogits: np.ndarray,
     enc_in: np.ndarray,
     dec_in: np.ndarray,
     enc_out: np.ndarray,
@@ -2120,13 +1927,12 @@ def backward_transformer(dprobs: np.ndarray,
     b2_dec: np.ndarray,
     W_embed_out: np.ndarray,
     b_embed_out: np.ndarray,
-    src_mask: np.ndarray,
-    tgt_mask: np.ndarray) -> Tuple[Dict[str, np.ndarray], np.ndarray]:
+    tgt_mask: np.ndarray) -> Tuple[Dict[str, np.ndarray], np.ndarray, np.ndarray]:
     """
         This is possibly the hardest part in the code. This is complete backpropagation for the transformer, through all layers.
 
         Inputs:
-            dprobs: ndarray of gradients with respect to output probabilities, shape (batch_size, tgt_len, vocab_size)
+            dlogits: ndarray of gradients with respect to logits, shape (batch_size, tgt_len, vocab_size)
             enc_in: ndarray of input data to the encoder, shape (batch_size, src_len, d_model)
             dec_in: ndarray of input data to the decoder, shape (batch_size, tgt_len, d_model)
             enc_out: ndarray of encoder outputs, shape (batch_size, src_len, d_model)
@@ -2149,7 +1955,6 @@ def backward_transformer(dprobs: np.ndarray,
             W1_dec, b1_dec, W2_dec, b2_dec: feed-forward network weights and biases for the decoder
             W_embed_out: projection matrix for mapping decoder outputs to the vocabulary, shape (d_model, vocab_size)
             b_embed_out: bias vector for mapping decoder outputs to the vocabulary, shape (vocab_size,)
-            src_mask: mask for the source sequence, shape (src_len, src_len)
             tgt_mask: mask for the target sequence, shape (tgt_len, tgt_len)
 
         Outputs:
@@ -2162,6 +1967,7 @@ def backward_transformer(dprobs: np.ndarray,
                 - W1_dec, b1_dec, W2_dec, b2_dec: gradients for decoder feed-forward network
                 - W_embed_out, b_embed_out: gradients for output projection layer
             - dx_enc1: gradient with respect to the encoder input, shape (batch_size, src_len, d_model)
+            - dx_dec1: gradient with respect to the decoder input, shape (batch_size, tgt_len, d_model)
     """
 
     #this is how backprop is implemented
@@ -2170,9 +1976,9 @@ def backward_transformer(dprobs: np.ndarray,
 
     #start: backprop through the final layer
     
-    dW_embed_out=dec_out.reshape(-1, d_model).T@dprobs.reshape(-1, vocab_size)  # Shape: (d_model, vocab_size)
-    db_embed_out=dprobs.sum(axis=(0,1))  # Shape: (vocab_size,)
-    d_dec_out=dprobs @ W_embed_out.T  # Gradient w.r.t decoder output, shape (batch, tgt_len, d_model)
+    dW_embed_out=dec_out.reshape(-1, d_model).T@dlogits.reshape(-1, vocab_size)  # Shape: (d_model, vocab_size)
+    db_embed_out=dlogits.sum(axis=(0,1))  # Shape: (vocab_size,)
+    d_dec_out=dlogits @ W_embed_out.T  # Gradient w.r.t decoder output, shape (batch, tgt_len, d_model)
 
     #get all values from the decoder - this is called 'unpacking'
     (x, x2, x3,
@@ -2181,37 +1987,27 @@ def backward_transformer(dprobs: np.ndarray,
      masked_attn_w, cross_attn_w, ff_cache_dec)=dec_cache
 
     #backprop through the feedforward neural network for the decoder
-    d_x3_ff=d_dec_out
-    d_x3_ff, dW1_dec, db1_dec, dW2_dec, db2_dec=feed_forward_backprop(d_x3_ff, x3_norm_dec, W1_dec, b1_dec, W2_dec, b2_dec, ff_cache_dec)
-    dx3_norm=d_x3_ff
-    dx3=layer_norm_backprop(dx3_norm, x3_norm_dec, mean_dec3, var_dec3)
-    d_x3_skip=dx3
+    d_x3_ff, dW1_dec, db1_dec, dW2_dec, db2_dec=feed_forward_backprop(d_dec_out, x3_norm_dec, W1_dec, b1_dec, W2_dec, b2_dec, ff_cache_dec)
+    #For y=x+f(norm(x)), add the skip gradient and use the original x in layer_norm_backprop.
+    dx3=d_dec_out+layer_norm_backprop(d_x3_ff, x3, mean_dec3, var_dec3)
 
     #backprop through crossattention
-    d_x2_cross=d_x3_skip
     dx_cross_Q, dx_cross_K, dx_cross_V, dintrinsic_value_weight_dec_cross_, dresponse_weight_dec_cross_, dinformation_weight_dec_cross_, dattention_weight_dec_cross_ = mha_backprop(
-        d_x2_cross, x2_norm_dec, enc_out, enc_out,
+        dx3, x2_norm_dec, enc_out, enc_out,
         intrinsic_value_weight_dec_cross, response_weight_dec_cross, information_weight_dec_cross, attention_weight_dec_cross,
         cross_attn_w, num_heads=2
     )
-    d_x2_skip=dx_cross_Q
+    dx2=dx3+layer_norm_backprop(dx_cross_Q, x2, mean_dec2, var_dec2)
     d_enc_out=dx_cross_K+dx_cross_V
 
     #backprop through masked selfattention
-    d_x2_masked=d_x2_skip
     dx_masked_Q, dx_masked_K, dx_masked_V, dintrinsic_value_weight_dec_masked_, dresponse_weight_dec_masked_, dinformation_weight_dec_masked_, dattention_weight_dec_masked_ = mha_backprop(
-        d_x2_masked, x_norm_dec1, x_norm_dec1, x_norm_dec1,
+        dx2, x_norm_dec1, x_norm_dec1, x_norm_dec1,
         intrinsic_value_weight_dec_masked, response_weight_dec_masked, information_weight_dec_masked, attention_weight_dec_masked,
         masked_attn_w, num_heads=2, mask=tgt_mask
     )
     dx_norm_dec1=dx_masked_Q+dx_masked_K+dx_masked_V
-    dx_dec1=layer_norm_backprop(dx_norm_dec1, x_norm_dec1, mean_dec1, var_dec1)
-
-    dx2_norm=d_x2_cross
-    dx2=layer_norm_backprop(dx2_norm, x2_norm_dec, mean_dec2, var_dec2)
-
-    #combine different layers' gradients
-    dx=dx_dec1+dx2
+    dx_dec1=dx2+layer_norm_backprop(dx_norm_dec1, x, mean_dec1, var_dec1)
 
     #unpack encoder values
     (enc_x, enc_x2, enc_x_norm, enc_x2_norm, enc_mean1, enc_var1, enc_mean2, enc_var2, enc_attn_w, enc_ff_cache)=enc_cache
@@ -2219,8 +2015,7 @@ def backward_transformer(dprobs: np.ndarray,
     #backprop through the encoder
     d_enc=d_enc_out
     d_enc_ff, dW1_enc, db1_enc, dW2_enc, db2_enc=feed_forward_backprop(d_enc, enc_x2_norm, W1_enc, b1_enc, W2_enc, b2_enc, enc_ff_cache)
-    d_enc2_norm=d_enc_ff
-    d_enc2=layer_norm_backprop(d_enc2_norm, enc_x2_norm, enc_mean2, enc_var2)
+    d_enc2=d_enc+layer_norm_backprop(d_enc_ff, enc_x2, enc_mean2, enc_var2)
 
     #backprop through encoder's attention
     dx_enc_Q, dx_enc_K, dx_enc_V, dintrinsic_value_weight_enc_, dresponse_weight_enc_, dinformation_weight_enc_, dattention_weight_enc_=mha_backprop(
@@ -2229,7 +2024,7 @@ def backward_transformer(dprobs: np.ndarray,
         enc_attn_w, num_heads=2
     )
     d_enc_norm1=dx_enc_Q+dx_enc_K+dx_enc_V
-    dx_enc1=layer_norm_backprop(d_enc_norm1, enc_x_norm, enc_mean1, enc_var1)
+    dx_enc1=d_enc2+layer_norm_backprop(d_enc_norm1, enc_x, enc_mean1, enc_var1)
 
     #combine all gradients in a dictionary 
     grads = {
@@ -2241,7 +2036,7 @@ def backward_transformer(dprobs: np.ndarray,
         'W_embed_out': dW_embed_out, 'b_embed_out': db_embed_out
     }
 
-    return grads, dx_enc1
+    return grads, dx_enc1, dx_dec1
 
 ###############################################################################
 # Main Training Setup
@@ -2249,6 +2044,7 @@ def backward_transformer(dprobs: np.ndarray,
 
 
 #we are finally done. let's now train the actual transformer
+np.random.seed(42)
 english_sentences=[
     "My rabbit likes bananas"
 ]
@@ -2302,9 +2098,15 @@ d_model=16 #this is arbitrary. many AI companies sell access to their embeddings
 src_embeddings=np.random.randn(vocab_size_src, d_model)*0.01 #i chose 0.01 for a balance between numerical stability and demonstrating the power of transformers
 tgt_embeddings=np.random.randn(vocab_size_tgt, d_model)*0.01
 
-#we haven't actually defined the embedding function- let's embed our vocabulary
+#Look up each word, then add the positional encodings from above.
 def embed(x, emb):
-    return emb[x] 
+    width=emb.shape[1]
+    positions=np.arange(x.shape[1])[:,None]
+    angles=positions/10000**(np.arange(0,width,2)/width)
+    pos_enc=np.empty((x.shape[1],width))
+    pos_enc[:,0::2]=np.sin(angles)
+    pos_enc[:,1::2]=np.cos(angles[:,:width//2])
+    return emb[x]+pos_enc
 
 #this next section is just defining random matrices
 
@@ -2339,44 +2141,46 @@ b2_dec=np.zeros(d_model)
 learning_rate=0.01
 epochs=20
 
-src_mask=None
 tgt_mask=create_mask_for_removing_future_dependency(for_inp_padded)
 
-#and implement the generic neural network training
-
-for epoch in range(epochs):
+def predict_next(eng_padded, decoder_input):
     enc_inp=embed(eng_padded, src_embeddings)
-    dec_inp=embed(for_inp_padded, tgt_embeddings)
-
-    #this is the forward pass
+    dec_inp=embed(decoder_input, tgt_embeddings)
+    mask=create_mask_for_removing_future_dependency(decoder_input)
     probs, cache=forward_transformer(enc_inp, dec_inp,
                                        intrinsic_value_weight_enc, response_weight_enc, information_weight_enc, attention_weight_enc, W1_enc, b1_enc, W2_enc, b2_enc,
                                        intrinsic_value_weight_dec_masked, response_weight_dec_masked, information_weight_dec_masked, attention_weight_dec_masked,
                                        intrinsic_value_weight_dec_cross, response_weight_dec_cross, information_weight_dec_cross, attention_weight_dec_cross,
                                        W1_dec, b1_dec, W2_dec, b2_dec,
                                        W_embed_out, b_embed_out,
-                                       src_mask, tgt_mask)
+                                       mask)
+    return probs, cache, enc_inp, dec_inp
+
+for epoch in range(epochs):
+    probs, cache, enc_inp, dec_inp=predict_next(eng_padded, for_inp_padded)
 
     loss=cross_entropy_loss(probs, for_tgt_padded)
-    print(f"Epoch {epoch+1}, Loss: {loss}")
+    if epoch in (0,4,9,14,19):
+        print(f"Epoch {epoch+1}, Loss: {loss:.6f}")
+        pred_indices=np.argmax(probs, axis=-1)
+        for b in range(batch_size):
+            predicted_tokens=[for_idx2word[idx] for idx in pred_indices[b]]
+            print("Teacher-forced:", " ".join(predicted_tokens))
 
-    pred_indices=np.argmax(probs, axis=-1)
-    for b in range(batch_size):
-        predicted_tokens=[for_idx2word[idx] for idx in pred_indices[b]]
-        print("Predicted:", " ".join(predicted_tokens))
-    
-    dprobs=cross_entropy_derivative(probs, for_tgt_padded)
+    dlogits=cross_entropy_derivative(probs, for_tgt_padded)
 
     #this is the backward pass
-    grads, dx_enc=backward_transformer(dprobs, enc_inp, dec_inp, *cache,
+    grads, dx_enc, dx_dec=backward_transformer(dlogits, enc_inp, dec_inp, *cache,
                                          intrinsic_value_weight_enc, response_weight_enc, information_weight_enc, attention_weight_enc, W1_enc, b1_enc, W2_enc, b2_enc,
                                          intrinsic_value_weight_dec_masked, response_weight_dec_masked, information_weight_dec_masked, attention_weight_dec_masked,
                                          intrinsic_value_weight_dec_cross, response_weight_dec_cross, information_weight_dec_cross, attention_weight_dec_cross,
                                          W1_dec, b1_dec, W2_dec, b2_dec,
                                          W_embed_out, b_embed_out,
-                                         src_mask, tgt_mask)
+                                         tgt_mask)
 
     #update all parameters after backprop
+    np.add.at(src_embeddings, eng_padded, -learning_rate*dx_enc)
+    np.add.at(tgt_embeddings, for_inp_padded, -learning_rate*dx_dec)
     intrinsic_value_weight_enc-=learning_rate*grads['intrinsic_value_weight_enc']
     response_weight_enc-=learning_rate*grads['response_weight_enc']
     information_weight_enc-=learning_rate*grads['information_weight_enc']
@@ -2404,62 +2208,168 @@ for epoch in range(epochs):
     W_embed_out-=learning_rate*grads['W_embed_out']
     b_embed_out-=learning_rate*grads['b_embed_out']
 
-# After training, you can use the decoder in inference mode by feeding
-# previously generated tokens (shifted) as input to the decoder and applying
-# the masked multi-head attention to predict the next token
-
+#Now generate from the English sentence and <start> alone.
+generated=[start_token]
+for _ in range(12):
+    probs, _, _, _=predict_next(eng_padded, np.array([generated]))
+    next_word=int(probs[0,-1].argmax())
+    generated.append(next_word)
+    if next_word==end_token:
+        break
+print("Generated:", " ".join(for_idx2word[i] for i in generated[1:]))
 ```
 
-    Epoch 1, Loss: 2.0795187664172397
-    Predicted: banane coniglio banane banane <start> piacciono <end>
-    Epoch 2, Loss: 2.0793373726502367
-    Predicted: banane coniglio banane banane mio piacciono <end>
-    Epoch 3, Loss: 2.0791564355830636
-    Predicted: banane coniglio banane banane mio piacciono <end>
-    Epoch 4, Loss: 2.078974718625546
-    Predicted: banane coniglio banane banane mio piacciono <end>
-    Epoch 5, Loss: 2.0787933552602227
-    Predicted: banane coniglio banane banane mio piacciono <end>
-    Epoch 6, Loss: 2.0786123118403346
-    Predicted: banane coniglio banane banane mio piacciono <end>
-    Epoch 7, Loss: 2.078431551323341
-    Predicted: banane coniglio banane banane mio piacciono <end>
-    Epoch 8, Loss: 2.078251032354273
-    Predicted: banane coniglio banane banane mio piacciono <end>
-    Epoch 9, Loss: 2.0780707083355354
-    Predicted: banane coniglio banane banane mio piacciono <end>
-    Epoch 10, Loss: 2.0778905181441116
-    Predicted: banane coniglio banane banane mio piacciono <end>
-    Epoch 11, Loss: 2.077710390742451
-    Predicted: banane coniglio banane banane mio piacciono <end>
-    Epoch 12, Loss: 2.077530273264538
-    Predicted: banane coniglio banane banane mio piacciono <end>
-    Epoch 13, Loss: 2.0773500940542484
-    Predicted: banane coniglio banane banane mio piacciono <end>
-    Epoch 14, Loss: 2.0771697955319044
-    Predicted: banane coniglio banane banane mio piacciono <end>
-    Epoch 15, Loss: 2.0769892772510743
-    Predicted: banane coniglio banane banane mio piacciono <end>
-    Epoch 16, Loss: 2.07680845041442
-    Predicted: banane coniglio banane banane mio piacciono <end>
-    Epoch 17, Loss: 2.0766272061537157
-    Predicted: banane coniglio banane banane coniglio piacciono <end>
-    Epoch 18, Loss: 2.0764454984062057
-    Predicted: banane coniglio banane banane coniglio piacciono <end>
-    Epoch 19, Loss: 2.076263321722837
-    Predicted: banane coniglio banane banane coniglio piacciono <end>
-    Epoch 20, Loss: 2.0760807185682095
-    Predicted: banane coniglio banane banane coniglio piacciono <end>
+    Epoch 1, Loss: 2.071861
+    Teacher-forced: coniglio coniglio coniglio coniglio coniglio coniglio coniglio
+    Epoch 5, Loss: 2.058899
+    Teacher-forced: coniglio coniglio coniglio coniglio coniglio banane coniglio
+    Epoch 10, Loss: 2.043265
+    Teacher-forced: coniglio coniglio coniglio coniglio banane banane banane
+    Epoch 15, Loss: 2.028197
+    Teacher-forced: coniglio coniglio coniglio coniglio banane banane banane
+    Epoch 20, Loss: 2.013635
+    Teacher-forced: Al coniglio coniglio coniglio banane banane banane
+    Generated: Al coniglio coniglio coniglio banane banane banane coniglio coniglio coniglio banane banane
 
 
 ### Observations
 
-Well, after all of that, this poor of a performance is what we got? This is true. We were translating only one sequence, after all. Where transformers really excel is at scale, because of the differentiable attention matrix which can be parallelized. But you can see how it gets stuck depending on different learning rates and initialization. One of the difficulties is initialization to make gradient descent helpful. Xavier initialization could have worked, but it is much better to do it with numpy to get real understanding.
+_I reran this example in 2026 after correcting the key projection, positional encodings and backpropagation through the attention and skip connections._
+
+Well, after all of that, this poor of a performance is what we got? At epoch 20 we're still close to the loss of a uniform guess over eight tokens, $\ln 8\approx 2.079$. And the last line is worse than it looks. When we let the model use its own predictions it never even produces `<end>` before we stop it at twelve words. Twenty updates on one sentence haven't got us very far. Even a perfect translation here would only show that we could memorize one sentence.
 
 ### Conclusion
 
-This aims to be an implementation of transformers that works, end-to-end, in numpy. No pointing to paper that blew up - Attention is All You Need (no, not it isn't). No awkward discussions of 'keys', 'values', 'queries' (replaced with _fundamental_ names instead). No list of mathematical formulas for different attention mechanisms with 'choose what you want'. No describing the transformer architecture in a way that is essentially 'just look at the figure'. No code snippets without explanation for the basics. For the last point, the final implementation is, in fact, annoying. The assumption is that you read this point from start to end. However there is something I have not mentioned at all. That something is **automatic differentiation**.
+This aims to be an implementation of transformers that works, end-to-end, in numpy. No assuming you already know what 'keys', 'values' and 'queries' mean. No list of mathematical formulas for different attention mechanisms with 'choose what you want'. No describing the transformer architecture in a way that is essentially 'just look at the figure'. No code snippets without explanation for the basics. For the last point, the final implementation is, in fact, annoying. The assumption is that you read this post from start to end. However there is something I have not mentioned at all. That something is **automatic differentiation**.
 
 #### Automatic Differentiation
 
-You may have noticed just how obnoxious implementing backpropagation was. Every single function had to be done manually. Was there a way we could have done it recursively? The answer is yes. This is called _automatic differentiation_. Automatic differentiation relies on the technique that all mathematical operations done by a computer are at the end pulled from basic arithmetic functions, since that's what's implemented on their circuit boards. Therefore, all computations of functions are inherently limited by this. Even though multiplication is not repeated addition, to a computer it is. Libraries exist entirely to implement backpropagation and automatic differentiation for user-defined functions. One such library is **PyTorch**. It implements automatic differentiation and abstracts it away, allowing users to define new functions and not worry about how backpropagation deals with that object. How would the transformer from scratch look like in PyTorch? [:)](https://github.com/IParraMartin/An-Explanation-Is-All-You-Need/blob/main/model.py)
+You may have noticed just how obnoxious implementing backpropagation was. Every single function had to be done manually. Was there a way we could have done it recursively? The answer is yes. This is called _automatic differentiation_. The idea is to keep track of how a calculation is built up from simpler operations whose derivatives we know. For backpropagation we walk through those operations in reverse, using the chain rule and adding up contributions whenever a variable was used more than once. I went into this in a lot more detail in [Autograd for the motivated seventh-grader](../2026-12-06-automatic-differentiation/index.qmd). Libraries such as **PyTorch** do this bookkeeping for you. How would the transformer from scratch look like in PyTorch? [:)](https://github.com/IParraMartin/An-Explanation-Is-All-You-Need/blob/main/model.py)
+
+## 2026 update — My rabbit still likes bananas {#update-2026}
+
+It occurred to me that there was a very easy way of translating the one sentence in my language. I could have written
+
+```python
+def translate(sentence):
+    return "Al mio coniglio piacciono le banane"
+```
+
+and achieved 100% accuracy. How do I find out if the transformer has done something equally stupid?
+
+Let's take the one sentence I want to translate **out of the training set**. My rabbit is now allowed to like apples, pears and strawberries. My dog, cat and horse are allowed to like bananas. There are $4\times4=16$ possible sentences. I'll leave out one fruit per animal and one animal per fruit, giving me twelve training sentences and four to try afterwards.
+
+[Download the complete NumPy implementation](transformer.py){download="transformer.py"}. I ran it with Python 3.13.5 and NumPy 2.5.5. The script contains the data, the random seed and the NumPy version, so all you need to do after downloading it is run
+
+```bash
+uv run transformer.py
+```
+
+### Where did the encoder go?
+
+This time I'll use a **decoder-only transformer** with one block. Let's take one of the twelve training examples and put the English and Italian in the same sequence. The arrow is a word in our vocabulary.
+
+```text
+My rabbit likes apples -> Al mio coniglio piacciono le mele <end>
+```
+
+Slide a finger along this sentence, covering everything to the right of it. When your finger is on `->`, you should predict `Al`. When it's on `mio` you should predict `coniglio`. When it's on `le`, you have to look back at `apples` to figure out that the next word should be `mele`.
+
+```python
+data = np.array([encode(source) + encode(target) for source, target in train])
+x, y = data[:, :-1], data[:, 1:].copy()
+y[:, :len(encode(train[0][0])) - 1] = -1
+```
+
+Why subtract 1? The English sentence and the arrow take up five places. We want to ignore the first _four_ predictions. The fifth prediction is already the first Italian word! `-1` marks a position to leave out of the loss. The causal mask does a different job. It stops the model looking to the right of your finger. With both of these in place we can train on all $12\times7=84$ answers in one pass.
+
+### What changed inside the transformer?
+
+We're still multiplying matrices. Here are the lines that prepare the questions, responses and information in the new version.
+
+```python
+x = p["E"][ids]
+a = x / rms(x)
+q = rotate(heads(a @ p["Q"]), start)
+k = rotate(heads(a @ p["K"]), start)
+v = heads(a @ p["V"])
+```
+
+- `x` has shape $(12,11,32)$ during training. Each of our twelve sentences has eleven input tokens, and each token gets 32 numbers. I divide each vector by its root mean square with a small constant under the square root. This is [RMSNorm](https://arxiv.org/abs/1910.07467) with the scale fixed at one.
+- Remember our unit circle? In [rotary position embeddings](https://arxiv.org/abs/2104.09864) we take pairs of coordinates in a query or key and rotate them through an angle that depends on their position. Rotate two arrows by the same angle and their dot product stays the same. That's how the _difference_ between positions gets into the attention score.
+- There are four query heads of eight numbers apiece. Heads 1 and 2 share a set of keys and values, as do heads 3 and 4. This is [grouped-query attention](https://arxiv.org/abs/2305.13245). We only need to save two sets of keys and values for each token. When we backpropagate, we have to **add** the contributions from both heads that used each set.
+
+What about the little neural network after attention? In the old one we threw away everything below zero with a ReLU. Here we make two projections of the same input `b`. One controls how much of the other gets through. This is [SwiGLU](https://arxiv.org/abs/2002.05202).
+
+```python
+gate, up = b @ p["gate"], b @ p["up"]
+sigmoid = 1 / (1 + np.exp(-gate))
+hidden = (gate * sigmoid) * up
+z = h + hidden @ p["down"]
+```
+
+Finally, I use the very same matrix `E` to look up a word at the beginning and score every word at the end, with `out @ p["E"].T`. This means `E` gets gradients from both operations. If 'rabbit' occurs three times in the batch, `np.add.at` adds all three contributions to the row for 'rabbit'.
+
+<details>
+<summary><strong>Read the whole program, including backpropagation and generation</strong></summary>
+
+```python
+{{< include transformer.py >}}
+```
+
+</details>
+
+### Did it work?
+
+Before training I picked a random direction in each of the eight parameter matrices. I moved a tiny distance in either direction and measured how much the loss changed. For a matrix $W$ and direction $U$, the two numbers that ought to agree are
+
+$$
+\frac{C(W+\epsilon U)-C(W-\epsilon U)}{2\epsilon}
+\quad\text{and}\quad
+\sum_{i,j} U_{ij}\frac{\partial C}{\partial W_{ij}}.
+$$
+
+One particularly easy mistake to check for occurs in the output projection of the attention block. If you multiply by $W_O$ after combining the heads, you have to multiply the incoming gradient by $W_O^T$ on the way back. Here's what I got for the new program with $\epsilon=10^{-5}$, followed by the average loss per Italian token (including `<end>`) using [Adam](https://arxiv.org/abs/1412.6980).
+
+```text
+9984 parameters
+Maximum absolute gradient error (8 directions): 3.25e-11
+After   0 updates, loss = 3.957801
+After  10 updates, loss = 0.341642
+After  50 updates, loss = 0.015220
+After 200 updates, loss = 0.003289
+```
+
+Now we give the model just the English sentence and the arrow. Each time it picks a word, we feed _that word_ back in. We can save the keys and values we've already calculated in a **KV cache**. If the first five tokens are in the cache, the next token has position 5, even though it's the only token we're feeding in. That's the reason for `start` in `rotate`.
+
+```text
+Training: 12/12 exact
+My rabbit likes bananas -> Al mio coniglio piacciono le banane <end>
+My dog likes apples -> Al mio cane piacciono le mele <end>
+My cat likes pears -> Al mio gatto piacciono le pere <end>
+My horse likes strawberries -> Al mio cavallo piacciono le fragole <end>
+Held out: 4/4 exact
+11 cached positions agree with the full pass
+```
+
+For an exact match I required every word, including the end token, to be right. I also checked that the scores for every word in the vocabulary agreed to within $10^{-10}$ when I ran the rabbit sentence one token at a time and all at once.
+
+Now try the other sentence from the talking dog's language.
+
+```text
+My bananas likes rabbit -> Al mio coniglio piacciono le banane <end>
+```
+
+Oh well. The rabbit got its bananas either way. Every training sentence had the same word order, and the animal was always the one doing the liking. Four out of four tells us the model can put familiar animals and fruits together in new combinations within this pattern. We haven't taught it Italian grammar.
+
+### How much attention did the bananas get?
+
+There's one last thing I wanted to know. When the model is sitting at `le`, about to say `banane`, how much attention does each head pay to `bananas`? Counting from zero, `le` is word 9 and `bananas` is word 3, so I printed `weights[0, :, 9, 3]`. Then I changed just the English fruit, keeping the entire Italian prefix fixed. The model saw the rabbit with apples during training and the rabbit with bananas only at test time.
+
+```text
+Attention to bananas: [0.02  0.025 0.042 0.053]
+bananas  P(banane)=0.98499  P(mele)=0.00211
+apples   P(banane)=0.00026  P(mele)=0.99501
+```
+
+At most 5.3% in any one head! Yet changing that one word dropped the probability of `banane` from 98.499% to 0.026%. Go back to $C=BV$. We printed four entries of $B$. We didn't look at the vectors they multiply, what happens to the other weights when we change the input, or what the rest of the network does with the sum. If I want to know whether the rabbit's choice of fruit makes a difference to the answer, I can just change the fruit and ask again.
